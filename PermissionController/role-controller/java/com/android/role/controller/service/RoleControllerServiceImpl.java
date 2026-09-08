@@ -30,6 +30,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.WorkerThread;
 
+import com.android.modules.utils.build.SdkLevel;
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.Roles;
 import com.android.role.controller.util.CollectionUtils;
@@ -252,6 +253,10 @@ public class RoleControllerServiceImpl extends RoleControllerService {
             Log.e(LOG_TAG, "Role is unavailable: " + roleName + ", user: " + mUser.getIdentifier());
             return false;
         }
+        if (isUnmodifiableStaticRole(role)) {
+            Log.e(LOG_TAG, "Role is static: " + roleName + ", user: " + mUser.getIdentifier());
+            return false;
+        }
 
         if (!role.isPackageQualifiedAsUser(packageName, mUser, mContext)) {
             Log.e(LOG_TAG, "Package does not qualify for the role, package: " + packageName
@@ -316,6 +321,10 @@ public class RoleControllerServiceImpl extends RoleControllerService {
             Log.e(LOG_TAG, "Role is unavailable: " + roleName + ", user: " + mUser.getIdentifier());
             return false;
         }
+        if (isUnmodifiableStaticRole(role)) {
+            Log.e(LOG_TAG, "Role is static: " + roleName + ", user: " + mUser.getIdentifier());
+            return false;
+        }
 
         boolean dontKillApp = hasFlag(flags, RoleManager.MANAGE_HOLDERS_FLAG_DONT_KILL_APP);
         boolean removed = removeRoleHolderInternal(role, packageName, dontKillApp);
@@ -350,6 +359,10 @@ public class RoleControllerServiceImpl extends RoleControllerService {
             Log.e(LOG_TAG, "Role is unavailable: " + roleName + ", user: " + mUser.getIdentifier());
             return false;
         }
+        if (isUnmodifiableStaticRole(role)) {
+            Log.e(LOG_TAG, "Role is static: " + roleName + ", user: " + mUser.getIdentifier());
+            return false;
+        }
 
         boolean dontKillApp = hasFlag(flags, RoleManager.MANAGE_HOLDERS_FLAG_DONT_KILL_APP);
         boolean cleared = clearRoleHoldersInternal(role, dontKillApp);
@@ -366,6 +379,11 @@ public class RoleControllerServiceImpl extends RoleControllerService {
         role.onHolderChangedAsUser(mUser, mContext);
 
         return true;
+    }
+
+    private boolean isUnmodifiableStaticRole(@NonNull Role role) {
+        return SdkLevel.isAtLeastU() && Objects.equals(role.getName(),
+                RoleManager.ROLE_SYSTEM_FINANCED_DEVICE_CONTROLLER);
     }
 
     @WorkerThread
