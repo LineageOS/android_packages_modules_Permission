@@ -35,7 +35,6 @@ import static java.util.Objects.requireNonNull;
 import android.app.ActionBar;
 import android.content.ComponentName;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Build.VERSION;
@@ -255,13 +254,14 @@ public final class SafetyCenterActivity extends CollapsingToolbarBaseActivity
         switch (action) {
             case ACTION_SAFETY_CENTER:
             case PRIVACY_CONTROLS_ACTION:
-                if (!isHandledByThisActivity(action)) {
+                ComponentName resolvedComponent = resolveComponent(action);
+                if (resolvedComponent != null && !resolvedComponent.equals(getComponentName())) {
                     Log.i(
                             TAG,
                             "Redirecting away from SafetyCenterActivity in PermissionController"
                                     + " for: "
                                     + action);
-                    startActivity(makeIntentImplicitWithResultForwarding(intent));
+                    startActivity(makeRedirectIntent(intent, resolvedComponent));
                     finishAndRemoveTask();
                     return true;
                 }
@@ -288,24 +288,29 @@ public final class SafetyCenterActivity extends CollapsingToolbarBaseActivity
         return false;
     }
 
-    private static Intent makeIntentImplicitWithResultForwarding(Intent intent) {
-        Intent newIntent = new Intent(intent);
-
-        newIntent.setComponent(null);
-        newIntent.setPackage(null);
-        newIntent.addFlags(FLAG_ACTIVITY_FORWARD_RESULT);
-        newIntent.addFlags(FLAG_ACTIVITY_NEW_TASK);
-
-        return newIntent;
+    /**
+     * Returns an intent that redirects the given incoming {@code intent} to {@code component}.
+     *
+     * <p>Only the action and extras are copied over. The rest of the incoming intent (e.g. its
+     * data, type, clip data, selector and flags) is deliberately dropped: it's controlled by the
+     * caller, and forwarding it could allow the caller to launch arbitrary activities or obtain URI
+     * permission grants with the privileges of this app.
+     */
+    private static Intent makeRedirectIntent(Intent intent, ComponentName component) {
+        return new Intent(intent.getAction())
+                .setComponent(component)
+                .putExtras(intent)
+                .addFlags(FLAG_ACTIVITY_FORWARD_RESULT | FLAG_ACTIVITY_NEW_TASK);
     }
 
     private boolean isHandledByThisActivity(String action) {
-        PackageManager pm = getPackageManager();
-        ComponentName pcScActivity = getComponentName();
-        Intent queryIntent = new Intent(action);
+        return getComponentName().equals(resolveComponent(action));
+    }
 
-        ComponentName resolvedComponent = queryIntent.resolveActivity(pm);
-        return pcScActivity.equals(resolvedComponent);
+    /** Returns the activity that an intent with only the given {@code action} resolves to. */
+    @Nullable
+    private ComponentName resolveComponent(String action) {
+        return new Intent(action).resolveActivity(getPackageManager());
     }
 
     /** Whether to redirect to the new Safety Center UI in Settings. */
