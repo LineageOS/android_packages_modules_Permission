@@ -33,13 +33,10 @@ import com.android.permissioncontroller.wear.permission.components.material3.Wea
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionConfirmationDialog
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControl
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControlType
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 
 @Composable
 fun WearAppPermissionGroupsScreen(helper: WearAppPermissionGroupsHelper) {
     val loadingSentinel = remember { emptyList<AppPermissionUsage>() }
-    val materialUIVersion = ResourceHelper.materialUIVersionInSettings
     val packagePermGroups by helper.viewModel.packagePermGroupsLiveData.observeAsState(null)
     val autoRevoke by helper.viewModel.autoRevokeLiveData.observeAsState(null)
     val appPermissionUsages by
@@ -54,18 +51,20 @@ fun WearAppPermissionGroupsScreen(helper: WearAppPermissionGroupsHelper) {
             .observeAsState(null)
 
     val groupChips =
-        remember(appPermissionUsages) { helper.getPermissionGroupChipParams(appPermissionUsages) }
+        remember(appPermissionUsages, helper) {
+            helper.getPermissionGroupChipParams(appPermissionUsages)
+        }
     var isLoading by remember { mutableStateOf(true) }
 
     Box {
         WearAppPermissionGroupsContent(
             isLoading = isLoading,
             permissionGroupChipParams = groupChips,
-            autoRevokeChipParam = helper.getAutoRevokeChipParam(autoRevoke),
+            autoRevokeChipParam =
+                remember(autoRevoke, helper) { helper.getAutoRevokeChipParam(autoRevoke) },
             isCompatibilityFooterRequired = helper.isCompatibilityFooterRequired(groupChips),
         )
         RevokeDialog(
-            materialUIVersion = materialUIVersion,
             showDialog = showRevokeDialog,
             args = helper.revokeDialogViewModel.revokeDialogArgs,
         )
@@ -139,15 +138,10 @@ internal fun WearAppPermissionGroupsContent(
 }
 
 @Composable
-internal fun RevokeDialog(
-    materialUIVersion: WearPermissionMaterialUIVersion,
-    showDialog: Boolean,
-    args: RevokeDialogArgs?,
-) {
+internal fun RevokeDialog(showDialog: Boolean, args: RevokeDialogArgs?) {
 
     args?.run {
         WearPermissionConfirmationDialog(
-            materialUIVersion = materialUIVersion,
             show = showDialog,
             message = stringResource(messageId),
             positiveButtonContent = DialogButtonContent(onClick = onOkButtonClick),

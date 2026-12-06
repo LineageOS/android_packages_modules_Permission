@@ -42,12 +42,12 @@ import androidx.test.uiautomator.By
 import com.android.compatibility.common.util.DisableAnimationRule
 import com.android.compatibility.common.util.FreezeRotationRule
 import com.android.compatibility.common.util.UiAutomatorUtils2.getUiDevice
-import com.android.permissioncontroller.flags.Flags
 import com.android.safetycenter.testing.Coroutines.TIMEOUT_LONG
 import com.android.safetycenter.testing.Coroutines.TIMEOUT_SHORT
 import com.android.safetycenter.testing.SafetyCenterActivityLauncher.executeBlockAndExit
 import com.android.safetycenter.testing.SafetyCenterActivityLauncher.handledByPermissionControllerSafetyCenter
 import com.android.safetycenter.testing.SafetyCenterActivityLauncher.launchSafetyCenterActivity
+import com.android.safetycenter.testing.SafetyCenterDismissKeyguardRule
 import com.android.safetycenter.testing.SafetyCenterFlags
 import com.android.safetycenter.testing.SafetyCenterTestConfigs
 import com.android.safetycenter.testing.SafetyCenterTestConfigs.Companion.ISSUE_ONLY_ALL_OPTIONAL_ID
@@ -110,6 +110,7 @@ class SafetyCenterActivityTest {
     @get:Rule(order = 4) val freezeRotationRule = FreezeRotationRule()
     @get:Rule(order = 5)
     val checkFlagsRule: CheckFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
+    @get:Rule(order = 6) val dismissKeyguardRule = SafetyCenterDismissKeyguardRule()
 
     @After
     fun clearDataAfterTest() {
@@ -1559,7 +1560,6 @@ class SafetyCenterActivityTest {
 
     @Test
     @SdkSuppress(minSdkVersion = CINNAMON_BUN)
-    @RequiresFlagsEnabled(Flags.FLAG_SUPPORT_NEW_SAFETY_CENTER_UI_IN_SETTINGS)
     fun launchActivity_actionSafetyCenter_isHandled_doesNotRedirect() {
         assumeTrue(handledByPermissionControllerSafetyCenter(context, ACTION_SAFETY_CENTER))
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleStaticSettingsSourceConfig)
@@ -1571,7 +1571,6 @@ class SafetyCenterActivityTest {
 
     @Test
     @SdkSuppress(minSdkVersion = CINNAMON_BUN)
-    @RequiresFlagsEnabled(Flags.FLAG_SUPPORT_NEW_SAFETY_CENTER_UI_IN_SETTINGS)
     fun launchActivity_actionPrivacyControls_isHandled_doesNotRedirect() {
         assumeTrue(handledByPermissionControllerSafetyCenter(context, PRIVACY_CONTROLS_ACTION))
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleStaticSettingsSourceConfig)
@@ -1583,7 +1582,6 @@ class SafetyCenterActivityTest {
 
     @Test
     @SdkSuppress(minSdkVersion = CINNAMON_BUN)
-    @RequiresFlagsEnabled(Flags.FLAG_SUPPORT_NEW_SAFETY_CENTER_UI_IN_SETTINGS)
     fun launchActivity_actionQsTilePreferences_isHandled_doesNotRedirect() {
         assumeTrue(handledByPermissionControllerSafetyCenter(context, ACTION_SAFETY_CENTER))
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleStaticSettingsSourceConfig)
@@ -1595,7 +1593,6 @@ class SafetyCenterActivityTest {
 
     @Test
     @SdkSuppress(minSdkVersion = CINNAMON_BUN)
-    @RequiresFlagsEnabled(Flags.FLAG_SUPPORT_NEW_SAFETY_CENTER_UI_IN_SETTINGS)
     fun launchActivity_actionSafetyCenter_notHandled_redirects() {
         assumeFalse(handledByPermissionControllerSafetyCenter(context, ACTION_SAFETY_CENTER))
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleStaticSettingsSourceConfig)
@@ -1607,7 +1604,6 @@ class SafetyCenterActivityTest {
 
     @Test
     @SdkSuppress(minSdkVersion = CINNAMON_BUN)
-    @RequiresFlagsEnabled(Flags.FLAG_SUPPORT_NEW_SAFETY_CENTER_UI_IN_SETTINGS)
     fun launchActivity_actionPrivacyControls_notHandled_redirects() {
         assumeFalse(handledByPermissionControllerSafetyCenter(context, PRIVACY_CONTROLS_ACTION))
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleStaticSettingsSourceConfig)
@@ -1619,7 +1615,6 @@ class SafetyCenterActivityTest {
 
     @Test
     @SdkSuppress(minSdkVersion = CINNAMON_BUN)
-    @RequiresFlagsEnabled(Flags.FLAG_SUPPORT_NEW_SAFETY_CENTER_UI_IN_SETTINGS)
     fun launchActivity_actionQsTilePreferences_notHandled_redirectsToSafetyCenter() {
         assumeFalse(handledByPermissionControllerSafetyCenter(context, ACTION_SAFETY_CENTER))
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleStaticSettingsSourceConfig)

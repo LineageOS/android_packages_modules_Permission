@@ -75,7 +75,7 @@
     <string name="app_disable_dlg_positive" msgid="7418444149981904940">"এপ্ অক্ষম কৰক"</string>
     <string name="app_disable_dlg_text" msgid="3126943217146120240">"আপুনি যদি এই এপ্‌টো অক্ষম কৰে, Android আৰু অন্য এপ্‌সমূহে বিচৰাৰ দৰে আৰু কাম নকৰিব পাৰে। মনত ৰাখিব, এই এপ্‌টো আপোনাৰ ডিভাইচটোত আগৰেপৰা ইনষ্টল কৰি থোৱা আছে বাবে আপুনি ইয়াক মচিব নোৱাৰে। অক্ষম কৰি আপুনি এই এপ্‌টো অফ কৰে আৰু ইয়াক আপোনাৰ ডিভাইচৰ পৰা লুকুৱায়।"</string>
     <string name="app_permission_manager" msgid="3903811137630909550">"অনুমতি পৰিচালক"</string>
-    <string name="never_ask_again" msgid="4728762438198560329">"পুনৰাই নুসুধিব"</string>
+    <string name="never_ask_again" msgid="4728762438198560329">"পুনৰ নুসুধিব"</string>
     <string name="no_permissions" msgid="3881676756371148563">"কোনো অনুমতি নাই"</string>
     <string name="additional_permissions" msgid="5801285469338873430">"অতিৰিক্ত অনুমতি"</string>
     <string name="app_permissions_info_button_label" msgid="7633312050729974623">"এপৰ তথ্য খোলক"</string>
@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"নীতি অনুসৰি নেপথ্যৰ এক্সেছ সক্ষম কৰা হ’ল"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"নীতি অনুসৰি অগ্ৰভূমিৰ এক্সেছ সক্ষম কৰা হ’ল"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"প্ৰশাসকে নিয়ন্ত্ৰিত কৰা"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"প্ৰশাসক ব্যৱহাৰকাৰীয়ে পৰিচালনা কৰা অনুমতি"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"প্ৰশাসকে নেপথ্যৰ এক্সেছ অক্ষম কৰি ৰাখিছে"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"প্ৰশাসকে নেপথ্যৰ এক্সেছ সক্ষম কৰি ৰাখিছে"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"প্ৰশাসকে অগ্ৰভূমিৰ এক্সেছ সক্ষম কৰি ৰাখিছে"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"গোপনীয়তাৰ ডেশ্বব’ৰ্ড"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"এপৰ অনুমতি"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI সহায়কৰ কাৰ্যকলাপ"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"ডেটাৰ লগ"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"ডেটা লগ আৰু সাৰাংশ ডাউনল’ড কৰক"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"কোনো AI সহায়ক ইনষ্টল কৰা হোৱা নাই"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"যোৱা ২৪ ঘণ্টাত কোনো এক্সেছ নাই"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"যোৱা ৭ দিনত কোনো এক্সেছ নাই"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"অনুমতি নাই"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g>ত <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"আটাইবোৰ ফাইল এক্সেছ কৰিব পৰা অধিক এপ্‌ চাওক"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"সম্পৰ্ক পৰিচালনা কৰিব পৰা অধিক এপ্‌ চাওক"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;এপ্‌টোক কাম কৰি থাকিবলৈ অনুমতি দিয়ক&lt;/b&gt;&lt;br&gt;&lt;br&gt;কোনো এপে কাম কৰি থাকিবলৈ, ইয়াক আপোনাৰ স্থানীয় নেটৱৰ্ক এক্সেছ কৰিবলৈ আৰু কেৱল এই নেটৱৰ্কৰ ডিভাইচসমূহৰ সৈতে সংযোগ কৰিবলৈ অনুমতি দিয়া হ’ব পাৰে।&lt;br&gt;&lt;br&gt;আপুনি এপ্‌টোক আটাইবোৰ নিকটৱৰ্তী ডিভাইচ বিচাৰি উলিয়াবলৈ আৰু সেইসমূহৰ সৈতে সংযোগ কৰিবলৈ অনুমতি নিদিয়া পৰ্যন্ত এপ্‌টোৱে ব্লুটুথ আৰু অন্য প্ৰযুক্তি ব্যৱহাৰ কৰি ডিভাইচসমূহৰ সৈতে সংযোগ কৰিব নোৱাৰে।"</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;এপ্‌টোক কাম কৰি থাকিবলৈ অনুমতি দিয়া হৈছে&lt;/b&gt;&lt;br&gt;&lt;br&gt;কোনো এপে কাম কৰি থাকিবলৈ, ইয়াক আপোনাৰ স্থানীয় নেটৱৰ্ক এক্সেছ কৰিবলৈ আৰু কেৱল এই নেটৱৰ্কৰ ডিভাইচসমূহৰ সৈতে সংযোগ কৰিবলৈ অনুমতি দিয়া হ’ব পাৰে।&lt;br&gt;&lt;br&gt;আপুনি এপ্‌টোক আটাইবোৰ নিকটৱৰ্তী ডিভাইচ বিচাৰি উলিয়াবলৈ আৰু সেইসমূহৰ সৈতে সংযোগ কৰিবলৈ অনুমতি নিদিয়া পৰ্যন্ত এপ্‌টোৱে ব্লুটুথ আৰু অন্য প্ৰযুক্তি ব্যৱহাৰ কৰি ডিভাইচসমূহৰ সৈতে সংযোগ কৰিব নোৱাৰে।"</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{১ দিন}one{# দিন}other{# দিন}}"</string>
@@ -350,7 +355,7 @@
     <string name="app_perms_7d_access" msgid="4945055548894683751">"অন্তিমবাৰ <xliff:g id="TIME_DATE_0">%1$s</xliff:g>ত <xliff:g id="TIME_DATE_1">%2$s</xliff:g> বজাত এক্সেছ কৰা হৈছিল"</string>
     <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"যোৱা ২৪ ঘণ্টাত এক্সেছ কৰিছে"</string>
     <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"যোৱা ৭ দিনত এক্সেছ কৰিছে"</string>
-    <string name="app_perms_24h_access_background" msgid="3413674718969576843">"অন্তিমবাৰ <xliff:g id="TIME_DATE">%1$s</xliff:g>ত এক্সেছ কৰিছে • সকলো সময়ৰ বাবে অনুমতি দিয়া হৈছে"</string>
+    <string name="app_perms_24h_access_background" msgid="3413674718969576843">"অন্তিমবাৰ <xliff:g id="TIME_DATE">%1$s</xliff:g>ত এক্সেছ কৰা হৈছিল • সকলো সময়ৰ বাবে অনুমতি দিয়া হৈছে"</string>
     <string name="app_perms_24h_access_yest_background" msgid="9174750810998076725">"অন্তিমবাৰ কালি <xliff:g id="TIME_DATE">%1$s</xliff:g>ত এক্সেছ কৰিছে • সকলো সময়ৰ বাবে অনুমতি দিয়া হৈছে"</string>
     <string name="app_perms_7d_access_background" msgid="408099213372185627">"অন্তিমবাৰ <xliff:g id="TIME_DATE_0">%1$s</xliff:g>ত <xliff:g id="TIME_DATE_1">%2$s</xliff:g> বজাত এক্সেছ কৰা হৈছিল • সকলো সময়ৰ বাবে অনুমতি দিয়া হয়"</string>
     <string name="app_perms_content_provider_24h_background" msgid="3825902995186961496">"যোৱা ২৪ ঘণ্টাত এক্সেছ কৰিছে • সকলো সময়ৰ বাবে অনুমতি দিয়া হয়"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"যিবোৰ এপে আপোনাক ইণ্টাৰনেট আৰু আপুনি টিপা ডিছপ্লে’ লিংকৰ এক্সেছ দিয়ে"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g>ক আপোনাৰ ডিফ’ল্ট ব্ৰাউজাৰ এপ্‌ হিচাপে ছেট কৰিবনে?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"কোনো অনুমতিৰ প্ৰয়োজন নাই"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"ডিফ’ল্ট সন্ধান ইঞ্জিনৰ এপ্‌"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"সন্ধান ইঞ্জিনৰ এপ্‌"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"আপোনাৰ গৃহ স্ক্ৰীনত থকা ডিফ’ল্ট সন্ধান বাৰৰ পৰা সূচীবদ্ধ এপ্‌সমূহে আপোনাক ৱেবত সন্ধান কৰিবলৈ দিয়ে।\n\nআপোনাৰ অন্য এপ্‌সমূহে বেলেগ এটা সন্ধান ইঞ্জিন ব্যৱহাৰ কৰিব পাৰে।"</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"আপোনাৰ গৃহ স্ক্ৰীনত <xliff:g id="APP_NAME">%1$s</xliff:g> ব্যৱহাৰ কৰিবনে?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"আপোনাৰ গৃহ স্ক্ৰীনত থকা ডিফ’ল্ট সন্ধান বাৰত এই এপ্‌টো ব্যৱহাৰ কৰা হ’ব"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"ডিফ’ল্ট ফ’ন এপ্"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"ফ’ন এপ্"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"যিবোৰ এপে আপোনাক নিজৰ ডিভাইচৰ পৰা টেলিফ’ন কল কৰিবলৈ বা গ্ৰহণ কৰিবলৈ অনুমতি দিয়ে"</string>
@@ -436,8 +446,9 @@
     <string name="role_wallet_request_title" msgid="4770217108262737093">"<xliff:g id="APP_NAME">%1$s</xliff:g>ক আপোনাৰ ডিফ’ল্ট Wallet এপ্‌ হিচাপে ছেট কৰিবনে?"</string>
     <string name="role_wallet_request_description" msgid="6305487425777483053">"কোনো অনুমতিৰ প্ৰয়োজন নাই"</string>
     <string name="request_role_current_default" msgid="738722892438247184">"বৰ্তমানৰ ডিফ’ল্ট"</string>
-    <string name="request_role_dont_ask_again" msgid="3556017886029520306">"পুনৰায় নুসুধিব"</string>
+    <string name="request_role_dont_ask_again" msgid="3556017886029520306">"পুনৰ নুসুধিব"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"ডিফ’ল্ট ৰূপে ছেট কৰক"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"এতিয়া নহয়"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"&lt;b&gt;ফ’ন কল&lt;/b&gt;ত মাইক্ৰ’ফ’ন ব্যৱহাৰ কৰা হৈছে"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"&lt;b&gt;ভিডিঅ’ কল&lt;/b&gt;ত কেমেৰা আৰু মাইক্ৰ’ফ’ন ব্যৱহাৰ কৰা হৈছে"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"&lt;b&gt;ভিডিঅ’ কল&lt;/b&gt;ত কেমেৰা ব্যৱহাৰ কৰা হৈছে"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"নাই"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(ছিষ্টেম ডিফ\'ল্ট)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"কোনো এপ্‌ নাই"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"এই কাৰ্যটো সম্পাদন কৰিবৰ বাবে কোনো এপ্‌ ইনষ্টল কৰা হোৱা নাই"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"সলনি কৰক"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"বৰ্তমানৰ এপ্‌টো ৰাখক"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"অন্য NFC সেৱা"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>স্কেমাৰসকলে আপোনাক এটা এপৰ বাবে সাধ্য সুবিধাৰ এক্সেছৰ অনুমতি দিবলৈ কৈ আপোনাৰ ডিভাইচৰ নিয়ন্ত্ৰণ ল’বলৈ চেষ্টা কৰিব পাৰে।"</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>ফ’ন কলত বাৰ্তালাপ চলি থকাৰ সময়ত প্ৰৱঞ্চকে প্ৰায়ে এই ধৰণৰ কাৰ্য কৰিবলৈ অনুৰোধ কৰে। আপুনি বিশ্বাস নকৰা কোনো লোকে যদি আপোনাক এই কাৰ্যটো কৰিবলৈ নিৰ্দেশনা দিয়ে, সেয়া প্ৰৱঞ্চনা হ’ব পাৰে।"</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"এপ্‌টোক <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>ৰ এক্সেছ প্ৰত্যাখ্যান কৰা হৈছে"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"এপ্‌টোৱে সংবেদনশীল অনুমতি এক্সেছ কৰিবলৈ অনুৰোধ কৰিছে, যিটোৱে আপোনাৰ ব্যক্তিগত আৰু বিত্তীয় তথ্য বিপদাপন্ন কৰিব পাৰে।<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>এপ্‌টোৱে এই প্ৰতিবন্ধিত অনুমতিটোৰ অবিহনে সঠিককৈ কাম নকৰাটো সম্ভৱ হ’ব পাৰে। &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;কেনেকৈ এক্সেছৰ অনুমতি দিব লাগে জানক&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"এপ্‌টোক ডিফ’ল্ট <xliff:g id="ROLE_NAME">%1$s</xliff:g>ৰ এক্সেছ প্ৰত্যাখ্যান কৰা হৈছে"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"আপোনাৰ ফ’নটো চাওক"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"আপোনাৰ ফ’নটোৰ সৈতে সংযোগ কৰিব পৰা নগ’ল"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"পুনৰ চেষ্টা কৰিবনে?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"এজেণ্টসকল"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"এপ্‌সমূহত তথ্য এক্সেছ কৰিব আৰু কাৰ্যব্যৱস্থা গ্ৰহণ কৰিব পৰা এজেণ্টসকল"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"এজেণ্টসকল"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"এই ডিভাইচটোত এজেণ্টসকলৰ বাবে এক্সেছ পৰিচালনা কৰক"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"কোনো এজেণ্ট এপ্‌ উপলব্ধ নহয়"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"এই সুবিধাটো সক্ষম কৰিবলৈ আপোনাৰ ডিভাইচত এটা এজেণ্ট এপ্‌ ইনষ্টল কৰক"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"এপৰ এক্সেছ"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"এই এজেণ্টে তথ্য লাভ কৰিবলৈ আৰু আপোনাৰ বাবে ব্যৱস্থা গ্ৰহণ কৰিবলৈ এক্সেছ কৰিব পৰা এপ্‌ আৰু ছেটিংসমূহ"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"<xliff:g id="APP_NAME">%1$s</xliff:g>ৰ এক্সেছৰ বাবে কোনো এপ্‌ উপলব্ধ নহয়"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"ছিষ্টেম"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"এপ্‌সমূহ"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"এজেণ্টৰ এক্সেছ"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"এই এপ্‌টোত তথ্য এক্সেছ কৰিব পৰা আৰু আপোনাৰ বাবে কাৰ্যব্যৱস্থা গ্ৰহণ কৰিব পৰা এজেণ্টসকল"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"অনুমতি দিয়া হৈছে"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"অনুমতি দিয়া হোৱা নাই"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"কোনো এজেণ্টৰ এক্সেছৰ অনুমতি দিয়া হোৱা নাই"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"কোনো এজেণ্টৰ এক্সেছ অস্বীকাৰ কৰা হোৱা নাই"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"কোনো এপ্‌ এক্সেছ কৰাৰ অনুমতি দিয়া হোৱা নাই"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"কোনো এপৰ এক্সেছ অস্বীকাৰ কৰা হোৱা নাই"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"এপৰ এক্সেছে"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>লৈ এক্সেছে"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>লৈ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ৰ এক্সেছ"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"অনুমতি দিয়ক"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"অনুমতি নিদিব"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"ডিভাইচৰ ছেটিং"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>ৰ বাবে এজেণ্ট হ’বলৈ অনুমতি দিবনে?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"এই এজেণ্টগৰাকীয়ে তথ্য পাবলৈ আৰু আপোনাৰ বাবে কাৰ্য কৰিবলৈ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> এক্সেছ কৰিব পাৰিব"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"অনুমতি দিয়ক"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"অনুমতি নিদিব"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"অট’মেশ্বন"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"ডিজিটেল সহায়ক এপ্‌সমূহে আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ আপুনি অনুমতি দিয়া এপ্‌সমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰে"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{১ টা এপৰ অনুমতি আছে}one{# টা এপৰ অনুমতি আছে}other{# টা এপৰ অনুমতি আছে}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"অট’মেশ্বন"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ, <xliff:g id="APP_NAME">%1$s</xliff:g>এ আপুনি অনুমতি দিয়া এপ্‌সমূহৰ সৈতে নেপথ্যতো ভাব-বিনিময় কৰিব পাৰে।"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিবলৈ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক আপোনাৰ সহায়ক হিচাপে ছেট কৰক"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"কিছুমান ধৰণৰ অট’মেশ্বনে কেৱল আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হিচাপে ছেট কৰা এপ্‌টোৰ সৈতেহে কাম কৰে"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Assistantৰ ছেটিং"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g>ৰ এক্সেছৰ বাবে কোনো এপ্‌ উপলব্ধ নহয়"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"ছিষ্টেম"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"এপ্‌"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"অট’মেশ্বন"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ সহায়ক এপ্‌সমূহে <xliff:g id="APP_NAME">%1$s</xliff:g>ৰ সৈতে ভাব-বিনিময় কৰিব পাৰে।"</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"কিছুমান অট’মেশ্বন আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়কত প্ৰতিবন্ধিত হ’ব পাৰে।"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"অনুমতি দিয়া হৈছে"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"প্ৰতিবাৰতে সোধক"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"অনুমতি দিয়া হোৱা নাই"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"ডিফ’ল্ট ডিজিটেল সহায়ক"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"অন্য ডিজিটেল সহায়ক"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"ডিজিটেল সহায়ক"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"কোনো এপক অনুমতি দিয়া হোৱা নাই"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"এপৰ এক্সেছ"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"অট’মেশ্বন"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>ত অট’মেশ্বন ব্যৱহাৰ কৰি থকা হৈছে"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>এ আনকি নেপথ্যতো <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>ৰ সৈতে ভাব-বিনিময় কৰিব পাৰে।"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিবলৈ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক আপোনাৰ সহায়ক হিচাপে ছেট কৰক"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হ’লে এই ছেটিংসমূহ প্ৰযোজ্য হ’ব"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"সহায়ক সলনি কৰক"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"অনুমতি দিয়ক"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"প্ৰতিবাৰতে সোধক"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"অনুমতি নিদিব"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"এইটোৱে কেনেকৈ কাম কৰে"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>এ এইসমূহ ব্যৱহাৰ কৰি <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> স্বয়ংক্ৰিয় কৰিব পাৰে:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"স্ক্ৰীন অট’মেশ্বন"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> আপোনাৰ ডিফ’ল্ট সহায়ক হ’লে, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>এ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> চাব আৰু তাৰ সৈতে ভাব-বিনিময় কৰিব পাৰে, যেন আপুনি নিজেই সেয়া কৰি আছে। কেৱল <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g>ৰ স্ক্ৰীনৰ সমল <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>ৰ সৈতে শ্বেয়াৰ কৰা হয়।"</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"এপৰ সংযোগ (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>এ এটা কাৰ্যৰ ছেট প্ৰদান কৰে, যিয়ে <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>ক ইয়াৰ এপত কাৰ্য কৰিবলৈ অনুমতি দিয়ে। <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>ৰ সৈতে কোনো স্ক্ৰীনৰ সমল শ্বেয়াৰ কৰা নহয়।"</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> আৰু অন্য ডিজিটেল সহায়কে ইয়াত নেদেখুওৱা অন্য উপায়েৰে <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ব্যৱহাৰ কৰি কাৰ্যসমূহ স্বয়ংক্ৰিয় কৰিব পাৰে"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"অট’মেশ্বন"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{কোনো ডিজিটেল সহায়কৰ অনুমতি নাই}=1{১ টা ডিজিটেল সহায়কৰ অনুমতি আছে}one{# টা ডিজিটেল সহায়কৰ অনুমতি আছে}other{# টা ডিজিটেল সহায়কৰ অনুমতি আছে}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Allow &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt;ক &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; স্বয়ংক্ৰিয় কৰিবলৈ দিবনে?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ, <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g>এ আনকি নেপথ্যতো <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>ৰ সৈতে ভাব-বিনিময় কৰিব পাৰে।<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g>এ এই অনুমতিটোৰ দ্বাৰা নিয়ন্ত্ৰিত নোহোৱা ধৰণে এপ্‌সমূহ স্বয়ংক্ৰিয় কৰিব পাৰিব পাৰে।"</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"অনুমতি দিয়ক"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"কেৱল এইবাৰৰ বাবে"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"অনুমতি নিদিব"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt;ক স্ক্ৰীন আৰু এপৰ ডেটা ব্যৱহাৰ কৰিবলৈ অনুমতি দিব নেকি?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"এই সহায়কটোৱে আপোনাৰ স্ক্ৰীনত খোলা এপ্‌টোৰ পৰা তথ্য আৰু সমল এক্সেছ কৰিব পাৰিব"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"অনুমতি দিয়ক"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"স্ক্ৰীন আৰু এপৰ ডেটা ব্যৱহাৰ কৰক"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"সহায়কক আপোনাৰ স্ক্ৰীনত খোলা এপ্‌টোৰ পৰা তথ্য আৰু সমল এক্সেছ কৰিবলৈ অনুমতি দিয়ক"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>ক আপোনাৰ স্ক্ৰীনত খোলা এপ্‌টোৰ পৰা তথ্য আৰু সমল এক্সেছ কৰিবলৈ অনুমতি দিয়ক"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"সক্ৰিয় সহায় ব্যৱহাৰ কৰক"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"আপোনাৰ সহায়কে আপোনাক সঠিক সময়ত ব্যক্তিগতকৃত পৰামৰ্শ দেখুৱাবলৈ সক্ৰিয় সহায় ব্যৱহাৰ কৰিব পাৰে"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>এ আপোনাক সঠিক সময়ত ব্যক্তিগতকৃত পৰামৰ্শ দেখুৱাবলৈ সক্ৰিয় সহায় ব্যৱহাৰ কৰিব পাৰে"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"অনুমতি দিয়ক"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"অনুমতি নিদিব"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"আপুনি সঠিক অৱস্থান শ্বেয়াৰ কৰিবলৈ বাছনি কৰিলে &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;ক সেইটো এক্সেছ কৰিবলৈ অনুমতি দিব নেকি?"</string>

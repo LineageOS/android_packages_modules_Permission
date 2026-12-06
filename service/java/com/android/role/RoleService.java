@@ -24,6 +24,7 @@ import android.annotation.Nullable;
 import android.annotation.UserIdInt;
 import android.annotation.WorkerThread;
 import android.app.AppOpsManager;
+import android.app.SearchManager;
 import android.app.admin.DevicePolicyManager;
 import android.app.role.IOnRoleHoldersChangedListener;
 import android.app.role.IRoleManager;
@@ -74,7 +75,6 @@ import com.android.permission.util.UserUtils;
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.Roles;
 import com.android.role.controller.service.RoleControllerServiceImpl;
-import com.android.role.controller.util.RoleFlags;
 import com.android.server.LocalManagerRegistry;
 import com.android.server.SystemService;
 import com.android.server.role.RoleServicePlatformHelper;
@@ -122,12 +122,15 @@ public class RoleService extends SystemService implements RoleUserState.Callback
         if (SdkLevel.isAtLeastV()) {
             defaultApplicationRoles.add(RoleManager.ROLE_WALLET);
         }
-        if (RoleFlags.isProfileGroupExclusivityAvailable()) {
+        if (SdkLevel.isAtLeastB()) {
             defaultApplicationRoles.add(
                     RoleManager.ROLE_RESERVED_FOR_TESTING_PROFILE_GROUP_EXCLUSIVITY);
         }
-        if (RoleFlags.canManageDefaultNotesRolePackage()) {
+        if (SdkLevel.isAtLeastC()) {
             defaultApplicationRoles.add(RoleManager.ROLE_NOTES);
+        }
+        if (Flags.searchEngineRoleEnabled()) {
+            defaultApplicationRoles.add(RoleManager.ROLE_SEARCH_ENGINE);
         }
         DEFAULT_APPLICATION_ROLES = defaultApplicationRoles.toArray(new String[0]);
     }
@@ -135,7 +138,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
     private static final String[] TEST_ROLES;
 
     static {
-        if (RoleFlags.isProfileGroupExclusivityAvailable()) {
+        if (SdkLevel.isAtLeastB()) {
             TEST_ROLES =
                     new String[] {RoleManager.ROLE_RESERVED_FOR_TESTING_PROFILE_GROUP_EXCLUSIVITY};
         } else {
@@ -145,6 +148,9 @@ public class RoleService extends SystemService implements RoleUserState.Callback
 
     @NonNull
     private final AppOpsManager mAppOpsManager;
+
+    @NonNull
+    private final UserManager mUserManager;
 
     @NonNull
     private final Object mLock = new Object();
@@ -191,7 +197,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
     public RoleService(@NonNull Context context) {
         super(context);
 
-        if (RoleFlags.isProfileGroupExclusivityAvailable()) {
+        if (SdkLevel.isAtLeastB()) {
             RoleControllerServiceImpl.sSetActiveUserForRoleMethod =
                     this::setActiveUserForRoleFromController;
         }
@@ -201,6 +207,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
         RoleControllerManager.initializeRemoteServiceComponentName(context);
 
         mAppOpsManager = context.getSystemService(AppOpsManager.class);
+        mUserManager = context.getSystemService(UserManager.class);
 
         LocalManagerRegistry.addManager(RoleManagerLocal.class, new Local());
 
@@ -264,7 +271,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
                     int userId = getSendingUser().getIdentifier();
                     if (DEBUG) {
                         Log.i(LOG_TAG, "Device policy changed (" + intent.getAction()
-                            + ") - re-running initial grants for user " + userId);
+                                + ") - re-running initial grants for user " + userId);
                     }
                     maybeGrantDefaultRolesAsync(userId);
                 }
@@ -277,15 +284,34 @@ public class RoleService extends SystemService implements RoleUserState.Callback
                             if (DEBUG) {
                                 Log.i(LOG_TAG, "Settings.Global.DEVICE_DEMO_MODE changed.");
                             }
-                            UserManager userManager =
-                                    context.getSystemService(UserManager.class);
-                            List<UserHandle> users = userManager.getUserHandles(true);
+                            List<UserHandle> users = mUserManager.getUserHandles(true);
                             int usersSize = users.size();
                             for (int i = 0; i < usersSize; i++) {
                                 maybeGrantDefaultRolesAsync(users.get(i).getIdentifier());
                             }
                         }
                     });
+        }
+    }
+
+    @Override
+    public void onBootPhase(int phase) {
+        // TODO: b/533427183, when clean up the flag, replace it with SDK_INT_FULL >= CINNAMON_BUN_2
+        if (Flags.searchEngineRoleEnabled()) {
+            if (phase == SystemService.PHASE_SYSTEM_SERVICES_READY) {
+                // Register a listener for search engine role availability changes excluding Wear,
+                // since the role is not available on Wear.
+                Context context = getContext();
+                if (context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH)) {
+                    return;
+                }
+
+                SearchManager searchManager = context.getSystemService(SearchManager.class);
+                searchManager.addOnSearchEngineRoleAvailabilityChangedListenerAsUser(
+                        UserHandle.ALL, ForegroundThread.getExecutor(),
+                        user -> maybeGrantDefaultRolesAsync(user.getIdentifier())
+                );
+            }
         }
     }
 
@@ -320,9 +346,10 @@ public class RoleService extends SystemService implements RoleUserState.Callback
     @MainThread
     private List<String> getLegacyFallbackDisabledRolesSync(@UserIdInt int userId) {
         AndroidFuture<List<String>> future = new AndroidFuture<>();
-        RoleController controller = new RemoteRoleController(UserHandle.of(userId), getContext());
-        controller.getLegacyFallbackDisabledRoles(ForegroundThread.getExecutor(), future::complete);
-        try {
+        try (RoleController controller = new RemoteRoleController(UserHandle.of(userId),
+                getContext())) {
+            controller.getLegacyFallbackDisabledRoles(ForegroundThread.getExecutor(),
+                    future::complete);
             return future.get(30, TimeUnit.SECONDS);
         } catch (InterruptedException | ExecutionException | TimeoutException e) {
             Log.e(LOG_TAG, "Failed to get the legacy role fallback disabled state for user "
@@ -442,6 +469,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
 
     private void onRemoveUser(@UserIdInt int userId) {
         RemoteCallbackList<IOnRoleHoldersChangedListener> listeners;
+        RoleController controller;
         RoleUserState userState;
         // UserManager still knows the user until ACTION_USER_REMOVED broadcasts are processed
         int profileParentId = UserUtils.getProfileParentIdOrSelf(userId, getContext());
@@ -450,16 +478,17 @@ public class RoleService extends SystemService implements RoleUserState.Callback
             mGrantDefaultRolesThrottledRunnables.remove(userId);
             listeners = mListeners.get(userId);
             mListeners.remove(userId);
+            controller = mControllers.get(userId);
             mControllers.remove(userId);
             userState = mUserStates.get(userId);
             mUserStates.remove(userId);
 
-            if (RoleFlags.isProfileGroupExclusivityAvailable() && userId != profileParentId) {
+            if (SdkLevel.isAtLeastB() && userId != profileParentId) {
                 RoleUserState profileParentState = mUserStates.get(profileParentId);
                 activeRoleNames = profileParentState.getActiveRolesForUser(userId);
             }
         }
-        if (RoleFlags.isProfileGroupExclusivityAvailable() && userId != profileParentId
+        if (SdkLevel.isAtLeastB() && userId != profileParentId
                 && !CollectionUtils.isEmpty(activeRoleNames)) {
             int activeRoleNamesSize = activeRoleNames.size();
             for (int i = 0; i < activeRoleNamesSize; i++) {
@@ -478,6 +507,9 @@ public class RoleService extends SystemService implements RoleUserState.Callback
 
         if (listeners != null) {
             listeners.kill();
+        }
+        if (controller != null) {
+            controller.close();
         }
         if (userState != null) {
             userState.destroy();
@@ -536,7 +568,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
      * @return {@code true} if the role is profile group exclusive, {@code false} otherwise
      */
     private static boolean isProfileGroupExclusiveRole(String roleName, Context context) {
-        if (!RoleFlags.isProfileGroupExclusivityAvailable()) {
+        if (!SdkLevel.isAtLeastB()) {
             return false;
         }
         Role role = Roles.get(context).get(roleName);
@@ -551,8 +583,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
     private void setActiveUserForRoleAsUserInternal(@NonNull String roleName,
             @UserIdInt int activeUserId, @RoleManager.ManageHoldersFlags int flags,
             boolean clearRoleHoldersForActiveUser, @UserIdInt int userId) {
-        Preconditions.checkState(RoleFlags.isProfileGroupExclusivityAvailable(),
-                "setActiveUserForRoleAsUser not available");
+        Preconditions.checkState(SdkLevel.isAtLeastB(), "setActiveUserForRoleAsUser not available");
         enforceProfileGroupExclusiveRole(roleName);
 
         if (!UserUtils.isUserExistent(userId, getContext())) {
@@ -833,7 +864,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
         public int getActiveUserForRoleAsUser(@NonNull String roleName, @UserIdInt int userId) {
             Trace.beginSection(TRACE_TAG + "_getActiveUserForRoleAsUser");
             try {
-                Preconditions.checkState(RoleFlags.isProfileGroupExclusivityAvailable(),
+                Preconditions.checkState(SdkLevel.isAtLeastB(),
                         "getActiveUserForRoleAsUser not available");
                 enforceProfileGroupExclusiveRole(roleName);
 
@@ -863,7 +894,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
                 @UserIdInt int userId) {
             Trace.beginSection(TRACE_TAG + "_setActiveUserForRoleAsUser");
             try {
-                Preconditions.checkState(RoleFlags.isProfileGroupExclusivityAvailable(),
+                Preconditions.checkState(SdkLevel.isAtLeastB(),
                         "setActiveUserForRoleAsUser not available");
                 UserUtils.enforceCrossUserPermission(userId, /* allowAll= */ false,
                         /* enforceForProfileGroup= */ true, "setActiveUserForRole", getContext());
@@ -1258,7 +1289,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
         @Override
         public List<String> getDefaultHoldersForTestAsUser(@NonNull String roleName,
                 @UserIdInt int userId) {
-            Preconditions.checkState(RoleFlags.isProfileGroupExclusivityAvailable(),
+            Preconditions.checkState(SdkLevel.isAtLeastB(),
                     "getDefaultHoldersForTest not available");
             getContext().enforceCallingOrSelfPermission(Manifest.permission.MANAGE_ROLE_HOLDERS,
                     "getDefaultHoldersForTest");
@@ -1271,7 +1302,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
         @Override
         public void setDefaultHoldersForTestAsUser(@NonNull String roleName,
                 @NonNull List<String> packageNames, @UserIdInt int userId) {
-            Preconditions.checkState(RoleFlags.isProfileGroupExclusivityAvailable(),
+            Preconditions.checkState(SdkLevel.isAtLeastB(),
                     "setDefaultHoldersForTest not available");
             getContext().enforceCallingOrSelfPermission(Manifest.permission.MANAGE_ROLE_HOLDERS,
                     "setDefaultHoldersForTest");
@@ -1284,8 +1315,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
 
         @Override
         public boolean isRoleVisibleForTestAsUser(@NonNull String roleName, @UserIdInt int userId) {
-            Preconditions.checkState(RoleFlags.isProfileGroupExclusivityAvailable(),
-                    "isRoleVisibleForTest not available");
+            Preconditions.checkState(SdkLevel.isAtLeastB(), "isRoleVisibleForTest not available");
             getContext().enforceCallingOrSelfPermission(Manifest.permission.MANAGE_ROLE_HOLDERS,
                     "isRoleVisibleForTest");
             Preconditions.checkStringNotEmpty(roleName, "roleName cannot be null or empty");
@@ -1297,8 +1327,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
         @Override
         public void setRoleVisibleForTestAsUser(@NonNull String roleName, boolean visible,
                 @UserIdInt int userId) {
-            Preconditions.checkState(RoleFlags.isProfileGroupExclusivityAvailable(),
-                    "setRoleVisibleForTest not available");
+            Preconditions.checkState(SdkLevel.isAtLeastB(), "setRoleVisibleForTest not available");
             getContext().enforceCallingOrSelfPermission(Manifest.permission.MANAGE_ROLE_HOLDERS,
                     "setRoleVisibleForTest");
             Preconditions.checkStringNotEmpty(roleName, "roleName cannot be null or empty");

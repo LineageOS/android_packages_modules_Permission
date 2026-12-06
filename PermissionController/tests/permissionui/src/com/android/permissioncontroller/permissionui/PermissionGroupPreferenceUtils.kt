@@ -17,8 +17,12 @@
 package com.android.permissioncontroller.permissionui
 
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiScrollable
+import androidx.test.uiautomator.UiSelector
 import com.android.compatibility.common.util.SystemUtil.getEventually
 import com.android.compatibility.common.util.UiAutomatorUtils2.waitFindObject
+import com.android.compatibility.common.util.UiAutomatorUtils2.waitFindObjectOrNull
+import java.util.regex.Pattern
 
 private const val SUMMARY_TEXT = "apps allowed"
 
@@ -29,7 +33,22 @@ private const val SUMMARY_TEXT = "apps allowed"
  * @return usage counts for the group of the permission
  */
 fun getUsageCountsFromUi(groupLabel: CharSequence): UsageCount {
-    waitFindObject(By.text(groupLabel.toString()))
+    try {
+        // Wait for the new scrollable container to be present on screen.
+        // Since startActivity is asynchronous, this prevents UiScrollable from latching onto a
+        // stale scrollable container from the previous screen before new activity fully renders.
+        val pkgPattern = Pattern.compile(".*permissioncontroller.*", Pattern.CASE_INSENSITIVE)
+        waitFindObjectOrNull(By.pkg(pkgPattern).scrollable(true))
+
+        // Scroll into view to ensure the item is fully visible on the screen.
+        UiScrollable(UiSelector().packageNameMatches(".*permissioncontroller.*").scrollable(true))
+            .scrollIntoView(UiSelector().text(groupLabel.toString()))
+    } catch (e: Exception) {
+        // Ignore
+    }
+
+    // Wear times out before checking the entire list of groups with default timeout
+    waitFindObject(By.text(groupLabel.toString()), 60000)
 
     return getEventually {
         val summaryText =

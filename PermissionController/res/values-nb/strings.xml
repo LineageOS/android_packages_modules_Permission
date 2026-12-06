@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Tilgang i bakgrunnen er slått på pga. retningslinjene"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Tilgang i forgrunnen er slått på pga. retningslinjene"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Kontrollert av administratoren"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Tillatelser som administreres av en administratorbruker"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Administratoren har slått av tilgang i bakgrunnen"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Administratoren har slått på tilgang i bakgrunnen"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Administratoren har slått på tilgang i forgrunnen"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Personvernoversikt"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Apptillatelser"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivitet med AI-assistent"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Datalogger"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Intelligent enhetslagring"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Last ned datalogger og sammendrag"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Ingen AI-assistent installert"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Ingen bruk de siste 24 timene"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Ingen bruk de siste 7 dagene"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Ikke tillatt"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> på <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Se flere apper som kan bruke alle filer"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Se flere apper som kan administrere kontakter"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Tillat for å holde appen i gang&lt;/b&gt;&lt;br&gt;&lt;br&gt;For at en app skal kunne fortsette å fungere, kan den få tillatelse til å bruke det lokale nettverket ditt og koble til enheter bare på dette nettverket.&lt;br&gt;&lt;br&gt;Appen kan ikke koble til enheter via Bluetooth og andre teknologier, med mindre du gir den tillatelse til å finne og koble til alle enheter i nærheten."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Tillatt for at appen skal fungere&lt;/b&gt;&lt;br&gt;&lt;br&gt;For å fungere som den skal, kan en app få tillatelse til å bruke det lokale nettverket og koble til enheter der.&lt;br&gt;&lt;br&gt;Appen kan ikke koble til enheter via Bluetooth eller andre teknologier, med mindre du gir den tillatelse til å finne og koble til alle enheter i nærheten."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 dag}other{# dager}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Apper som gir deg tilgang til internett og viser linker du trykker på"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Vil du angi <xliff:g id="APP_NAME">%1$s</xliff:g> som standard nettleserapp?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Ingen tillatelser er nødvendige"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Standard søkemotorapp"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Søkemotorapp"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Med disse søkemotorene kan du søke på nettet fra søkefeltet på startskjermen.\n\nAndre apper du har, kan bruke andre søkemotorer."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Vil du bruke <xliff:g id="APP_NAME">%1$s</xliff:g> på startskjermen?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Da blir denne søkemotoren brukt i søkefeltet på startskjermen."</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Standard telefonapp"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Telefon-app"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Apper som lar deg ringe fra og motta anrop på enheten"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Gjeldende standard"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Ikke spør igjen"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Angi som standard"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Ikke nå"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Mikrofonen brukes i &lt;b&gt;telefonanrop&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Kameraet og mikrofonen brukes i &lt;b&gt;videoanrop&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Kameraet brukes i &lt;b&gt;videoanrop&lt;/b&gt;"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Ingen"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(system­standard)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Ingen apper"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Ingen apper er installert for denne funksjonen"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Bytt"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Behold nåværende"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Andre NFC-tjenester"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Svindlere kan prøve å ta kontroll over enheten din ved å be deg om å gi en app tilgang til tilgjengelighetsfunksjoner."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Svindlere ber ofte om slike handlinger i telefonsamtaler. Hvis noen du ikke stoler på, ber deg om å gjøre dette, kan det være svindel."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Appens tilgang til <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> ble avvist"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Appen ba om tilgang til en sensitiv tillatelse som kan utsette den personlige og økonomiske informasjonen din for fare.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Det kan hende at appen ikke fungerer skikkelig uten denne begrensede tillatelsen. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Finn ut hvordan du gir tilgang&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Appen fikk ikke tillatelse til å være standard <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Sjekk telefonen"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Fikk ikke kontakt med telefonen din"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Vil du prøve på nytt?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Agenter"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Agenter som kan lese informasjon eller utføre handlinger i apper"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Agenter"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Administrer tilgang for agenter på denne enheten"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Ingen agentapper er tilgjengelige"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Installer en agentapp på enheten for å slå på denne funksjonen"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Apptilgang"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Apper og innstillinger denne agenten kan bruke for å lese informasjon og utføre handlinger for deg"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"Ingen apper er tilgjengelige for <xliff:g id="APP_NAME">%1$s</xliff:g>-tilgang"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"System"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Apper"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Agenttilgang"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Agenter som kan lese informasjon og utføre handlinger for deg i denne appen"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Tillatt"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Ikke tillatt"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Ingen agenttilganger er tillatt"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Ingen agenttilganger er avvist"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Ingen apptilganger er tillatt"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Ingen apptilganger er avvist"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Tilgang til appen"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Tilgang til <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"Tilgang til <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> for <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Tillat"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Ikke tillat"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Enhetsinnstillinger"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Vil du la <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> bli agent for <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Denne agenten kan bruke <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> for å lese info og gjøre ting for deg"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Tillat"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Ikke tillat"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Automatisering"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Digitale assistentapper kan samhandle med apper du gir tillatelse til, for å hjelpe deg med å fullføre oppgaver"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 app er tillatt}other{# apper er tillatt}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatisering"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"For å hjelpe deg med å fullføre oppgaver kan <xliff:g id="APP_NAME">%1$s</xliff:g> samhandle med appene du har gitt tillatelse til, selv i bakgrunnen."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Angi <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> som assistent for å bruke skjermautomatisering"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Noen automatiseringer fungerer bare med appen som er angitt som standard digital assistent"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Assistent-innstillinger"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Ingen apper er tilgjengelige for <xliff:g id="APP_NAME">%1$s</xliff:g>-tilgang"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"System"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apper"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatisering"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Assistentapper kan samhandle med <xliff:g id="APP_NAME">%1$s</xliff:g> for å hjelpe deg med å fullføre oppgaver."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Noen typer automatisering kan være begrenset til den digitale assistenten du har angitt som standard."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Tillatt"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Spør hver gang"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Ikke tillatt"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Standard digital assistent"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Andre digitale assistenter"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Digitale assistenter"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Ingen apper har denne tillatelsen"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Tilgang til appen"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatisering"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Bruker automatisering på <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"For å fullføre oppgaver kan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> samhandle med <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, selv i bakgrunnen."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Angi <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> som assistent for å bruke skjermautomatisering"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Innstillingene gjelder når <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> er standard digital assistent"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Bytt assistent"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Tillat"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Spør hver gang"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Ikke tillat"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Slik virker det"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"For å hjelpe deg med å fullføre oppgaver kan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> automatisere <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> med:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Skjermautomatisering"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Når <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> er standardassistenten, kan <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> se og samhandle med <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> som om du gjør det selv. Bare skjerminnholdet fra <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> deles med <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Apptilkobling (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> har et sett med handlinger som <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> får tillatelse til å utføre i appen. Skjerminnhold deles ikke med <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> og andre digitale assistenter kan muligens automatisere oppgaver med <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> på måter som ikke vises her"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatisering"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Ingen digitale assistenter er tillatt}=1{1 digital assistent er tillatt}other{# digitale assistenter er tillatt}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"La &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatisere &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"For å fullføre oppgaver kan <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> samhandle med <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, selv i bakgrunnen.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> kan kanskje automatisere apper på måter som ikke kontrolleres av denne tillatelsen."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Tillat"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Bare denne gang"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Ikke tillat"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Vil du la &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; bruke skjerm- og appdata?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Denne assistenten kan lese informasjon og innhold fra appen som er åpen på skjermen"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Tillat"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Bruk skjerm- og appdata"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Gi assistenten tilgang til informasjon og innhold fra appen som er åpen på skjermen"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Gi <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> tilgang til informasjon og innhold fra appen som er åpen på skjermen"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Bruk proaktiv hjelp"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Assistenten kan bruke proaktiv hjelp til å vise deg personlig tilpassede forslag til rett tid"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> kan bruke proaktiv hjelp til å vise deg personlig tilpassede forslag til rett tid"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Tillat"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Ikke tillat"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Vil du la &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; få tilgang til nøyaktig posisjon når du velger å dele den?"</string>

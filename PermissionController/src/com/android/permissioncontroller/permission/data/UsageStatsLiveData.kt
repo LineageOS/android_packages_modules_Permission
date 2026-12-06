@@ -57,6 +57,10 @@ private constructor(
             if (Utils.isUserDisabledOrWorkProfile(user)) {
                 continue
             }
+            // In HSUM, ignore system user for usage stats because it's for unused apps.
+            if (Utils.isHsuAppManagementEnabled() && Utils.isHeadlessSystemUser(user)) {
+                continue
+            }
             val statsManager =
                 Utils.getUserContext(app, user).getSystemService(UsageStatsManager::class.java)!!
             statsManager.queryUsageStats(interval, now - searchTimeMs, now)?.let { stats ->

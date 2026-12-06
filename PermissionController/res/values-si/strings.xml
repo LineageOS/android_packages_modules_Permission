@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"පසුබිම් ප්‍රවේශය ප්‍රතිපත්තිය මගින් සබල කර ඇත"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"පෙරබිම් ප්‍රවේශය ප්‍රතිපත්තිය මගින් සබල කර ඇත"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"පරිපාලක විසින් පාලනය කෙරේ"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"පරිපාලක පරිශීලකයෙකු විසින් අවසර කළමනාකරණය කරනු ලබයි"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"පසුබිම් ප්‍රවේශය පරිපාලක විසින් අබල කර ඇත"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"පසුබිම් ප්‍රවේශය පරිපාලක විසින් සබල කර ඇත"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"පෙරබිම් ප්‍රවේශය පරිපාලක විසින් සබල කර ඇත"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"පෞද්ගලිකත්ව උපකරණ පුවරුව"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"යෙදුම් අවසර"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI සහායක ක්‍රියාකාරකම්"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"දත්ත ලොග"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"දත්ත ලොග සහ සාරාංශ බාගන්න"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI සහායකයින් ස්ථාපනය කර නැත"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"පසුගිය පැය 24 තුළ ප්‍රවේශ නැත"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"පසුගිය දින 7 තුළ ප්‍රවේශ නැත"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"ඉඩ නොදේ"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> මත <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"සියලු ගොනු වෙත ප්‍රවේශ විය හැකි තව යෙදුම් බලන්න"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"සම්බන්ධතා කළමනාකරණය කළ හැකි තවත් යෙදුම් බලන්න"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;යෙදුම ක්‍රියාත්මකව තබා ගැනීමට ඉඩ දෙන්න&lt;/b&gt;&lt;br&gt;&lt;br&gt;යෙදුමක් ක්‍රියාත්මකව තබා ගැනීමට, එයට ඔබේ දේශීය ජාලයට ප්‍රවේශ වීමට සහ මෙම ජාලයේ උපාංග සමග පමණක් සම්බන්ධ වීමට ඉඩ දිය හැක.&lt;br&gt;&lt;br&gt;ඔබ එයට අවට ඇති සියලු උපාංග සොයා ගැනීමට සහ සම්බන්ධ වීමට ඉඩ නොදෙන්නේ නම් යෙදුමට බ්ලූටූත් සහ වෙනත් තාක්ෂණයන් භාවිතයෙන් උපාංග වෙත සම්බන්ධ විය නොහැක."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;යෙදුම ක්‍රියාත්මකව තබා ගැනීමට ඉඩ දී ඇත&lt;/b&gt;&lt;br&gt;&lt;br&gt;යෙදුමක් ක්‍රියාත්මකව තබා ගැනීමට, එයට ඔබේ දේශීය ජාලයට ප්‍රවේශ වීමට සහ මෙම ජාලයේ උපාංග සමග පමණක් සම්බන්ධ වීමට ඉඩ දිය හැක.&lt;br&gt;&lt;br&gt;ඔබ එයට අවට ඇති සියලු උපාංග සොයා ගැනීමට සහ සම්බන්ධ වීමට ඉඩ නොදෙන්නේ නම් යෙදුමට බ්ලූටූත් සහ වෙනත් තාක්ෂණයන් භාවිතයෙන් උපාංග වෙත සම්බන්ධ විය නොහැක."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{දින 1ක්}one{දින #ක්}other{දින #ක්}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"අන්තර්ජාලය වෙත ඔබට ප්‍රවේශය දෙන යෙදුම් සහ ඔබ තට්ටු කරන සංදර්ශන සබැඳි"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> ඔබේ පෙරනිමි බ්‍රවුසර යෙදුම ලෙස සකසන්නේද?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"අවසර අවශ්‍ය නැත"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"පෙරනිමි සෙවුම් යන්ත්‍ර යෙදුම"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"සෙවුම් යන්ත්‍ර යෙදුම"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"ලැයිස්තුගත යෙදුම් ඔබට ඔබේ මුල් තිරයේ පෙරනිමි සෙවුම් තීරුවෙන් අන්තර්ජාලය සෙවීමට ඉඩ දෙයි.\n\nඔබේ අනෙකුත් යෙදුම් වෙනස් සෙවුම් යන්ත්‍රයක් භාවිතා කළ හැක."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"ඔබේ මුල් තිරයෙහි <xliff:g id="APP_NAME">%1$s</xliff:g> භාවිත කරන්න ද?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"මෙම යෙදුම ඔබේ මුල් තිරයේ පෙරනිමි සෙවීම් තීරුවේ භාවිත කරනු ඇත"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"පෙරනිමි දුරකථන යෙදුම"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"දුරකථන යෙදුම"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"ඔබට ඔබේ උපාංගය මත දුරකථන ඇමතුම් කිරීමටත් ලැබීමටත් ඉඩ සලසන යෙදුම්"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"වත්මන් පෙරනිමිය"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"නැවත නොඅසන්න"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"පෙරනිමි ලෙස සකසන්න"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"දැන් නොවේ"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"මයික්‍රෆෝනය &lt;b&gt;දුරකථන ඇමතුම්&lt;/b&gt; තුළ භාවිත වේ"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"කැමරාව සහ මයික්‍රෆෝනය &lt;b&gt;වීඩියෝ ඇමතුම&lt;/b&gt; තුළ භාවිත වේ"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"කැමරාව &lt;b&gt;වීඩියෝ ඇමතුම්&lt;/b&gt; තුළ භාවිත වේ"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"කිසිවක් නැත"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(පද්ධතිය පෙරනිමි)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"යෙදුම් නොමැත"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"මෙම කාර්යය සඳහා යෙදුම් ස්ථාපනය කර නොමැත"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"වෙනස් කරන්න"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"වත්මන් එක තබා ගන්න"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"වෙනත් NFC සේවා"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>වංචාකරුවන් යෙදුමක් සඳහා ප්‍රවේශ්‍යතා ප්‍රවේශයට ඉඩ දෙන ලෙස ඉල්ලා සිටීමෙන් ඔබේ උපාංගයේ පාලනය ලබා ගැනීමට උත්සාහ කළ හැක."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>වංචාකරුවන් බොහෝ විට දුරකථන ඇමතුම් සංවාද අතරතුර මෙවැනි ක්‍රියාමාර්ග ඉල්ලා සිටියි. ඔබ විශ්වාස නොකරන කෙනෙකු විසින් මෙම ක්‍රියාමාර්ගය ගැනීමට ඔබට මඟ පෙන්වනු ලැබුවහොත්, එය වංචාවක් විය හැක."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"යෙදුම <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> වෙත ප්‍රවේශය ප්‍රතික්ෂේප කරන ලදි"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"යෙදුම ඔබේ පුද්ගලික සහ මූල්‍ය තොරතුරු අවදානමට ලක් කළ හැකි සංවේදී අවසරයකට ප්‍රවේශය ඉල්ලා ඇත.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>මෙම සීමා කළ අවසරය නොමැතිව යෙදුම නිසි ලෙස ක්‍රියා නොකරනු ඇත. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;ප්‍රවේශයට ඉඩ දෙන ආකාරය දැන ගන්න&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"යෙදුම පෙරනිමි <xliff:g id="ROLE_NAME">%1$s</xliff:g> වීමට ප්‍රවේශය ප්‍රතික්ෂේප කරන ලදි"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"ඔබේ දුරකථනය පරීක්ෂා කරන්න"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"ඔබේ දුරකථනය වෙත ළඟා විය නොහැකි විය"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"යළි උත්සාහ කරන්න ද?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"නියෝජිතයින්"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"යෙදුම්වල තතු වෙත ප්‍රවේශ විය හැකි හෝ ක්‍රියාමාර්ග ගත හැකි නියෝජිතයන්"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"නියෝජිතයින්"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"මෙම උපාංගයෙහි නියෝජිතයින් සඳහා ප්‍රවේශය කළමනාකරණය කරන්න"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"නියෝජිත යෙදුම් නොමැත"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"මෙම විශේෂාංගය සබල කිරීමට ඔබේ උපාංගයේ නියෝජිත යෙදුමක් ස්ථාපනය කරන්න"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"යෙදුම් ප්‍රවේශය"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"ඔබ වෙනුවෙන් තොරතුරු ලබා ගැනීමට සහ ක්‍රියාමාර්ග ගැනීමට මෙම නියෝජිතයාට ප්‍රවේශ විය හැකි යෙදුම් සහ සැකසීම්"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"<xliff:g id="APP_NAME">%1$s</xliff:g> ප්‍රවේශය සඳහා යෙදුම් නොමැත"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"පද්ධතිය"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"යෙදුම්"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"නියෝජිත ප්‍රවේශය"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"මෙම යෙදුම තුළ තතු වෙත ප්‍රවේශ විය හැකි සහ ඔබ වෙනුවෙන් ක්‍රියාමාර්ග ගත හැකි නියෝජිතයන්"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"ඉඩ දී ඇත"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"ඉඩ නොදෙන"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"නියෝජිත ප්‍රවේශයන් සඳහා ඉඩ නැත"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"කිසිදු නියෝජිත ප්‍රවේශයක් ප්‍රතික්ෂේප කර නැත"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"යෙදුම් ප්‍රවේශයන් සඳහා ඉඩ නැත"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"යෙදුම් ප්‍රවේශය ප්‍රතික්ෂේප කර නැත"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"යෙදුමට ප්‍රවේශය"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> වෙත ප්‍රවේශය"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> වෙත <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ප්‍රවේශය"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"ඉඩ දෙන්න"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"ඉඩ නොදෙන්න"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"උපාංග සැකසීම්"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> හට <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> සඳහා නියෝජිතයෙකු වීමට ඉඩ දෙන්න ද?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"මෙම නියෝජිතයාට තතු ලබා ගැනීමට සහ ඔබ වෙනුවෙන් ක්‍රියාමාර්ග ගැනීමට <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> වෙත ප්‍රවේශ විය හැක"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"ඉඩ දෙන්න"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"ඉඩ නොදෙන්න"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"ස්වයංකරණය"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"ඩිජිටල් සහයක යෙදුම්වලට කාර්යයන් සම්පූර්ණ කිරීමට ඔබට උදවු කරන යෙදුම් සමග අන්තර් ක්‍රියා කළ හැක"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1ක් යෙදුමකට ඉඩ දෙන ලදි}one{යෙදුම් #කට ඉඩ දී ඇත}other{යෙදුම් #කට ඉඩ දී ඇත}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ස්වයංකරණය"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"ඔබට කාර්යයන් සම්පූර්ණ කිරීමට උදවු කිරීමට, <xliff:g id="APP_NAME">%1$s</xliff:g> හට ඔබ ඉඩ දී ඇති යෙදුම් සමග, පසුබිමේ පවා අන්තර් ක්‍රියා කළ හැක."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"තිර ස්වයංකරණය භාවිතා කිරීමට <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ඔබේ සහායක ලෙස සකසන්න"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"සමහර ස්වයංකරණ වර්ග ක්‍රියා කරන්නේ ඔබේ පෙරනිමි ඩිජිටල් සහායක ලෙස සකසා ඇති යෙදුම සමග පමණි"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"සහායක සැකසීම්"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> ප්‍රවේශය සඳහා ලබා ගත හැකි යෙදුම් නොමැත"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"පද්ධතිය"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"යෙදුම්"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"ස්වයංකරණය"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"කාර්යයන් සම්පූර්ණ කිරීමට ඔබට උදවු කිරීම සඳහා සහාය යෙදුම්වලට <xliff:g id="APP_NAME">%1$s</xliff:g> සමඟ අන්තර් ක්‍රියා කළ හැක."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"සමහර ස්වයංක්‍රීයකරණ වර්ග ඔබේ පෙරනිමි ඩිජිටල් සහයකට සීමා විය හැක."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"ඉඩ දී ඇත"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"සෑම වේලාවේම අසන්න"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"ඉඩ දී නැත"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"පෙරනිමි ඩිජිටල් සහයක"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"වෙනත් ඩිජිටල් සහයකයින්"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"ඩිජිටල් සහයකයින්"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"යෙදුම් කිසිවකට අවසර නැත"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"යෙදුමට ප්‍රවේශය"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"ස්වයංකරණය"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> මත ස්වයංකරණය භාවිතා කිරීම"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"කාර්යයන් සම්පූර්ණ කිරීමට ඔබට සහාය දීමට, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> හට පසුබිමේ පවා <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> සමඟ අන්තර් ක්‍රියා කළ හැක."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"තිර ස්වයංකරණය භාවිතා කිරීමට <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ඔබේ සහායක ලෙස සකසන්න"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ඔබේ පෙරනිමි ඩිජිටල් සහායක වන විට මෙම සැකසීම් අදාළ වනු ඇත"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"සහායක වෙනස් කරන්න"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"ඉඩ දෙන්න"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"සෑම වේලාවේම අසන්න"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"ඉඩ නොදෙන්න"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"එය ක්‍රියා කරන ආකාරය"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"කාර්යයන් සම්පූර්ණ කිරීමට ඔබට සහාය වීමට, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> හට මේවා භාවිතයෙන් <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ස්වයංක්‍රීය කළ හැක:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"තිර ස්වයංක්‍රීයකරණය"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ඔබේ පෙරනිමි සහායක වන විට, ඔබ විසින්ම එය කරනවාක් මෙන් <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> හට <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> දැකීමට සහ අන්තර් ක්‍රියා කිරීමට හැක. <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> සමග බෙදා ගනු ලබන්නේ <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> තිර අන්තර්ගතය පමණි."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"යෙදුම් සම්බන්ධතාවය (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> එහි යෙදුම තුළ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> හට සිදු කිරීමට ඉඩ දෙන ක්‍රියා සමූහයක් සපයයි. කිසිදු තිර අන්තර්ගතයක් <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> සමඟ බෙදා නොගනී."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> සහ අනෙකුත් ඩිජිටල් සහායකයින්ට, මෙහි පෙන්වා නොමැති වෙනත් ක්‍රම මඟින් <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> භාවිතා කරමින් කාර්යයන් ස්වයංක්‍රීය කිරීමට හැකියාව තිබිය හැක"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ස්වයංකරණය"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{ඩිජිටල් සහයකයින්ට ඉඩ නැත}=1{1 ඩිජිටල් සහයකයෙකුට ඉඩ ඇත}one{ඩිජිටල් සහයකයින් #කට ඉඩ ඇත}other{ඩිජිටල් සහයකයින් #කට ඉඩ ඇත}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; හට &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ස්වයංකරණය කිරීමට ඉඩ දෙන්න ද?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"කාර්යයන් සම්පූර්ණ කිරීමට ඔබට සහාය වීමට, <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> හට පසුබිමේ පවා <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> සමග අන්තර් ක්‍රියා කළ හැක.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> මෙම අවසරයෙන් පාලනය නොවන ආකාරවලින් යෙදුම් ස්වයංක්‍රීය කිරීමට හැකි විය හැක."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"ඉඩ දෙන්න"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"මෙම වතාවේ පමණි"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"ඉඩ නොදෙන්න"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; හට තිරය සහ යෙදුම් දත්ත භාවිත කිරීමට ඉඩ දෙන්න ද?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"මෙම සහයකට ඔබේ තිරය මත විවෘත යෙදුමෙන් තතු සහ අන්තර්ගතයට ප්‍රවේශ වීමට හැකි වනු ඇත"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"ඉඩ දෙන්න"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"තිරය සහ යෙදුම් දත්ත භාවිතා කරන්න"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"ඔබේ තිරය මත විවෘත යෙදුමෙන් තතු සහ අන්තර්ගතයට ප්‍රවේශ වීමට සහායකට ඉඩ දෙන්න"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> හට ඔබේ තිරය මත විවෘත යෙදුමෙන් තතු සහ අන්තර්ගතයට ප්‍රවේශ වීමට ඉඩ දෙන්න"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"පූර්වසක්‍රිය සහය භාවිතා කරන්න"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"ඔබේ සහායකට පූර්වසක්‍රිය සහය භාවිත කර ඔබට නිවැරදි වේලාවට පුද්ගලායනය කළ යෝජනා පෙන්විය හැක"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> හට ඔබට නිවැරදි වේලාවට පුද්ගලායනය කළ යෝජනා පෙන්වීමට පූර්වසක්‍රිය සහය භාවිතා කළ හැක"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"ඉඩ දෙන්න"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"ඉඩ නොදෙන්න"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"ඔබ එය බෙදා ගැනීමට තෝරා ගත් විට &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; හට නිශ්චිත ස්ථානයට ප්‍රවේශ වීමට ඉඩ දෙන්න ද?"</string>

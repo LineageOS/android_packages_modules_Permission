@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Gidalerro batek atzeko planoa atzitzeko aukera gaitu du"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Gidalerro batek aurreko planoa atzitzeko aukera gaitu du"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Administratzaileak kontrolatzen du"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Administratzailea den erabiltzaile batek kudeatzen dituen baimenak"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Administratzaileak atz. planoa atzitzeko aukera desgaitu du"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Administratzaileak atzeko planoa atzitzeko aukera gaitu du"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Administratzaileak aurreko planoa atzitzeko aukera gaitu du"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Pribatutasun-panela"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Aplikazio-baimenak"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AA bidezko laguntzailearen jarduerak"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Datuen erregistroak"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Deskargatu datuen erregistroak eta laburpenak"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Ez dago AA bidezko laguntzailerik instalatuta"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Ez da atzitu azken 24 orduetan"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Ez da atzitu azken 7 egunetan"</string>
@@ -141,7 +145,7 @@
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Ez da atzitu"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"AA bidezko laguntzaile honek zure izenean informazioa lortzeko edo ekintzak gauzatzeko atzitu ditu aplikazio hauek. <xliff:g id="APP_NAME">%1$s</xliff:g> aplikazioko ezarpenetan alda dezakezu aukera hori."</string>
     <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Aplikazioak Android-en AA bidezko laguntzaileentzako eginbideen bidez atzitzean soilik agertzen da Pribatutasun-panela."</string>
-    <string name="device_assistance_title" msgid="1445976710214822208">"Gailuaren laguntza"</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"Gailuaren laguntza-aplikazioa"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Ikusi zein aplikaziok erabili berri dituzten baimenak"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g> erabiltzeko baimenaren erabilera"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"Ikusi beste baimen batzuk"</string>
@@ -278,9 +282,10 @@
     <string name="allowed_storage_scoped" msgid="5383645873719086975">"Multimedia-fitx. soilik erabiltzeko baimena dutenak"</string>
     <string name="allowed_storage_full" msgid="5356699280625693530">"Fitxategi guztiak kudeatzeko baimena dutenak"</string>
     <string name="ask_header" msgid="2633816846459944376">"Galdetu beti"</string>
-    <string name="denied_header" msgid="903209608358177654">"Baimendu gabe"</string>
+    <string name="denied_header" msgid="903209608358177654">"Baimendu gabeak"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> (<xliff:g id="DEVICE_NAME">%2$s</xliff:g>)"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Ikusi fitxategi guztiak atzi ditzaketen aplikazio gehiago"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Ikusi kontaktuak kudea ditzaketen aplikazio gehiago"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Baimena eman behar duzu aplikazioak funtzionatzen jarrai dezan&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aplikazio batek funtzionatzen jarrai dezan, baliteke sare lokalera konektatzeko eta sare horretako gailuekin soilik konektatzeko baimena izatea.&lt;br&gt;&lt;br&gt;Aplikazioa ezin da konektatu Bluetooth eta beste teknologia batzuen bidezko gailuetara, salbu eta inguruko gailu guztiak aurkitzeko eta haietara konektatzeko baimena ematen badiozu."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Aplikazioak funtzionatzen jarraitzeko&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aplikazio batek funtzionatzen jarraitzeko, baliteke sare lokalera konektatzeko eta sare horretako gailuekin soilik konektatzeko baimena izatea.&lt;br&gt;&lt;br&gt;Aplikazioa ezin da konektatu Bluetooth eta beste teknologia batzuen bidezko gailuetara, salbu eta inguruko gailu guztiak aurkitzeko eta haietara konektatzeko baimena ematen badiozu."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 egun}other{# egun}}"</string>
@@ -349,7 +354,7 @@
     <string name="app_perms_24h_access_yest" msgid="5411926024794555022">"Azken erabilera: atzo (<xliff:g id="TIME_DATE">%1$s</xliff:g>)"</string>
     <string name="app_perms_7d_access" msgid="4945055548894683751">"Azken sarbidea <xliff:g id="TIME_DATE_0">%1$s</xliff:g> (<xliff:g id="TIME_DATE_1">%2$s</xliff:g>)"</string>
     <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"Azken 24 orduetan erabilia"</string>
-    <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"Azken zazpi egunetan erabilia"</string>
+    <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"Azken 7 egunetan erabilia"</string>
     <string name="app_perms_24h_access_background" msgid="3413674718969576843">"Azken erabilera: <xliff:g id="TIME_DATE">%1$s</xliff:g> • Beti baimenduta"</string>
     <string name="app_perms_24h_access_yest_background" msgid="9174750810998076725">"Azken erabilera: atzo (<xliff:g id="TIME_DATE">%1$s</xliff:g>) • Beti baimenduta"</string>
     <string name="app_perms_7d_access_background" msgid="408099213372185627">"Azken sarbidea <xliff:g id="TIME_DATE_0">%1$s</xliff:g> (<xliff:g id="TIME_DATE_1">%2$s</xliff:g>) • Beti baimenduta"</string>
@@ -365,7 +370,7 @@
     <string name="app_perms_7d_access_all_files" msgid="8246193786397635824">"Azken sarbidea <xliff:g id="TIME_DATE_0">%1$s</xliff:g> (<xliff:g id="TIME_DATE_1">%2$s</xliff:g>) • Fitxategi guztiak"</string>
     <string name="app_perms_content_provider_24h_all_files" msgid="573104317727770850">"Azken 24 orduetan erabilia • Fitxategi guztiak"</string>
     <string name="app_perms_content_provider_7d_all_files" msgid="7962416229708835558">"Azken zazpi egunetan erabilia • Fitxategi guztiak"</string>
-    <string name="no_permissions_allowed" msgid="6081976856354669209">"Ez zaio eman baimenik"</string>
+    <string name="no_permissions_allowed" msgid="6081976856354669209">"Ez da eman baimenik"</string>
     <string name="no_permissions_denied" msgid="8159923922804043282">"Ez zaio ukatu baimenik"</string>
     <string name="no_apps_allowed" msgid="7718822655254468631">"Ez zaio eman baimena ezein aplikaziori"</string>
     <string name="no_apps_allowed_full" msgid="8011716991498934104">"Ez dago fitxategi guztiak irakurtzeko baimena duen aplikaziorik"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Interneteko sarbidea ematen dizuten eta sakatzen dituzun estekak bistaratzen dituzten aplikazioak"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> ezarri nahi duzu arakatzaile lehenetsi gisa?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Ez du behar baimenik"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Bilatzaile-aplikazio lehenetsia"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Bilatzaile-aplikazioa"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Zerrendatutako aplikazioei esker, orri nagusiko bilaketa-barra lehenetsitik bila dezakezu sarean.\n\nBaliteke beste aplikazio batzuek beste bilatzaile bat erabiltzea."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"<xliff:g id="APP_NAME">%1$s</xliff:g> orri nagusian erabili nahi duzu?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Aplikazio hau erabiliko da orri nagusiko bilaketa-barra lehenetsian"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Telefono lehenetsia"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Telefonoaren aplikazioa"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Gailuaren bidez telefono-deiak egitea eta jasotzea ahalbidetzen duten aplikazioak"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Aplikazio lehenetsia"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Ez galdetu berriro"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Ezarri lehenetsi gisa"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Orain ez"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"&lt;b&gt;Dei&lt;/b&gt; batean erabiltzen ari zara mikrofonoa"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"&lt;b&gt;Bideodei&lt;/b&gt; batean erabiltzen ari zara kamera eta mikrofonoa"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"&lt;b&gt;Bideodei&lt;/b&gt; batean erabiltzen ari zara kamera"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Bat ere ez"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(sistemaren aplikazio lehenetsia)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Ez dago aplikaziorik"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Ez dago funtzio honetarako aplikaziorik instalatuta"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Aldatu"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Mantendu oraingoa"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"NFC bidezko beste zerbitzu batzuk"</string>
@@ -487,7 +499,7 @@
     <string name="incident_report_notification_text" msgid="3376480583513587923">"<xliff:g id="APP_NAME">%1$s</xliff:g> aplikazioak arazketa-informazioa kargatu nahi du."</string>
     <string name="incident_report_dialog_title" msgid="669104389325204095">"Arazketa-datuak partekatu nahi dituzu?"</string>
     <string name="incident_report_dialog_intro" msgid="5897733669850951832">"Arazo bat hauteman du sistemak."</string>
-    <string name="incident_report_dialog_text" msgid="1819244417678973362">"<xliff:g id="DATE">%2$s</xliff:g> (<xliff:g id="TIME">%3$s</xliff:g>) datan sortutako akatsen txostena kargatzeko baimena eskatzen ari da <xliff:g id="APP_NAME_0">%1$s</xliff:g>. Akatsen txostenek zure gailuari buruzkoa den edo aplikazioek erregistratu duten informazio pertsonala dute; adibidez, erabiltzaile-izenak, kokapenari buruzko datuak, gailu-identifikatzaileak eta sareari buruzko informazioa. Informazio hori izateko fidagarriak iruditzen zaizkizun pertsona eta aplikazioekin soilik partekatu beharko zenituzke akatsen txostenak.\n\nAkatsen txostena kargatzeko baimena eman nahi diozu <xliff:g id="APP_NAME_1">%4$s</xliff:g> aplikazioari?"</string>
+    <string name="incident_report_dialog_text" msgid="1819244417678973362">"Data honetan sortutako akatsen txostena kargatzeko baimena eskatzen ari da <xliff:g id="APP_NAME_0">%1$s</xliff:g>: <xliff:g id="DATE">%2$s</xliff:g> (<xliff:g id="TIME">%3$s</xliff:g>). Akatsen txostenek zure gailuari buruzkoa den edo aplikazioek erregistratu duten informazio pertsonala dute; adibidez, erabiltzaile-izenak, kokapenari buruzko datuak, gailu-identifikatzaileak eta sareari buruzko informazioa. Informazio hori izateko fidagarriak iruditzen zaizkizun pertsona eta aplikazioekin soilik partekatu beharko zenituzke akatsen txostenak.\n\nAkatsen txostena kargatzeko baimena eman nahi diozu <xliff:g id="APP_NAME_1">%4$s</xliff:g> aplikazioari?"</string>
     <string name="incident_report_error_dialog_text" msgid="4189647113387092272">"Errore bat gertatu da <xliff:g id="APP_NAME">%1$s</xliff:g> aplikazioaren akatsen txostena prozesatzean; beraz, ezin izan dira partekatu arazketa-datu xehatuak. Barkatu eragozpenak."</string>
     <string name="incident_report_dialog_allow_label" msgid="2970242967721155239">"Eman baimena"</string>
     <string name="incident_report_dialog_deny_label" msgid="3535314290677579383">"Ukatu"</string>
@@ -713,10 +725,12 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Baliteke iruzurgileak zure gailua kontrolatzen saiatzea, aplikazio batean erabilerraztasun-eginbideak erabiltzeko baimena eskatuta."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Iruzurgileek halako ekintzak egiteko eskatu ohi dute telefono bidezko elkarrizketetan. Zure ustez fidagarria ez den norbaitek halako zerbait egiteko esaten badizu, baliteke azpikeria izatea."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Aplikazioari <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> erabiltzeko baimena ukatu zaio"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Kontuzko informazioa erabiltzeko baimen bat eskatu du aplikazioak, eta agian horrek arriskuan jarriko ditu zure informazio pertsonala eta finantzei buruzko informazioa.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Baliteke aplikazioak behar bezala ez funtzionatzea baimen murriztu hori gabe. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Lortu baimena emateko argibideak&lt;/a&gt;"</string>
-    <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Aplikazioari <xliff:g id="ROLE_NAME">%1$s</xliff:g> lehenetsia izateko baimena ukatu zaio"</string>
+    <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Aplikazioari honetarako aplikazio lehenetsia izateko baimena ukatu zaio: <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_role" msgid="6369601947905234551">"Kontuzko informazioa erabiltzeko baimen batzuk eskatu ditu aplikazioak, eta agian horrek arriskuan jarriko ditu zure informazio pertsonala eta finantzei buruzko informazioa.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Baliteke aplikazioak behar bezala ez funtzionatzea baimen murriztu horiek gabe. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Lortu baimena emateko argibideak&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_settings_default" msgid="1858092969721041576">"Aplikazioari baimena ukatu zaio"</string>
     <string name="enhanced_confirmation_dialog_desc_settings_default" msgid="6911632348359332981">"Baimen hau emanez gero, agian arriskuan jarriko dira zure informazio pertsonala eta finantzei buruzko informazioa.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Baliteke aplikazioak behar bezala ez funtzionatzea baimen murriztu hori gabe. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Lortu baimena emateko argibideak&lt;/a&gt;"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Begiratu telefonoan"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Ezin izan da konektatu telefonora"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Berriro saiatu nahi duzu?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Agenteak"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Informazioa atzi dezaketen edo aplikazioetan ekintzak egin ditzaketen agenteak"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Agenteak"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Kudeatu gailu honetako agenteen sarbidea"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Ez dago aplikazio agenterik erabilgarri"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Eginbide hori gaitzeko, instalatu aplikazio agente bat gailuan"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Aplikazioen sarbidea"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Agente honek atzi ditzakeen aplikazioak eta ezarpenak zuretzat informazioa lortzeko eta ekintzak egiteko"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"Ez dago aplikaziorik erabilgarri <xliff:g id="APP_NAME">%1$s</xliff:g> atzitzeko"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"Sistema"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Aplikazioak"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Agenteen sarbidea"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Informazioa atzi dezaketen eta aplikazio honetan zure ordez ekintzak egin ditzaketen agenteak"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Baimena dauka"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Ez dauka baimenik"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Ez zaie eman baimenik agenteei"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Ez zaie ukatu baimenik agenteei"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Ez zaie eman baimenik aplikazioei"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Ez zaie ukatu baimenik aplikazioei"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Aplikaziorako sarbidea"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> aplikaziorako sarbidea"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> aplikazioak <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> aplikaziorako duen sarbidea"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Eman baimena"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Ez eman baimenik"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Gailuaren ezarpenak"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> aplikaziorako agente izateko baimena eman nahi diozu <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> aplikazioari?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Agente honek <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> atzitu ahalko du informazioa lortzeko eta zure izenean neurriak hartzeko"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Eman baimena"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Ez eman baimenik"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Automatizazioa"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Laguntzaile digitalen aplikazioek baimena eman diezun aplikazioekin interakzioan jardun dezakete, zereginak osatzen laguntzeko"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 aplikazio baimendu da}other{# aplikazio baimendu dira}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizazioa"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Zereginak osatzen laguntzeko, <xliff:g id="APP_NAME">%1$s</xliff:g> aplikazioak baimena eman diezun aplikazioekin interakzioan jardun dezake, baita atzeko planoan ere."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Ezarri <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> laguntzaile gisa pantailaren automatizazioa erabiltzeko"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Automatizazio mota batzuk laguntzaile digital lehenetsia den aplikazioarekin soilik dabiltza"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Laguntzailea zerbitzuaren ezarpenak"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Ez dago aplikaziorik erabilgarri <xliff:g id="APP_NAME">%1$s</xliff:g> atzitzeko"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistema"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikazioak"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatizazioa"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Laguntzailearen aplikazioek <xliff:g id="APP_NAME">%1$s</xliff:g> aplikazioarekin interakzioan jardun dezakete, zereginak osatzen laguntzeko."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Baliteke automatizazio mota batzuk laguntzaile digital lehenetsira mugatuta egotea."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Baimena dauka"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Galdetu beti"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Ez dauka baimenik"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Laguntzaile digital lehenetsia"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Beste laguntzaile digital batzuk"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Laguntzaile digitalak"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Ez zaio eman baimena ezein aplikaziori"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Aplikaziorako sarbidea"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatizazioa"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> aplikazioan automatizazioa erabiltzea"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Zereginak osatzen laguntzeko, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> aplikazioak <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> aplikazioarekin interakzioan jardun dezake, baita atzeko planoan ere."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Ezarri <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> laguntzaile gisa pantailaren automatizazioa erabiltzeko"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> laguntzaile digital lehenetsia denean aplikatuko dira ezarpenak"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Aldatu laguntzailea"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Eman baimena"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Galdetu beti"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Ez eman baimenik"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Nola funtzionatzen du?"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Zereginak osatzen laguntzeko, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> aplikazioak <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> automatiza dezake hauekin:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Pantailaren automatizazioa"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> laguntzaile lehenetsia denean, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> aplikazioak <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> ikusi, eta harekin interakzioan jardun ahalko du, zeu interakzioan arituko bazina bezala. <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> aplikazioaren pantailako edukia soilik partekatzen da <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> aplikazioarekin."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Aplikazioaren konexioa (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> aplikazioak ekintza multzo bat eskaintzen du, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> aplikazioak bere aplikazioan gauza ditzan. Ez da partekatzen pantailako edukirik <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> aplikazioarekin."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"Baliteke <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> aplikazioak eta beste laguntzaile digital batzuek <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> erabilita zereginak automatizatzeko beste modu batzuk izatea"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizazioa"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Inongo laguntzaile digitalik ez du baimenik}=1{1 laguntzaile digitalek du baimena}other{# laguntzaile digitalek dute baimena}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; aplikazioari &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; automatizatzeko baimena eman?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Zereginak osatzen laguntzeko, <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> aplikazioak <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> aplikazioarekin interakzioan jardun dezake, baita atzeko planoan ere.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g>Baliteke <xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> aplikazioak beste aplikazio batzuk automatizatu ahal izatea baimen honek kontrolatzen ez dituen moduetan."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Baimendu"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Oraingoan soilik"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Ez eman baimena"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Pantailako eta aplikazioetako datuak atzitzeko baimena eman nahi diozu &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; aplikazioari?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Laguntzaileak pantailan irekita daukazun aplikazioko informazioa eta edukia atzitu ahalko ditu"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Eman baimena"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Erabili pantailako eta aplikazioetako datuak"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Eman pantailan irekita daukazun aplikazioko informazioa eta edukia atzitzeko baimena laguntzaileari"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Eman pantailan irekita daukazun aplikazioko informazioa eta edukia atzitzeko baimena <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> aplikazioari"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Erabili Laguntza proaktiboa"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Laguntzaileak Laguntza proaktiboa erabil dezake iradokizun pertsonalizatuak une egokian erakusteko"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> aplikazioak Laguntza proaktiboa erabil dezake iradokizun pertsonalizatuak une egokian erakusteko"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Eman baimena"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Ez eman baimenik"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Kokapen zehatza partekatzea aukeratzen duzunean hura erabiltzeko baimena eman nahi diozu &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; aplikazioari?"</string>

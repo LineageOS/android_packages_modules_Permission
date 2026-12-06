@@ -18,6 +18,7 @@ package com.android.permissioncontroller.common.ui.handheld;
 
 import android.app.ActionBar;
 import android.content.res.Resources;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -36,6 +37,7 @@ import com.android.modules.utils.build.SdkLevel;
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.permission.utils.Utils;
 import com.android.permissioncontroller.role.utils.UiUtils;
+import com.android.role.controller.compat.BuildCompat;
 import com.android.settingslib.HelpUtils;
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseFragment;
 
@@ -138,6 +140,13 @@ public abstract class SettingsFragment extends CollapsingToolbarBaseFragment {
             default:
                 return super.onOptionsItemSelected(item);
         }
+    }
+
+    @Override
+    protected final boolean useCollapsingToolbar() {
+        return BuildCompat.SDK_INT_FULL < Build.VERSION_CODES_FULL.CINNAMON_BUN_2
+                || getResources().getBoolean(
+                        R.bool.config_useCollapsingToolbarInDefaultAppSettings);
     }
 
     /**

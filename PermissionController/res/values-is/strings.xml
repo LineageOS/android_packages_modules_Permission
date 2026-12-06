@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Bakgrunnsaðgangur virkur vegna reglu"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Forgrunnsaðgangur virkur vegna reglu"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Stjórnað af kerfisstjóra"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Heimildir sem stjórnandi stýrir"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Bakgrunnsaðgangur gerður óvirkur af kerfisstjóra"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Bakgrunnsaðgangur gerður virkur af kerfisstjóra"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Forgrunnsaðgangur gerður virkur af kerfisstjóra"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Persónuverndarstjórnborð"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Heimildir forrits"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Virkni gervigreindarhjálpara"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Gagnaannaálar"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Sækja gagnaannála og samantektir"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Engir gervigreindarhjálparar uppsettir"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Enginn aðgangur síðasta sólarhringinn"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Enginn aðgangur síðustu sjö daga"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Ekki heimilað"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> í <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Sjá fleiri forrit sem geta opnað allar skrár"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Sjá fleiri forrit sem geta haldið utan um tengiliði"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Leyfa til að halda forriti í vinnslu&lt;/b&gt;&lt;br&gt;&lt;br&gt;Til að forrit geti haldið áfram að vinna kann það að fá aðgang staðarnetinu þínu og tengjast aðeins við tæki á þessu neti.&lt;br&gt;&lt;br&gt;Forritið getur ekki tengst við tæki um Bluetooth né aðrar tæknilausnir nema þú veitir því heimild til að finna og tengjast við öll tæki í nágrenninu."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Leyft til að halda forriti í vinnslu&lt;/b&gt;&lt;br&gt;&lt;br&gt;Til að forrit geti haldið áfram að vinna kann það að fá aðgang að staðarnetinu þínu og tengjast aðeins við tæki á þessu neti.&lt;br&gt;&lt;br&gt;Forritið getur ekki tengst við tæki um Bluetooth né aðrar tæknilausnir nema þú veitir því heimild til að finna og tengjast við öll tæki í nágrenninu."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 dagur}one{# dagur}other{# dagar}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Forrit sem veita þér aðgang að netinu og birta tengla sem þú ýtir á"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Velja <xliff:g id="APP_NAME">%1$s</xliff:g> sem sjálfgefið vafraforrit?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Engra heimilda krafist"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Sjálfgefið forrit leitarvélar"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Leitarvélarforrit"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Skráð forrit gera þér kleift að leita á vefnum úr sjálfgefinni leitarstiku á heimaskjánum.\n\nÖnnur forrit kunna að nota aðra leitarvél."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Nota <xliff:g id="APP_NAME">%1$s</xliff:g> á heimaskjánum?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Þetta forrit verður notað í sjálfgefnu leitarstikunni á heimaskjánum þínum"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Sjálfgefið símaforrit"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Símaforrit"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Forrit sem gera þér kleift að hringja og svara símtölum í tækinu"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Núverandi sjálfgefið forrit"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Ekki spyrja aftur"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Velja sem sjálfgefið"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Ekki núna"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Hljóðnemi er í notkun í &lt;b&gt;símtali&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Myndavél og hljóðnemi eru í notkun í &lt;b&gt;myndsímtali&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Myndavél er í notkun í &lt;b&gt;myndsímtali&lt;/b&gt;"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Ekkert"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Sjálfgildi kerfis)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Engin forrit"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Engin forrit uppsett fyrir þessa aðgerð"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Breyta"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Halda núverandi"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Aðrar NFC-þjónustur"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Svindlarar gætu reynt að ná stjórn yfir tækinu þínu með því að biðja um aðgang að aðgengi forrits."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Svikarar eiga það til að biðja notendur um að framkvæma aðgerðir á borð við þessa á meðan á samtali stendur. Ef einhver sem þú þekkir ekki bað þig um að framkvæma þessa aðgerð gæti verið um svik að ræða."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Forritið fékk ekki aðgang að <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Forritið bað um aðgang að heimild fyrir viðkvæmu efni sem getur stofnað persónu- og fjármálaupplýsingum þínum í hættu.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Forritið virkar hugsanlega ekki sem skyldi án þessarar takmörkuðu heimildar. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Kynntu þér hvernig þú leyfir aðgang&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Forritið fékk ekki aðgang að sjálfgefnu <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Athugaðu símann"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Ekki náðist samband við símann þinn"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Reyna aftur?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Fulltrúar"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Fulltrúar sem eru með aðgang að upplýsingum og geta gripið til aðgerða í forritum"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Fulltrúar"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Stjórna aðgangi fulltrúa í þessu tæki"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Engin fulltrúaforrit í boði"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Settu upp fulltrúaforrit í tækinu þínu til að kveikja á eiginleikanum"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Aðgangur forrita"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Forrit og stillingar þar sem þessi fulltrúi getur nálgast upplýsingar og gripið til aðgerða fyrir þína hönd"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"<xliff:g id="APP_NAME">%1$s</xliff:g> hefur ekki aðgang að neinum forritum"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"Kerfi"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Forrit"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Aðgangur fulltrúa"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Fulltrúar sem eru með aðgang að upplýsingum og geta gripið til aðgerða fyrir þína hönd í þessu forriti"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Heimilað"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Ekki heimilað"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Enginn aðgangur fulltrúa leyfður"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Engum aðgangi fulltrúa hafnað"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Enginn aðgangur forrita leyfður"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Engum aðgangi forrita hafnað"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Aðgangur að forriti"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Aðgangur að <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"Aðgangur <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> að <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Leyfa"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Ekki leyfa"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Stillingar tækis"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Leyfa <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> að gerast fulltrúi <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Þessi fulltrúi fær aðgang að <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> til að sjá upplýsingar og framkvæma aðgerðir fyrir þína hönd"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Leyfa"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Ekki leyfa"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Sjálfvirkni"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Forrit stafrænna hjálpara geta átt samskipti við forrit sem þú leyfir til að hjálpa þér að ljúka verkefnum"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 forrit leyft}one{# forrit leyft}other{# forrit leyfð}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Sjálfvirkni"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Til að auðvelda þér að ljúka verkefnum getur <xliff:g id="APP_NAME">%1$s</xliff:g> tengst og notað forritin sem þú hefur heimilað, jafnvel í bakgrunni."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Stilla <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sem hjálpara til að nota sjálfvirkni á skjá"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Sumar gerðir sjálfvirkni virka aðeins með forritinu sem er stillt sem sjálfgefinn stafrænn hjálpari"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Stillingar hjálpara"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> hefur ekki aðgang að neinum forritum"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Kerfi"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Forrit"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Sjálfvirkni"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Hjálparaforrit geta tengst og notað <xliff:g id="APP_NAME">%1$s</xliff:g> til að hjálpa þér að ljúka verkefnum."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Sumar gerðir sjálfvirkni kunna að vera takmarkaðar við sjálfgefna stafræna hjálparann þinn."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Leyft"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Spyrja í hvert skipti"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Ekki heimilað"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Sjálfgefinn stafrænn hjálpari"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Aðrir stafrænir hjálparar"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Stafrænir hjálparar"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Engin forrit leyfð"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Aðgangur að forriti"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Sjálfvirkni"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Notar sjálfvirkni í <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Til að auðvelda þér að ljúka verkefnum getur <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> átt tengst og notað <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, jafnvel í bakgrunninum."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Stilla <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sem hjálpara til að nota sjálfvirkni á skjá"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Þessar stillingar gilda þegar <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> er stillt sem sjálfgefinn stafrænn hjálpari"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Breyta hjálpara"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Leyfa"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Spyrja í hvert skipti"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Ekki leyfa"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Svona virkar þetta"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Til að auðvelda þér að ljúka verkefnum getur <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sjálfvirknivætt <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> með því að nota:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Sjálfvirkni skjás"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Þegar <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> er valið sem sjálfgefinn hjálpari getur <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> séð og notað <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> eins og þú. Aðeins skjáefni <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> er deilt með <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Forritatenging (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> býður upp á tilteknar aðgerðir sem það veitir <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> heimild til að framkvæma í forritinu sínu. Engu skjáefni er deilt með <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> og aðrir stafrænir hjálparar geta hugsanlega sjálfvirknivætt verkefni með því að nota <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> á annan hátt sem er ekki sýndur hér"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Sjálfvirkni"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Engir stafrænir hjálparar leyfðir}=1{Einn stafrænn hjálpari leyfður}one{# stafrænn hjálpari leyfður}other{# stafrænir hjálparar leyfðir}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Viltu leyfa &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; að gera &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; sjálfvirkt?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Til að auðvelda þér að ljúka verkefnum getur <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> tengst og notað <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, jafnvel í bakgrunni.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> getur hugsanlega sjálfvirknivætt forrit með hætti sem þessi heimild nær ekki til."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Leyfa"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Aðeins í þetta skipti"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Ekki leyfa"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Leyfa &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; að nota skjá- og forritagögn?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Þessi hjálpari mun geta séð upplýsingar og efni forritsins sem er opið á skjánum"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Leyfa"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Nota skjá- og forritsgögn"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Veita hjálpara aðgang að upplýsingum og efni úr forritinu sem er opið á skjánum"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Leyfa <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> að fá aðgang að upplýsingum og efni úr forritinu sem er opið á skjánum"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Nota forvirka aðstoð"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Hjálparinn getur notað forvirka aðstoð til að sýna þér sérsniðnar tillögur á réttum tíma"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> getur notað forvirka aðstoð til að sýna þér sérsniðnar tillögur á réttum tíma"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Leyfa"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Ekki leyfa"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Veita &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; aðgang að nákvæmri staðsetningu þinni þegar þú deilir henni?"</string>

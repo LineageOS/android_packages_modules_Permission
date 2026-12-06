@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Piekļuve fonā iespējota saskaņā ar politiku"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Piekļuve priekšplānā iespējota saskaņā ar politiku"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Kontrolē administrators"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Atļaujas, ko pārvalda lietotājs ar administratora tiesībām"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Administrators atspējoja piekļuvi fonā"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Administrators iespējoja piekļuvi fonā"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Administrators iespējoja piekļuvi priekšplānā"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Konfidenc. panelis"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Lietotņu atļaujas"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"MI asistenta darbības"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Datu žurnāli"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Lejupielādēt datu žurnālus un kopsavilkumus"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Nav instalēts neviens MI asistents"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Pēdējo 24 stundu laikā nav bijusi neviena piekļuve"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Pēdējo 7 dienu laikā nav bijusi neviena piekļuve"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Nav atļauts"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"Atļauja <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> šajā ierīcē: <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Skatīt citas lietotnes, kas drīkst piekļūt visiem failiem"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Skatīt citas lietotnes, kas var pārvaldīt kontaktpersonas"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Atļaut, lai lietotne varētu darboties&lt;/b&gt;&lt;br&gt;&lt;br&gt;Lai lietotne darbotos, tai var būt atļauts piekļūt jūsu lokālajam tīklam un izveidot savienojumu tikai ar šajā tīklā esošajām ierīcēm.&lt;br&gt;&lt;br&gt;Lietotne nevar izveidot savienojumu ar ierīcēm, izmantojot Bluetooth un citas tehnoloģijas, ja vien neatļaujat tai atrast visas tuvumā esošās ierīces un izveidot savienojumu ar tām."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Atļauta, lai lietotne varētu darboties&lt;/b&gt;&lt;br&gt;&lt;br&gt;Lai lietotne darbotos, tai var būt atļauts piekļūt jūsu lokālajam tīklam un izveidot savienojumu tikai ar šajā tīklā esošajām ierīcēm.&lt;br&gt;&lt;br&gt;Lietotne nevar izveidot savienojumu ar ierīcēm, izmantojot Bluetooth un citas tehnoloģijas, ja vien neatļaujat tai atrast visas tuvumā esošās ierīces un izveidot savienojumu ar tām."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 diena}zero{# dienu}one{# diena}other{# dienas}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Lietotnes, kas sniedz jums piekļuvi internetam un atver saites, kam jūs pieskaraties"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Vai vēlaties iestatīt lietotni <xliff:g id="APP_NAME">%1$s</xliff:g> kā noklusējuma pārlūka lietotni?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Atļaujas nav nepieciešamas"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Noklusējuma meklētājprogrammas lietotne"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Meklētājprogrammas lietotne"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Sarakstā uzskaitītajās lietotnēs varat meklēt tīmeklī, izmantojot noklusējuma meklēšanas joslu sākuma ekrānā.\n\nPārējās lietotnēs var tikt izmantota cita meklētājprogramma."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Vai izmantot lietotni <xliff:g id="APP_NAME">%1$s</xliff:g> sākuma ekrānā?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Šī lietotne tiks izmantota noklusējuma meklēšanas joslā sākuma ekrānā."</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Noklusējuma tālruņa lietotne"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Tālruņa lietotne"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Lietotnes, kas ļauj jums ierīcē veikt un saņemt tālruņa zvanus"</string>
@@ -393,7 +403,7 @@
     <string name="role_dialer_request_description" msgid="6288839625724909320">"Šai lietotnei tiks piešķirta piekļuve jūsu kamerai, kontaktpersonām, mikrofonam, tālrunim un īsziņām"</string>
     <string name="role_dialer_search_keywords" msgid="3324448983559188087">"numura sastādītājs"</string>
     <string name="role_sms_label" msgid="8456999857547686640">"Noklusējuma īsziņu lietotne"</string>
-    <string name="role_sms_short_label" msgid="4371444488034692243">"Īsziņu lietotne"</string>
+    <string name="role_sms_short_label" msgid="4371444488034692243">"īsziņu lietotne"</string>
     <string name="role_sms_description" msgid="3424020199148153513">"Lietotnes, kas ļauj sūtīt un saņemt īsziņas, fotoattēlus, videoklipus un citu saturu, izmantojot tālruņa numuru"</string>
     <string name="role_sms_request_title" msgid="7953552109601185602">"Vai vēlaties iestatīt lietotni <xliff:g id="APP_NAME">%1$s</xliff:g> kā noklusējuma lietotni īsziņām?"</string>
     <string name="role_sms_request_description" msgid="2691004766132144886">"Šai lietotnei tiks piešķirta piekļuve jūsu kamerai, kontaktpersonām, failiem un multivides saturam, mikrofonam, tālrunim un īsziņām"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Pašreizējais noklusējums"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Nejautāt atkārtoti"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Iest. kā noklusējumu"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Vēlāk"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Mikrofons tiek izmantots &lt;b&gt;tālruņa zvanā&lt;/b&gt;."</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Kamera un mikrofons tiek izmantots &lt;b&gt;videozvanā&lt;/b&gt;."</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Kamera tiek izmantota &lt;b&gt;videozvanā&lt;/b&gt;."</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Nav"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Sistēmas noklusējums)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Nav lietotņu"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Šai funkcijai nav instalēta neviena lietotne"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Mainīt"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Paturēt pašreizējo"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Citi NFC pakalpojumi"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Krāpnieki var mēģināt pārņemt kontroli pār jūsu ierīci, lūdzot jums atļaut piekļuvi pieejamības funkcijām lietotnē."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Šāda veida darbību tālruņa zvana laikā bieži pieprasa krāpnieki. Ja šo darbību jums liek veikt persona, kurai neuzticaties, tas var būt krāpniecības mēģinājums."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Lietotnes piekļuve atļaujai “<xliff:g id="PERMISSION_NAME">%1$s</xliff:g>” tika liegta"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Lietotne ir pieprasījusi piekļuvi sensitīvai atļaujai, kas var apdraudēt jūsu personas un finanšu informāciju.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Iespējams, lietotne nedarbosies pareizi bez šīs ierobežotās atļaujas. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Uzziniet, kā piešķirt piekļuvi.&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Lietotnes piekļuve noklusējuma lomai “<xliff:g id="ROLE_NAME">%1$s</xliff:g>” tika liegta"</string>
@@ -730,42 +744,61 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Pārbaudiet tālruni"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Nevarēja sasniegt jūsu tālruni."</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Vai mēģināt vēlreiz?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Aģenti"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Aģenti, kas var piekļūt informācijai vai veikt darbības lietotnēs"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Aģenti"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Pārvaldīt piekļuvi aģentiem šajā ierīcē"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Nav pieejama neviena aģenta lietotne"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Lai iespējotu šo funkciju, ierīcē instalējiet aģenta lietotni"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Piekļuve lietotnēm"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Lietotnes un iestatījumi, kam šis aģents var piekļūt, lai iegūtu informāciju un veiktu darbības jūsu vārdā"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"Nav pieejama neviena lietotne, kas varētu piekļūt lietotnei <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"Sistēma"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Lietotnes"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Aģenta piekļuve"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Aģenti, kas var piekļūt informācijai un veikt darbības jūsu vārdā šajā lietotnē"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Atļauta"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Nav atļauta"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Nav atļauta neviena aģenta piekļuve"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Nav noraidīta neviena aģenta piekļuve"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Nav atļauta nevienas lietotnes piekļuve"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Nav noraidīta nevienas lietotnes piekļuve"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Piekļuve lietotnei"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Piekļuve lietotnei <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> piekļuve lietotnei <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Atļaut"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Neatļaut"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Ierīces iestatījumi"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Vai atļaut lietotnei <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> būt lietotnes <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> aģentam?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Šis aģents varēs piekļūt lietotnei <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, lai iegūtu informāciju un veiktu darbības jūsu vārdā."</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Atļaut"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Neatļaut"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Automatizācija"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Digitālo asistentu lietotnes var mijiedarboties ar jūsu atļautajām lietotnēm, lai palīdzētu jums veikt dažādus uzdevumus"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Atļauta 1 lietotne}zero{Atļautas # lietotnes}one{Atļauta # lietotne}other{Atļautas # lietotnes}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizācija"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Lai palīdzētu jums veikt dažādus uzdevumus, <xliff:g id="APP_NAME">%1$s</xliff:g> var mijiedarboties ar jūsu atļautajām lietotnēm, pat ja tās darbojas fonā."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Lai izmantotu ekrāna automatizāciju, iestatiet lietotni <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> kā savu asistentu"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Daži automatizācijas veidi darbojas tikai ar lietotni, kas ir iestatīta kā noklusējuma digitālais asistents"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Asistenta iestatījumi"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Nav pieejama neviena lietotne, kas varētu piekļūt lietotnei <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistēma"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Lietotnes"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatizācija"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Asistenta lietotnes var mijiedarboties ar lietotni <xliff:g id="APP_NAME">%1$s</xliff:g>, lai palīdzētu jums veikt dažādus uzdevumus."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Dažiem automatizācijas veidiem var tikt izmantots tikai jūsu noklusējuma digitālais asistents."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Atļauta"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Vaicāt katru reizi"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Nav atļauta"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Noklusējuma digitālais asistents"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Citi digitālie asistenti"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Digitālie asistenti"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Nav atļauta neviena lietotne"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Piekļuve lietotnei"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatizācija"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Tiek izmantota automatizācija lietotnē <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Lai palīdzētu jums veikt dažādus uzdevumus, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> var mijiedarboties ar lietotni <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, pat ja tā darbojas fonā."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Lai izmantotu ekrāna automatizāciju, iestatiet lietotni <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> kā savu asistentu"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Šie iestatījumi tiks lietoti, kad <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> būs jūsu noklusējuma digitālais asistents."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Mainīt asistentu"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Atļaut"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Vaicāt katru reizi"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Neatļaut"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Darbības pamatprincipi"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Lai palīdzētu jums veikt dažādus uzdevumus, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> var automatizēt <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, izmantojot tālāk norādīto."</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Ekrāna automatizācija"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Ja <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ir jūsu noklusējuma asistents, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> var skatīt lietotnes <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> saturu un mijiedarboties ar to tā, it kā jūs to darītu pats. Ar lietotni <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> tiek kopīgots tikai <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> ekrāna saturs."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Lietotnes savienojums (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"Lietotne <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> nodrošina darbību kopumu, ko tā atļauj lietotnei <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> veikt savā lietotnē. Ekrāna saturs netiek kopīgots ar lietotni <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> un citi digitālie asistenti var automatizēt uzdevumus, izmantojot lietotni <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> citos veidos, kas šeit nav norādīti"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizācija"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nav atļauts neviens digitālais asistents}=1{Atļauts 1 digitālais asistents}zero{Atļauti # digitālo asistentu}one{Atļauts # digitālais asistents}other{Atļauti # digitālie asistenti}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Vai atļaut lietotnei &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; piekļūt lietotnei &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Lai palīdzētu jums veikt dažādus uzdevumus, <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> var mijiedarboties ar lietotni <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, pat ja tā darbojas fonā.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> var automatizēt lietotnes veidos, ko šī atļauja nepārvalda."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Atļaut"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Tikai šoreiz"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Neatļaut"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Vai atļaut lietotnei &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; izmantot ekrāna un lietotnes datus?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Šis asistents varēs piekļūt informācijai un saturam no lietotnes, kas ir atvērta jūsu ekrānā."</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Atļaut"</string>
     <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"Neatļaut"</string>
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Ekrāna un lietotnes datu izmantošana"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Atļaujiet Asistentam piekļūt informācijai un saturam no lietotnes, kas ir atvērta jūsu ekrānā."</string>
-    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Atļaujiet lietotnei <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> piekļūt informācijai un saturam no lietotnes, kas ir atvērta jūsu ekrānā."</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Atļaut lietotnei <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> piekļūt informācijai un saturam no lietotnes, kas ir atvērta jūsu ekrānā."</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Izmantot funkciju Proaktīva palīdzība"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Asistents var izmantot proaktīvu palīdzību, lai parādītu jums personalizētus ieteikumus īstajā laikā."</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"Lietotne <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> var izmantot funkciju “Proaktīva palīdzība”, lai īstajā brīdī rādītu jums personalizētus ieteikumus."</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Atļaut"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Neatļaut"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Vai atļaut lietotnei &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; piekļūt precīzai atrašanās vietai, kad izvēlaties to kopīgot?"</string>

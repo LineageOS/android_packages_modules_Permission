@@ -31,6 +31,7 @@ import com.android.compatibility.common.util.FreezeRotationRule
 import com.android.compatibility.common.util.SystemUtil
 import com.android.safetycenter.testing.EnableSensorRule
 import com.android.safetycenter.testing.SafetyCenterActivityLauncher.launchSafetyCenterQsActivity
+import com.android.safetycenter.testing.SafetyCenterDismissKeyguardRule
 import com.android.safetycenter.testing.SafetyCenterTestConfigs
 import com.android.safetycenter.testing.SafetyCenterTestHelper
 import com.android.safetycenter.testing.SafetyCenterTestRule
@@ -59,6 +60,7 @@ class SafetyCenterQsActivityTest {
     @get:Rule(order = 3) val enableMicrophoneRule = EnableSensorRule(context, MICROPHONE)
     @get:Rule(order = 4) val safetyCenterTestRule = SafetyCenterTestRule(safetyCenterTestHelper)
     @get:Rule(order = 5) val disableAnimationRule = DisableAnimationRule()
+    @get:Rule(order = 6) val dismissKeyguardRule = SafetyCenterDismissKeyguardRule()
 
     @Before
     fun setTestConfigBeforeTest() {
@@ -81,12 +83,11 @@ class SafetyCenterQsActivityTest {
     @Test
     fun launchActivity_togglePrivacyControls_hasUpdatedDescriptions() {
         context.launchSafetyCenterQsActivity {
-            // Toggle privacy controls
+            // Toggle privacy controls and wait for state updates to prevent UI re-render races
             waitDisplayed(By.desc("Switch. Camera access. Available")) { it.click() }
-            waitDisplayed(By.desc("Switch. Mic access. Available")) { it.click() }
-
-            // Verify updated state of privacy controls
             waitDisplayed(By.desc("Switch. Camera access. Blocked"))
+
+            waitDisplayed(By.desc("Switch. Mic access. Available")) { it.click() }
             waitDisplayed(By.desc("Switch. Mic access. Blocked"))
         }
     }
@@ -95,15 +96,14 @@ class SafetyCenterQsActivityTest {
     fun launchActivity_withPermGroupUsages_displaysUsage() {
         val appOpsManager = context.getSystemService(AppOpsManager::class.java)!!
         val permissionManager = context.getSystemService(PermissionManager::class.java)!!
-        val usages =
-            SystemUtil.callWithShellPermissionIdentity {
-                appOpsManager.noteOpNoThrow(
-                    AppOpsManager.OPSTR_CAMERA,
-                    Process.myUid(),
-                    context.packageName,
-                )
-                permissionManager.getIndicatorAppOpUsageData(false)
-            }
+        val usages = SystemUtil.callWithShellPermissionIdentity {
+            appOpsManager.noteOpNoThrow(
+                AppOpsManager.OPSTR_CAMERA,
+                Process.myUid(),
+                context.packageName,
+            )
+            permissionManager.getIndicatorAppOpUsageData(false)
+        }
         val extras =
             Bundle().apply {
                 putParcelableArrayList(PermissionManager.EXTRA_PERMISSION_USAGES, ArrayList(usages))

@@ -15,9 +15,9 @@
   -->
 
 <resources>
-    <!-- START REQUEST APP FUNCTION DIALOG -->
+    <!-- START REQUEST APP INTERACTION DIALOG -->
 
-    <style name="RequestAppFunctionAccessDialogScrollView">
+    <style name="RequestAppInteractionAccessDialogScrollView">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:paddingHorizontal">24dp</item>
@@ -26,14 +26,14 @@
         <item name="android:background">@color/settingslib_materialColorSurfaceContainerHigh</item>
     </style>
 
-    <style name="RequestAppFunctionAccessDialogContent">
+    <style name="RequestAppInteractionAccessDialogContent">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">vertical</item>
         <item name="android:gravity">center_horizontal</item>
     </style>
 
-    <style name="RequestAppFunctionAccessDialogIconBar">
+    <style name="RequestAppInteractionAccessDialogIconBar">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:paddingTop">12dp</item>
@@ -42,59 +42,70 @@
         <item name="android:orientation">horizontal</item>
     </style>
 
-    <style name="RequestAppFunctionAccessDialogAgentIcon">
-        <item name="android:layout_width">60dp</item>
-        <item name="android:layout_height">60dp</item>
+    <style name="RequestAppInteractionAccessDialogDoubleIconContainer">
+        <item name="android:layout_width">100dp</item>
+        <item name="android:layout_height">68dp</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:background">@drawable/request_app_interaction_access_dialog_double_icon_background</item>
+    </style>
+
+    <style name="RequestAppInteractionAccessDialogInteractorIcon">
+        <item name="android:layout_width">52dp</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_gravity">start|center_vertical</item>
+        <item name="android:layout_marginStart">8dp</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
 
-    <style name="RequestAppFunctionAccessDialogTargetIcon">
-        <item name="android:layout_width">60dp</item>
-        <item name="android:layout_height">60dp</item>
-        <item name="android:layout_marginStart">-10dp</item>
+    <style name="RequestAppInteractionAccessDialogTargetIcon">
+        <item name="android:layout_width">28dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:layout_gravity">end|center_vertical</item>
+        <item name="android:layout_marginEnd">6dp</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
 
-    <style name="RequestAppFunctionAccessDialogTitle">
+    <style name="RequestAppInteractionAccessDialogTitle">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:layout_marginTop">12dp</item>
         <item name="android:layout_marginBottom">16dp</item>
         <item name="android:gravity">center_horizontal</item>
         <item name="android:textAppearance">@style/TextAppearance.SettingsLib.HeadlineSmall</item>
     </style>
 
-    <style name="RequestAppFunctionAccessDialogDescription">
+    <style name="RequestAppInteractionAccessDialogDescription">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:gravity">start</item>
         <item name="android:lineSpacingMultiplier">1.2</item>
         <item name="android:textAppearance">@style/TextAppearance.SettingsLib.BodyMedium</item>
         <item name="android:textSize">14sp</item>
+        <item name="android:layout_marginBottom">20dp</item>
     </style>
 
-    <style name="RequestAppFunctionAccessDialogAllowButton">
+    <style name="RequestAppInteractionAccessDialogButton"
+           parent="@android:style/Widget.DeviceDefault.Button.Borderless.Colored">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">28dp</item>
-        <item name="android:minHeight">@dimen/settingslib_expressive_space_medium3</item>
-        <item name="android:background">@drawable/settingslib_expressive_button_background_filled</item>
-        <item name="android:textAppearance">@style/TextAppearance.SettingsLib.LabelLarge</item>
-        <item name="android:textColor">@color/settingslib_materialColorOnPrimary</item>
-    </style>
-
-    <style name="RequestAppFunctionAccessDialogDontAllowButton">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">@dimen/settingslib_expressive_space_small1</item>
+        <item name="android:layout_marginTop">@dimen/settingslib_expressive_space_none</item>
         <item name="android:layout_marginBottom">@dimen/settingslib_expressive_space_extrasmall4</item>
-        <item name="android:minHeight">@dimen/settingslib_expressive_space_medium3</item>
+        <item name="android:minHeight">@dimen/settingslib_expressive_space_medium4</item>
         <item name="android:background">@drawable/settingslib_expressive_button_background_filled</item>
         <item name="android:textAppearance">@style/TextAppearance.SettingsLib.LabelLarge</item>
         <item name="android:textColor">@color/settingslib_materialColorOnPrimary</item>
     </style>
 
-    <!-- END REQUEST APP FUNCTION DIALOG -->
+    <style name="RequestAppInteractionAccessDialogAllowButton"
+           parent="@style/RequestAppInteractionAccessDialogButton"/>
+
+    <style name="RequestAppInteractionAccessDialogOnlyThisTimeButton"
+           parent="@style/RequestAppInteractionAccessDialogButton"/>
+
+    <style name="RequestAppInteractionAccessDialogDontAllowButton"
+           parent="@style/RequestAppInteractionAccessDialogButton"/>
+
+    <!-- END REQUEST APP INTERACTION DIALOG -->
 
     <!-- START REQUEST READ SCREEN CONTEXT DIALOG -->
 

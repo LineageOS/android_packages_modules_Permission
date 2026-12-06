@@ -23,6 +23,7 @@ import android.Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED
 import android.app.UiAutomation.ROTATION_FREEZE_0
 import android.app.UiAutomation.ROTATION_FREEZE_270
 import android.app.UiAutomation.ROTATION_UNFREEZE
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.PackageManager.FLAG_PERMISSION_ONE_TIME
 import android.content.pm.PackageManager.FLAG_PERMISSION_REVOKED_COMPAT
@@ -33,6 +34,7 @@ import android.cts.photopicker.lib.PhotoPickerTestRule
 import android.cts.photopicker.lib.TestMedia
 import android.cts.photopicker.lib.WithTestMedia
 import android.os.Build
+import android.provider.MediaStore
 import androidx.test.filters.FlakyTest
 import androidx.test.filters.SdkSuppress
 import androidx.test.uiautomator.By
@@ -106,9 +108,9 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
             arrayOf(READ_MEDIA_IMAGES to false, READ_MEDIA_VISUAL_USER_SELECTED to false),
             waitForWindowTransition = false,
         ) {
-            doAndWaitForWindowTransition { click(By.res(SELECT_BUTTON)) }
+            waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.waitForItem()
-            uiDevice.pressBack()
+            waitForReturnToHostActivity { uiDevice.pressBack() }
         }
         assertPermissionFlags(READ_MEDIA_IMAGES, FLAG_PERMISSION_USER_SET to false)
         assertPermissionFlags(READ_MEDIA_VISUAL_USER_SELECTED, FLAG_PERMISSION_USER_SET to false)
@@ -123,9 +125,9 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
             arrayOf(READ_MEDIA_IMAGES to true),
             waitForWindowTransition = false,
         ) {
-            doAndWaitForWindowTransition { click(By.res(SELECT_BUTTON)) }
+            waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.selectItem(0)
-            photoPickerRule.confirmSelection()
+            waitForReturnToHostActivity { photoPickerRule.confirmSelection() }
         }
         eventually {
             // USER_SELECTED should be granted, but not returned in the result
@@ -172,9 +174,9 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
             arrayOf(READ_MEDIA_IMAGES to false, READ_MEDIA_VISUAL_USER_SELECTED to true),
             waitForWindowTransition = false,
         ) {
-            doAndWaitForWindowTransition { click(By.res(SELECT_BUTTON)) }
+            waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.selectItem(0)
-            photoPickerRule.confirmSelection()
+            waitForReturnToHostActivity { photoPickerRule.confirmSelection() }
         }
 
         assertPermissionFlags(READ_MEDIA_IMAGES, FLAG_PERMISSION_USER_SET to true)
@@ -185,23 +187,23 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
     @WithTestMedia(media = [TestMedia(type = MediaType.IMAGE)])
     fun testNonImplicitAutomaticallyShowsPickerWhenUserFixed() {
         installPackage(APP_APK_PATH_LATEST)
-        requestAppPermissions(READ_MEDIA_IMAGES, waitForWindowTransition = false) {
-            doAndWaitForWindowTransition { click(By.res(SELECT_BUTTON)) }
+        requestAppPermissions(READ_MEDIA_IMAGES) {
+            waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.selectItem(0)
-            doAndWaitForWindowTransition { photoPickerRule.confirmSelection() }
+            waitForReturnToHostActivity { photoPickerRule.confirmSelection() }
         }
 
-        requestAppPermissions(READ_MEDIA_IMAGES, waitForWindowTransition = false) {
-            doAndWaitForWindowTransition { click(By.res(SELECT_BUTTON)) }
+        requestAppPermissions(READ_MEDIA_IMAGES) {
+            waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.selectItem(0)
-            doAndWaitForWindowTransition { photoPickerRule.confirmSelection() }
+            waitForReturnToHostActivity { photoPickerRule.confirmSelection() }
         }
 
         assertPermissionFlags(READ_MEDIA_VISUAL_USER_SELECTED, FLAG_PERMISSION_USER_FIXED to true)
 
         requestAppPermissions(READ_MEDIA_IMAGES, waitForWindowTransition = false) {
             photoPickerRule.waitForItem()
-            uiDevice.pressBack()
+            waitForReturnToHostActivity { uiDevice.pressBack() }
         }
     }
 
@@ -358,9 +360,9 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
             READ_MEDIA_VISUAL_USER_SELECTED to true,
             waitForWindowTransition = false,
         ) {
-            doAndWaitForWindowTransition { click(By.res(SELECT_BUTTON)) }
+            waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.selectItem(0)
-            photoPickerRule.confirmSelection()
+            waitForReturnToHostActivity { photoPickerRule.confirmSelection() }
         }
         requestAppPermissions(READ_MEDIA_IMAGES, READ_MEDIA_VIDEO) {
             click(By.res(ALLOW_ALL_BUTTON))
@@ -389,9 +391,9 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
             READ_MEDIA_VISUAL_USER_SELECTED to true,
             waitForWindowTransition = false,
         ) {
-            doAndWaitForWindowTransition { click(By.res(SELECT_BUTTON)) }
+            waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.selectItem(0)
-            doAndWaitForWindowTransition { photoPickerRule.confirmSelection() }
+            waitForReturnToHostActivity { photoPickerRule.confirmSelection() }
         }
 
         requestAppPermissions(READ_MEDIA_IMAGES, READ_MEDIA_VIDEO) {
@@ -409,9 +411,9 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
             READ_MEDIA_VISUAL_USER_SELECTED to true,
             waitForWindowTransition = false,
         ) {
-            doAndWaitForWindowTransition { click(By.res(SELECT_BUTTON)) }
+            waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.selectItem(0)
-            doAndWaitForWindowTransition { photoPickerRule.confirmSelection() }
+            waitForReturnToHostActivity { photoPickerRule.confirmSelection() }
         }
         assertAppHasPermission(ACCESS_MEDIA_LOCATION, false)
     }
@@ -425,12 +427,14 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
             READ_MEDIA_VISUAL_USER_SELECTED to true,
             waitForWindowTransition = false,
         ) {
-            doAndWaitForWindowTransition { click(By.res(SELECT_BUTTON)) }
+            waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(SELECT_BUTTON)) }
             try {
-                doAndWaitForWindowTransition { uiAutomation.setRotation(ROTATION_FREEZE_270) }
-                doAndWaitForWindowTransition { uiAutomation.setRotation(ROTATION_FREEZE_0) }
+                uiAutomation.setRotation(ROTATION_FREEZE_270)
+                uiDevice.waitForIdle()
+                uiAutomation.setRotation(ROTATION_FREEZE_0)
+                uiDevice.waitForIdle()
                 photoPickerRule.selectItem(0)
-                doAndWaitForWindowTransition { photoPickerRule.confirmSelection() }
+                waitForReturnToHostActivity { photoPickerRule.confirmSelection() }
             } finally {
                 uiAutomation.setRotation(ROTATION_UNFREEZE)
             }
@@ -443,9 +447,9 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
         installPackage(APP_APK_PATH_LATEST)
         navigateToIndividualPermissionSetting(READ_MEDIA_IMAGES)
         click(By.res(SELECT_RADIO_BUTTON))
-        doAndWaitForWindowTransition { click(By.res(EDIT_PHOTOS_BUTTON)) }
+        waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(EDIT_PHOTOS_BUTTON)) }
         photoPickerRule.selectItem(0)
-        photoPickerRule.confirmSelection()
+        waitForReturnToHostActivity { photoPickerRule.confirmSelection() }
     }
 
     @Test
@@ -453,5 +457,10 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
         installPackage(APP_APK_PATH_LATEST)
         navigateToIndividualPermissionSetting(READ_MEDIA_IMAGES)
         UiAutomatorUtils2.waitUntilObjectGone(By.res(EDIT_PHOTOS_BUTTON))
+    }
+
+    companion object {
+        private val PHOTO_PICKER_INTENT =
+            Intent(MediaStore.ACTION_USER_SELECT_IMAGES_FOR_APP).setType("image/*")
     }
 }

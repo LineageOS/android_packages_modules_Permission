@@ -39,7 +39,7 @@
     <string name="grant_dialog_button_allow_selected_photos" msgid="5497042471576153842">"Изаберите слике и видео снимке"</string>
     <string name="grant_dialog_button_allow_more_selected_photos" msgid="5145657877588697709">"Изаберите још"</string>
     <string name="grant_dialog_button_dont_select_more" msgid="6643552729129461268">"Ништа више"</string>
-    <string name="grant_dialog_button_deny_anyway" msgid="7225905870668915151">"Ионако не дозволи"</string>
+    <string name="grant_dialog_button_deny_anyway" msgid="7225905870668915151">"Ипак не дозволи"</string>
     <string name="grant_dialog_button_dismiss" msgid="1930399742250226393">"Одбаци"</string>
     <string name="current_permission_template" msgid="7452035392573329375">"<xliff:g id="CURRENT_PERMISSION_INDEX">%1$s</xliff:g> од <xliff:g id="PERMISSION_COUNT">%2$s</xliff:g>"</string>
     <string name="permission_warning_template" msgid="2247087781222679458">"Желите ли да дозволите да &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; обави следећу радњу: <xliff:g id="ACTION">%2$s</xliff:g>?"</string>
@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Приступ у позадини је омогућен смерницама"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Приступ у првом плану је омогућен смерницама"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Контролише администратор"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Дозволама управља корисник са администраторским правима"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Администратор је онемогућио приступ у позадини"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Администратор је омогућио приступ у позадини"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Администратор је омогућио приступ у првом плану"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Контролна табла за приватност"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Дозволе за апликације"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Активности AI помоћника"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Евиденције података"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Приватно рачунско језгро"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Преузми евиденције података и резимее"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Није инсталиран ниједан AI помоћник"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Нема приступа у протекла 24 сата"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Нема приступа у протеклих 7 дана"</string>
@@ -140,7 +144,7 @@
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Прикажи"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Нема приступа"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Овај AI помоћник је приступио апликацијама ради информација или радњи за вас. Тај приступ можете у сваком тренутку да промените у подешавањима апликације <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Контролна табла за приватност се приказује само за приступ апликацијама уз Android функције за AI помоћнике."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Контролна табла за приватност се приказује само када се апликацијама приступа помоћу Android функција за AI помоћнике."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Помоћ за уређај"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Прегледајте које су апликације недавно користиле дозволе"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Коришћење дозволе <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
@@ -205,11 +209,11 @@
     <string name="app_permission_button_allow_all_files" msgid="1792232272599018825">"Дозволи управљање свим датотекама"</string>
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Дозволи само приступ медијима"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Дозволи увек"</string>
-    <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Дозв. само док се апл. користи"</string>
+    <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Дозволи само док се апликација користи"</string>
     <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Дозволи да би апликација наставила да ради"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Увек дозволи све"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Питај сваки пут"</string>
-    <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Питај сваки пут или дозволи када делиш"</string>
+    <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Питај сваки пут или дозволи када делим"</string>
     <string name="app_permission_button_deny" msgid="6016454069832050300">"Не дозволи"</string>
     <string name="app_permission_button_allow_limited_access" msgid="8824410215149764113">"Дозволи ограничен приступ"</string>
     <string name="precise_image_description" msgid="6349638632303619872">"Прецизна локација"</string>
@@ -228,7 +232,7 @@
     <string name="auto_revoke_label" msgid="5068393642936571656">"Уклони дозволе ако се апликација не користи"</string>
     <string name="unused_apps_label" msgid="2595428768404901064">"Уклони дозволе и ослободи простор"</string>
     <string name="unused_apps_label_v2" msgid="7058776770056517980">"Паузирај активности ако се не користи"</string>
-    <string name="unused_apps_label_v3" msgid="693340578642156657">"Управљајте апликацијом ако се не користи"</string>
+    <string name="unused_apps_label_v3" msgid="693340578642156657">"Управљај апликацијом ако се не користи"</string>
     <string name="unused_apps_summary" msgid="8839466950318403115">"Уклоните дозволе, избришите привремене фајлове и зауставите обавештења"</string>
     <string name="unused_apps_summary_v2" msgid="5011313200815115802">"Уклоните дозволе, избришите привремене фајлове, зауставите обавештења и архивирајте апликацију"</string>
     <string name="auto_revoke_summary" msgid="5867548789805911683">"Ради заштите података, дозволе за ову апликацију се уклањају ако се апликација не користи пар месеци."</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Није дозвољено"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> на уређају <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Погледајте још апликација које имају приступ свим фајловима"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Погледајте још апликација које могу да управљају контактима"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Дозволи да би апликација наставила да ради&lt;/b&gt;&lt;br&gt;&lt;br&gt;Да би апликација наставила да ради, може јој бити дозвољено да приступа локалној мрежи и повезује се само са уређајима на тој мрежи.&lt;br&gt;&lt;br&gt;Апликација не може да се повезује са уређајима помоћу Bluetooth-а и других технологија ако јој не дозволите да проналази све уређаје у близини и повезује се са њима."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Дозвољено је да би апликација наставила да ради&lt;/b&gt;&lt;br&gt;&lt;br&gt;Да би апликација наставила да ради, може јој бити дозвољено да приступа локалној мрежи и повезује се само са уређајима на тој мрежи.&lt;br&gt;&lt;br&gt;Апликација не може да се повезује са уређајима помоћу Bluetooth-а и других технологија ако јој не дозволите да проналази све уређаје у близини и повезује се са њима."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 дан}one{# дан}few{# дана}other{# дана}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Апликације које вам дају приступ интернету и приказују линкове које можете да додирнете"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Желите ли да подесите <xliff:g id="APP_NAME">%1$s</xliff:g> као подразумевану апликацију за прегледање?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Није потребна ниједна дозвола"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Апликација подразумеваног претраживача"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Апликација претраживача"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Наведене апликације вам омогућавају да претражујете веб из подразумеване траке за претрагу на почетном екрану.\n\nДруге апликације могу да користе други претраживач."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Желите да користите <xliff:g id="APP_NAME">%1$s</xliff:g> на почетном екрану?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Ова апликација ће се користити на подразумеваној траци за претрагу на почетном екрану"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Подразумевана апл. за телефон"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Апликација за телефон"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Апликације које вам омогућавају да упућујете и примате телефонске позиве на уређају"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Тренутно подразумевана"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Не питај поново"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Подеси као подразум."</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Не сада"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Микрофон се користи у &lt;b&gt;телефонском позиву&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Камера и микрофон се користе у &lt;b&gt;видео позиву&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Камера се користи у &lt;b&gt;видео позиву&lt;/b&gt;"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Ништа"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Подразумевано за систем)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Нема апликација"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Није инсталирана ниједна апликација за ову функцију"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Промени"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Задржи актуелни"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Друге NFC услуге"</string>
@@ -566,7 +578,7 @@
     <string name="permgroupbackgroundrequestdetail_sensors" msgid="7726767635834043501">"Да бисте дозволили овој апликацији да све време приступа подацима сензора за тело, чак и када не користите апликацију, "<annotation id="link">"идите у подешавања."</annotation></string>
     <string name="permgroupupgraderequest_sensors" msgid="7576527638411370468">"Желите да &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; и даље приступа подацима сензора за тело док се апликација користи?"</string>
     <string name="permgroupupgraderequest_device_aware_sensors" msgid="5542771499929819675">"Дозвољавате да апликација &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; током коришћења и даље приступа подацима сензора за тело на: &lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
-    <string name="permgrouprequest_notifications" msgid="6396739062335106181">"Желите да дозволите да вам &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; шаље обавештења?"</string>
+    <string name="permgrouprequest_notifications" msgid="6396739062335106181">"Желите да дозволите да вам апликација &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; шаље обавештења?"</string>
     <string name="permgrouprequest_device_aware_notifications" msgid="857671638951040514">"Дозвољавате да вам апликација &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; шаље обавештења на: &lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="auto_granted_permissions" msgid="6009452264824455892">"Контролисане дозволе"</string>
     <string name="auto_granted_location_permission_notification_title" msgid="7570818224669050377">"<xliff:g id="APP_NAME">%1$s</xliff:g> има приступ локацији"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Преваранти могу да покушају да преузму контролу над уређајем тако што ће тражити да за апликацију дозволите приступ за приступачност."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Преваранти често траже овај тип радње током телефонског позива. Ако вас неко коме не верујете упућује на ову радњу, то би могла да буде превара."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Апликацији није дозвољен приступ дозволи: <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Апликација је затражила приступ осетљивој дозволи, што може да угрози безбедност личних и финансијских података.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Апликација можда неће радити исправно без ове ограничене дозволе. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Сазнајте како да дозволите приступ&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Апликацији није дозвољен приступ да постане подразумевана: <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Проверите телефон"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Повезивање са телефоном није успело"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Желите ли да пробате поново?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Агенти"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Агенти који могу да приступају информацијама или предузимају радње у апликацијама"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Агенти"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Управљајте присупом за агенте на овом уређају"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Нема доступних апликација агента"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Инсталирајте апликацију агента на уређају да бисте омогућили ову функцију"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Приступ апликацијама"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Апликације и подешавања којима овај агент може да приступа да би добијао информације и предузимао радње уместо вас"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"Нема апликација којима може да приступа апликација <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"Систем"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Апликације"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Приступ агента"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Агенти који могу да приступају информацијама и предузимају радње уместо вас у овој апликацији"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Дозвољено"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Није дозвољено"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Није дозвољен приступ ниједном агенту"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Није одбијен приступ ниједном агенту"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Није дозвољен приступ ниједној апликацији"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Није одбијен приступ ниједној апликацији"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Приступ апликацији"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Приступ за: <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"Приступ апликације <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> за: <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Дозволи"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Не дозволи"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Подешавања уређаја"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Желите ли да дозволите да <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> буде агент за апликацију <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Овај агент ће моћи да приступа апликацији <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> да би добијао информације и реаговао уместо вас"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Дозволи"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Не дозволи"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Аутоматизација"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Апликације дигиталног помоћника могу да остварују интеракцију са апликацијама којима дозволите да вам помажу у обављању задатака"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Дозвољена је 1 апликација}one{Дозвољена је # апликација}few{Дозвољене су # апликације}other{Дозвољено је # апликација}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Аутоматизација"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Да би вам помогла да обављате задатке, апликација <xliff:g id="APP_NAME">%1$s</xliff:g> може да остварује интеракцију са апликацијама које сте дозволили, чак и у позадини."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Подесите <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> као помоћник да бисте користили аутоматизацију екрана"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Неки типови аутоматизације раде само са апликацијом коју сте подесили као подразумевани дигитални помоћник"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Подешавања помоћника"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Нема апликација којима може да приступа апликација <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Систем"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Апликације"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Аутоматизација"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Апликације помоћника могу да остварују интеракцију са апликацијом <xliff:g id="APP_NAME">%1$s</xliff:g> како би вам помогле да обављате задатке."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Неки типови аутоматизације могу да буду ограничени на подразумевани дигитални помоћник."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Дозвољен"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Увек питај"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Није дозвољено"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Подразумевани дигитални помоћник"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Други дигитални помоћници"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Дигитални помоћници"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Ниједна апликација нема дозволу"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Приступ апликацији"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Аутоматизација"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Користи се аутоматизација у апликацији <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Да бисте лакше обављали задатке, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> користи апликацију <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, чак и у позадини."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Подесите <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> као помоћник да бисте користили аутоматизацију екрана"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Ова подешавања ће се применити када је <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> подразумевани дигитални помоћник"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Промени помоћника"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Дозволи"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Увек питај"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Не дозволи"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Принцип рада"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Да бисте лакше обављали задатке, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> аутоматизује апликацију <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> помоћу:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Аутоматизација екрана"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Када је <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> подразумевани помоћник, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> види и користи апликацију <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> као да то радите ви. Само се садржај екрана апликације <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> дели са: <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Повезивање апликације (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> пружа скуп радњи за које дозвољава да их <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> обавља. Садржај екрана се не дели са: <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> и други дигитални помоћници могу да аутоматизују задатке помоћу апликације <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> на друге начине који овде нису приказани"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Аутоматизација"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Није дозвољен ниједан дигитални помоћник}=1{Дозвољен је 1 дигитални помоћник}one{Дозвољен је # дигитални помоћник}few{Дозвољена су # дигитална помоћника}other{Дозвољено је # дигиталних помоћника}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Дозв. да &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; аутоматизује &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Да бисте лакше обављали задатке, <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> може да користи <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, чак и у позадини.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> ће можда моћи да аутоматизује апликације на начине које не контролише ова дозвола."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Дозволи"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Само овај пут"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Не дозволи"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Да ли дозвољавате да &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; користи податке екрана и апликација?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Овај помоћник ће моћи да приступа информацијама и садржају из апликације која је отворена на екрану"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Дозволи"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Користи податке екрана и апликација"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Дозволите помоћнику да приступа информацијама и садржају из апликације која је отворена на екрану"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Дозволите да <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> приступа информацијама и садржају из апликације која је отворена на екрану"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Користи проактивну помоћ"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Помоћник може да користи проактивну помоћ да би вам приказивао персонализоване предлоге у правом тренутку"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> може да користи проактивну помоћ да би вам приказивао персонализоване предлоге у правом тренутку"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Дозволи"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Не дозволи"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Желите ли да омогућите да &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; приступа прецизној локацији када одаберете да је делите?"</string>

@@ -46,11 +46,11 @@ import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
 
 import com.android.modules.utils.build.SdkLevel;
+import com.android.role.controller.compat.BuildCompat;
+import com.android.role.controller.compat.IntentCompat;
+import com.android.role.controller.compat.RoleManagerCompat;
 import com.android.role.controller.util.CollectionUtils;
-import com.android.role.controller.util.IntentCompat;
 import com.android.role.controller.util.PackageUtils;
-import com.android.role.controller.util.RoleFlags;
-import com.android.role.controller.util.RoleManagerCompat;
 import com.android.role.controller.util.SignedPackageUtils;
 import com.android.role.controller.util.UserUtils;
 
@@ -112,8 +112,7 @@ public class Role {
     static {
         sExclusivityValues.put(EXCLUSIVITY_NONE, true);
         sExclusivityValues.put(EXCLUSIVITY_USER, true);
-        sExclusivityValues.put(EXCLUSIVITY_PROFILE_GROUP,
-                RoleFlags.isProfileGroupExclusivityAvailable());
+        sExclusivityValues.put(EXCLUSIVITY_PROFILE_GROUP, SdkLevel.isAtLeastB());
     }
 
     /**
@@ -173,7 +172,7 @@ public class Role {
     /**
      * The minimum SDK version for this role to be available.
      */
-    private final int mMinSdkVersion;
+    private final int mMinSdkVersionFull;
 
     /**
      * Whether this role should only grant privileges when a role holder is actively added.
@@ -277,7 +276,7 @@ public class Role {
             @Nullable RoleBehavior behavior, @Nullable String defaultHoldersResourceName,
             @StringRes int descriptionResource, @Exclusivity int exclusivity,
             boolean fallBackToDefaultHolder, @Nullable Supplier<Boolean> featureFlag,
-            @StringRes int labelResource, int maxSdkVersion, int minSdkVersion,
+            @StringRes int labelResource, int maxSdkVersion, int minSdkVersionFull,
             boolean onlyGrantWhenAdded, boolean overrideUserWhenGranting,
             @StringRes int requestDescriptionResource, @StringRes int requestTitleResource,
             boolean requestable, @StringRes int searchKeywordsResource,
@@ -296,7 +295,7 @@ public class Role {
         mFeatureFlag = featureFlag;
         mLabelResource = labelResource;
         mMaxSdkVersion = maxSdkVersion;
-        mMinSdkVersion = minSdkVersion;
+        mMinSdkVersionFull = minSdkVersionFull;
         mOnlyGrantWhenAdded = onlyGrantWhenAdded;
         mOverrideUserWhenGranting = overrideUserWhenGranting;
         mRequestDescriptionResource = requestDescriptionResource;
@@ -337,7 +336,7 @@ public class Role {
 
     @Exclusivity
     public int getExclusivity() {
-        if (com.android.permission.flags.Flags.crossUserRoleEnabled() && mBehavior != null) {
+        if (mBehavior != null) {
             Integer exclusivity = mBehavior.getExclusivity();
             if (exclusivity != null) {
                 if (!sExclusivityValues.get(exclusivity)) {
@@ -503,9 +502,7 @@ public class Role {
         if (mFeatureFlag != null && !mFeatureFlag.get()) {
             return false;
         }
-        return (Build.VERSION.SDK_INT >= mMinSdkVersion
-                // Workaround to match the value 36 for B in roles.xml before SDK finalization.
-                || (mMinSdkVersion == 36 && SdkLevel.isAtLeastB()))
+        return BuildCompat.SDK_INT_FULL >= mMinSdkVersionFull
                 && Build.VERSION.SDK_INT <= mMaxSdkVersion;
     }
 
@@ -604,8 +601,7 @@ public class Role {
 
     private boolean isNonActiveUserForProfileGroupExclusiveRole(@NonNull UserHandle user,
             @NonNull Context context) {
-        if (RoleFlags.isProfileGroupExclusivityAvailable()
-                && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
+        if (SdkLevel.isAtLeastB() && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
             Context userContext = UserUtils.getUserContext(context, user);
             RoleManager userRoleManager = userContext.getSystemService(RoleManager.class);
             return !Objects.equals(userRoleManager.getActiveUserForRole(mName), user);
@@ -945,12 +941,13 @@ public class Role {
     public void grantAsUser(@NonNull String packageName, boolean dontKillApp,
             boolean overrideUser, @NonNull UserHandle user, @NonNull Context context) {
         boolean permissionOrAppOpChanged = Permissions.grantAsUser(packageName,
-                Permissions.filterBySdkVersionAsUser(mPermissions, user, context),
+                Permissions.filterByAvailabilityAsUser(mPermissions, packageName, user, context),
                 SdkLevel.isAtLeastS() ? !mSystemOnly : true, overrideUser, true, false, false,
                 user, context);
 
         List<String> appOpPermissionsToGrant =
-                Permissions.filterBySdkVersionAsUser(mAppOpPermissions, user, context);
+                Permissions.filterByAvailabilityAsUser(mAppOpPermissions, packageName, user,
+                        context);
         int appOpPermissionsSize = appOpPermissionsToGrant.size();
         for (int i = 0; i < appOpPermissionsSize; i++) {
             String appOpPermission = appOpPermissionsToGrant.get(i);
@@ -980,6 +977,21 @@ public class Role {
     }
 
     /**
+     * Check whether this role should allow revocation as user.
+     *
+     * @param packageName the package name of the application to be granted this role to
+     * @param user the user of the application
+     * @param context the {@code Context} to retrieve system services
+     */
+    public boolean shouldAllowRevocationAsUser(@NonNull String packageName,
+            @NonNull UserHandle user, @NonNull Context context) {
+        if (mBehavior == null) {
+            return true;
+        }
+        return mBehavior.shouldAllowRevocationAsUser(this, packageName, user, context);
+    }
+
+    /**
      * Revoke this role from an application.
      *
      * @param packageName the package name of the application to be granted this role to
@@ -997,26 +1009,28 @@ public class Role {
         otherRoleNames.remove(mName);
 
         List<String> permissionsToRevoke =
-                Permissions.filterBySdkVersionAsUser(mPermissions, user, context);
+                Permissions.filterByAvailabilityAsUser(mPermissions, packageName, user, context);
         ArrayMap<String, Role> roles = Roles.get(context);
         int otherRoleNamesSize = otherRoleNames.size();
         for (int i = 0; i < otherRoleNamesSize; i++) {
             String roleName = otherRoleNames.get(i);
             Role role = roles.get(roleName);
             permissionsToRevoke.removeAll(
-                    Permissions.filterBySdkVersionAsUser(role.mPermissions, user, context));
+                    Permissions.filterByAvailabilityAsUser(role.mPermissions, packageName, user,
+                            context));
         }
 
         boolean permissionOrAppOpChanged = Permissions.revokeAsUser(packageName,
                 permissionsToRevoke, true, false, overrideSystemFixedPermissions, user, context);
 
-        List<String> appOpPermissionsToRevoke = Permissions.filterBySdkVersionAsUser(
-                mAppOpPermissions, user, context);
+        List<String> appOpPermissionsToRevoke = Permissions.filterByAvailabilityAsUser(
+                mAppOpPermissions, packageName, user, context);
         for (int i = 0; i < otherRoleNamesSize; i++) {
             String roleName = otherRoleNames.get(i);
             Role role = roles.get(roleName);
             appOpPermissionsToRevoke.removeAll(
-                    Permissions.filterBySdkVersionAsUser(role.mAppOpPermissions, user, context));
+                    Permissions.filterByAvailabilityAsUser(role.mAppOpPermissions, packageName,
+                            user, context));
         }
         int appOpPermissionsSize = appOpPermissionsToRevoke.size();
         for (int i = 0; i < appOpPermissionsSize; i++) {
@@ -1076,9 +1090,7 @@ public class Role {
      */
     public void onHolderAddedAsUser(@NonNull String packageName, @NonNull UserHandle user,
             @NonNull Context context) {
-        if (RoleFlags.isProfileGroupExclusivityAvailable()
-                && com.android.permission.flags.Flags.crossUserRoleUxBugfixEnabled()
-                && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
+        if (SdkLevel.isAtLeastB() && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
             UserHandle profileParent = UserUtils.getProfileParentOrSelf(user, context);
             RoleManagerCompat.setRoleFallbackEnabledAsUser(this, true, profileParent, context);
         } else {
@@ -1122,8 +1134,7 @@ public class Role {
      */
     public void onNoneHolderSelectedAsUser(@NonNull UserHandle user, @NonNull Context context) {
         RoleManagerCompat.setRoleFallbackEnabledAsUser(this, false, user, context);
-        if (RoleFlags.isProfileGroupExclusivityAvailable()
-                && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
+        if (SdkLevel.isAtLeastB() && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
             RoleManager roleManager = context.getSystemService(RoleManager.class);
             roleManager.setActiveUserForRole(mName, user, 0);
         }
@@ -1191,9 +1202,7 @@ public class Role {
     @Nullable
     public Intent getRestrictionIntentAsUser(@NonNull UserHandle user, @NonNull Context context) {
         if (SdkLevel.isAtLeastU() && isExclusive()) {
-            boolean crossUserRoleUxBugfixEnabled =
-                    com.android.permission.flags.Flags.crossUserRoleUxBugfixEnabled();
-            if (crossUserRoleUxBugfixEnabled && getExclusivity() == EXCLUSIVITY_PROFILE_GROUP) {
+            if (getExclusivity() == EXCLUSIVITY_PROFILE_GROUP) {
                 DevicePolicyManager devicePolicyManager =
                         context.getSystemService(DevicePolicyManager.class);
                 if (!devicePolicyManager.isOrganizationOwnedDeviceWithManagedProfile()) {
@@ -1205,10 +1214,8 @@ public class Role {
 
             // Otherwise if role is profileGroup exclusive check DISALLOW_CONFIG_DEFAULT_APPS for
             // all users
-            List<UserHandle> profiles =
-                    (crossUserRoleUxBugfixEnabled && getExclusivity() == EXCLUSIVITY_PROFILE_GROUP)
-                            ? UserUtils.getUserProfiles(user, context, true)
-                            : List.of(user);
+            List<UserHandle> profiles = getExclusivity() == EXCLUSIVITY_PROFILE_GROUP
+                    ? UserUtils.getUserProfiles(user, context, true) : List.of(user);
             final int profilesSize = profiles.size();
             for (int i = 0; i < profilesSize; i++) {
                 UserHandle profile = profiles.get(i);
@@ -1283,7 +1290,7 @@ public class Role {
                 + ", mFeatureFlag=" + mFeatureFlag
                 + ", mLabelResource=" + mLabelResource
                 + ", mMaxSdkVersion=" + mMaxSdkVersion
-                + ", mMinSdkVersion=" + mMinSdkVersion
+                + ", mMinSdkVersionFull=" + mMinSdkVersionFull
                 + ", mOnlyGrantWhenAdded=" + mOnlyGrantWhenAdded
                 + ", mOverrideUserWhenGranting=" + mOverrideUserWhenGranting
                 + ", mRequestDescriptionResource=" + mRequestDescriptionResource

@@ -28,15 +28,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.wear.compose.foundation.ExpandableState
 import androidx.wear.compose.foundation.ScrollInfoProvider
 import androidx.wear.compose.foundation.expandableButton
@@ -59,11 +63,7 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
 import com.android.permissioncontroller.wear.permission.components.AnnotatedText
 import com.android.permissioncontroller.wear.permission.components.ListScopeWrapper
-import com.android.permissioncontroller.wear.permission.components.material2.Wear2Scaffold
 import com.android.permissioncontroller.wear.permission.components.theme.LocalCustomDimensions
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion.MATERIAL2_5
 import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionTheme
 
 private class TransformingScopeConverter(private val scope: TransformingLazyColumnScope) :
@@ -138,7 +138,6 @@ private class ScalingScopeConverter(private val scope: ScalingLazyListScope) : L
  */
 @Composable
 fun WearPermissionScaffold(
-    materialUIVersion: WearPermissionMaterialUIVersion = ResourceHelper.materialUIVersionInSettings,
     asScalingList: Boolean = true,
     showTimeText: Boolean,
     title: String?,
@@ -149,30 +148,17 @@ fun WearPermissionScaffold(
     titleTestTag: String? = null,
     subtitleTestTag: String? = null,
 ) {
-    if (materialUIVersion == MATERIAL2_5) {
-        Wear2Scaffold(
-            showTimeText,
-            title,
-            subtitle,
-            imageBuilder,
-            isLoading,
-            { content.invoke(ScalingScopeConverter(this)) },
-            titleTestTag,
-            subtitleTestTag,
-        )
-    } else {
-        WearPermissionScaffoldInternal(
-            asScalingList = asScalingList,
-            showTimeText = showTimeText,
-            title = title,
-            subtitle = subtitle,
-            imageBuilder = imageBuilder,
-            isLoading = isLoading,
-            content = content,
-            titleTestTag = titleTestTag,
-            subtitleTestTag = subtitleTestTag,
-        )
-    }
+    WearPermissionScaffoldInternal(
+        asScalingList = asScalingList,
+        showTimeText = showTimeText,
+        title = title,
+        subtitle = subtitle,
+        imageBuilder = imageBuilder,
+        isLoading = isLoading,
+        content = content,
+        titleTestTag = titleTestTag,
+        subtitleTestTag = subtitleTestTag,
+    )
 }
 
 @Composable
@@ -190,10 +176,19 @@ private fun WearPermissionScaffoldInternal(
 
     val scalingListState = rememberScalingLazyListState()
     val transformingLazyColumnState = rememberTransformingLazyColumnState()
+    val listFocusRequester = remember { FocusRequester() }
     LaunchedEffect(title, subtitle) {
         // When the title/subtitle changes go to the top. Ex: A chain of permission requests.
         scalingListState.scrollToItem(index = 0)
         transformingLazyColumnState.scrollToItem(index = 0)
+    }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(isLoading) {
+        if (!isLoading) {
+            lifecycleOwner.repeatOnLifecycle(state = Lifecycle.State.RESUMED) {
+                listFocusRequester.requestFocus()
+            }
+        }
     }
     val listState = if (asScalingList) scalingListState else transformingLazyColumnState
     val scrollInfoProvider =
@@ -203,7 +198,7 @@ private fun WearPermissionScaffoldInternal(
         if (asScalingList) wearPermissionScrollIndicator(!isLoading, scalingListState)
         else wearPermissionScrollIndicator(!isLoading, transformingLazyColumnState)
 
-    WearPermissionTheme(version = WearPermissionMaterialUIVersion.MATERIAL3) {
+    WearPermissionTheme {
         AppScaffold(timeText = wearPermissionTimeText(showTimeText && !isLoading)) {
             ScreenScaffold(
                 scrollInfoProvider = scrollInfoProvider,
@@ -231,6 +226,7 @@ private fun WearPermissionScaffoldInternal(
                                 content = content,
                                 titleTestTag = titleTestTag,
                                 subtitleTestTag = subtitleTestTag,
+                                listFocusRequester = listFocusRequester,
                             )
                         }
                     }
@@ -251,13 +247,20 @@ private fun BoxScope.LazyColumnView(
     content: ListScopeWrapper.() -> Unit,
     titleTestTag: String? = null,
     subtitleTestTag: String? = null,
+    listFocusRequester: FocusRequester,
 ) {
     val paddingDefaults = rememberPaddingDefaults()
     val scrollContentPadding =
-        if (showTimeText) {
-            paddingDefaults.scrollContentPadding
-        } else {
-            paddingDefaults.scrollContentPaddingForDialogs(imageBuilder == null)
+        remember(showTimeText, imageBuilder == null, paddingDefaults) {
+            if (showTimeText) {
+                paddingDefaults.scrollContentPadding
+            } else {
+                paddingDefaults.scrollContentPaddingForDialogs(imageBuilder == null)
+            }
+        }
+    val titlePaddingValues =
+        remember(subtitle == null, paddingDefaults) {
+            paddingDefaults.titlePaddingValues(subtitle == null)
         }
 
     fun BoxScope.scrollingViewContent(scopeWrapper: ListScopeWrapper) {
@@ -267,7 +270,7 @@ private fun BoxScope.LazyColumnView(
                 text = title,
                 testTag = titleTestTag,
                 asScalingList = true,
-                contentPaddingValues = paddingDefaults.titlePaddingValues(subtitle == null),
+                contentPaddingValues = titlePaddingValues,
             )
             subtitleItem(
                 text = subtitle,
@@ -284,14 +287,18 @@ private fun BoxScope.LazyColumnView(
             contentPadding = scrollContentPadding,
             state = listState as ScalingLazyListState,
             autoCentering = null,
-            modifier = Modifier.background(MaterialTheme.colorScheme.background),
+            modifier =
+                Modifier.focusRequester(listFocusRequester)
+                    .background(MaterialTheme.colorScheme.background),
             content = { scrollingViewContent(ScalingScopeConverter(this)) },
         )
     } else {
         TransformingLazyColumn(
             contentPadding = scrollContentPadding,
             state = listState as TransformingLazyColumnState,
-            modifier = Modifier.background(MaterialTheme.colorScheme.background),
+            modifier =
+                Modifier.focusRequester(listFocusRequester)
+                    .background(MaterialTheme.colorScheme.background),
             content = { scrollingViewContent(TransformingScopeConverter(this)) },
         )
     }
@@ -349,48 +356,44 @@ private fun ListScopeWrapper.titleItem(
     testTag: String?,
     contentPaddingValues: PaddingValues,
     modifier: Modifier = Modifier,
-) =
-    text?.let {
-        item(contentType = "header") {
-            val style =
-                if (asScalingList) {
-                    MaterialTheme.typography.titleMedium
-                } else {
-                    MaterialTheme.typography.titleLarge
-                }
-            ListHeader(
-                modifier =
-                    modifier
-                        .fillMaxWidth()
-                        .requiredHeightIn(1.dp), // We do not want default min height
-                contentPadding = contentPaddingValues,
-            ) {
-                Text(
-                    text = it,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.optionalTestTag(testTag),
-                    maxLines = Int.MAX_VALUE,
-                    style = style.copy(hyphens = Hyphens.Auto, lineHeight = 1.1.em),
-                )
+) = text?.let {
+    item(contentType = "header") {
+        val style =
+            if (asScalingList) {
+                MaterialTheme.typography.titleMedium
+            } else {
+                MaterialTheme.typography.titleLarge
             }
+        ListHeader(
+            modifier =
+                modifier.fillMaxWidth().requiredHeightIn(1.dp), // We do not want default min height
+            contentPadding = contentPaddingValues,
+        ) {
+            Text(
+                text = it,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.optionalTestTag(testTag),
+                maxLines = Int.MAX_VALUE,
+                style = style,
+            )
         }
     }
+}
 
 private fun ListScopeWrapper.subtitleItem(
     text: CharSequence?,
     testTag: String?,
     modifier: Modifier = Modifier,
-) =
-    text?.let {
-        item {
-            AnnotatedText(
-                text = it,
-                style =
-                    MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    ),
-                modifier = modifier.optionalTestTag(testTag),
-                shouldCapitalize = true,
-            )
-        }
+) = text?.let {
+    item {
+        AnnotatedText(
+            text = it,
+            style =
+                MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                ),
+            modifier = modifier.optionalTestTag(testTag),
+            shouldCapitalize = true,
+        )
     }
+}

@@ -21,6 +21,7 @@ import static android.os.Build.VERSION_CODES.TIRAMISU;
 import static java.util.Objects.requireNonNull;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -48,8 +49,6 @@ import java.util.Objects;
  *
  * <p>Entries link to their corresponding component or an action on it via {@link
  * #getPendingIntent()}.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)
@@ -81,11 +80,10 @@ public final class SafetyCenterEntry implements Parcelable {
 
     /**
      * All possible severity levels for a {@link SafetyCenterEntry}.
-     *
-     * @hide
      * @see SafetyCenterEntry#getSeverityLevel()
      * @see Builder#setSeverityLevel(int)
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = "ENTRY_SEVERITY_LEVEL_",
@@ -119,9 +117,8 @@ public final class SafetyCenterEntry implements Parcelable {
      *
      * <p>It is only relevant when the entry's severity level is {@link
      * #ENTRY_SEVERITY_LEVEL_UNSPECIFIED}.
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = "SEVERITY_UNSPECIFIED_ICON_TYPE_",
@@ -597,9 +594,8 @@ public final class SafetyCenterEntry implements Parcelable {
 
         /**
          * All possible icon action types.
-         *
-         * @hide
          */
+        @Hide
         @Retention(RetentionPolicy.SOURCE)
         @IntDef(
                 prefix = "ICON_ACTION_TYPE_",

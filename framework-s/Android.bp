@@ -25,6 +25,11 @@ filegroup {
         "java/**/*.aidl",
     ],
     path: "java",
+    visibility: [
+        // To help detect AIDL stub calls -> API impls call in xTS tests.
+        "//cts/tools/shell-api-extractor",
+        "//packages/modules/Permission:__subpackages__",
+    ],
 }
 
 filegroup {

@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"پالیسی کے تحت پس منظر کی رسائی فعال ہو گئی ہے"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"پالیسی کے تحت پیش منظر کی رسائی فعال ہو گئی ہے"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"کنٹرول کردہ بذریعہ منتظم"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"منتظم صارف کے زیر انتظام اجازتیں"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"منتظم نے پس منظر کی رسائی غیر فعال کر دی ہے"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"منتظم نے پس منظر کی رسائی فعال کر دی ہے"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"منتظم نے پیش منظر کی رسائی فعال کر دی ہے"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"پرائیویسی ڈیش بورڈ"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ایپ کی اجازتیں"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"‏‫AI اسسٹنٹ کی سرگرمی"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"ڈیٹا لاگز"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"پرائیویٹ کمپیوٹ کور"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"ڈیٹا لاگز اور خلاصے ڈاؤن لوڈ کریں"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"‏کوئی AI اسسٹنٹ انسٹال نہیں ہے"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"گزشتہ 24 گھنٹوں میں کوئی رسائی نہیں"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"پچھلے 7 دنوں میں کوئی رسائی نہیں"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"اجازت نہیں ہے"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> پر <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"مزید ایپس دیکھیں جو تمام فائلز تک رسائی حاصل کر سکتی ہیں"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"‫مزید ایپس دیکھیں جو رابطوں کا نظم کر سکتی ہیں"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"‏‎&lt;b&gt;‎ایپ کو کام کرتے رہنے کی اجازت دیں‎&lt;/b&gt;&lt;br&gt;&lt;br&gt;‎کسی ایپ کو کام کرتے رہنے کے لیے، اسے آپ کے مقامی نیٹ ورک تک رسائی حاصل کرنے اور صرف اس نیٹ ورک پر موجود آلات سے منسلک ہونے کی اجازت دی جا سکتی ہے۔‎&lt;br&gt;&lt;br&gt;‎ایپ بلوٹوتھ اور دیگر ٹیکنالوجیز کا استعمال کرتے ہوئے آلات سے منسلک نہیں ہو سکتی جب تک کہ آپ اسے تمام قریبی آلات کو تلاش کرنے اور ان سے منسلک ہونے کی اجازت نہ دیں۔"</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"‏‎&lt;b&gt;‎ایپ کو کام کرتے رہنے کی اجازت ہے‎&lt;/b&gt;&lt;br&gt;&lt;br&gt;‎کسی ایپ کو کام کرتے رہنے کے لیے، اسے آپ کے مقامی نیٹ ورک تک رسائی حاصل کرنے اور صرف اس نیٹ ورک پر موجود آلات سے منسلک ہونے کی اجازت دی جا سکتی ہے۔‎&lt;br&gt;&lt;br&gt;‎ایپ بلوٹوتھ اور دیگر ٹیکنالوجیز کا استعمال کرتے ہوئے آلات سے منسلک نہیں ہو سکتی جب تک کہ آپ اسے تمام قریبی آلات کو تلاش کرنے اور ان سے منسلک ہونے کی اجازت نہ دیں۔"</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 دن}other{# دن}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"وہ ایپس جو آپ کو انٹرنیٹ تک رسائی فراہم کرتی ہیں اور ان لنکس کو ڈسپلے کرتی ہیں جن پر آپ تھپتھپاتے ہیں"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> کو آپ کی ڈیفالٹ براؤزر ایپ کے بطور سیٹ کریں؟"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"کوئی اجازت درکار نہیں ہے"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"ڈیفالٹ سرچ انجن ایپ"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"سرچ انجن ایپ"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"درج کردہ ایپس آپ کو اپنی ہوم اسکرین پر ڈیفالٹ تلاش بار سے ویب پر تلاش کرنے کی اجازت دیتی ہیں۔\n\nآپ کی دیگر ایپس ایک مختلف سرچ انجن استعمال کر سکتی ہیں۔"</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"اپنی ہوم اسکرین پر <xliff:g id="APP_NAME">%1$s</xliff:g> استعمال کریں؟"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"یہ ایپ آپ کی ہوم اسکرین پر ڈیفالٹ تلاش بار پر استعمال کی جائے گی"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"ڈیفالٹ فون ایپ"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"فون ایپ"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"وہ ایپس جو آپ کو آپ کے آلہ پر ٹیلیفون کالز کرنے اور وصول کرنے کی اجازت دیتی ہیں"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"موجودہ ڈیفالٹ"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"دوبارہ نہ پوچھیں"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"بطور ڈیفالٹ سیٹ کریں"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"ابھی نہیں"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"‏&lt;b&gt;فون کال&lt;/b&gt; میں مائیکروفون کا استعمال کیا جاتا ہے"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"‏&lt;b&gt;ویڈیو کال&lt;/b&gt; میں کیمرا اور مائیکروفون کا استعمال کیا جاتا ہے"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"‏کیمرا &lt;b&gt;ویڈیو کالll&lt;/b&gt; میں استعمال کیا جاتا ہے"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"کوئی نہیں"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(سسٹم ڈیفالٹ)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"کوئی ایپس نہیں ہیں"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"اس فنکشن کے لیے کوئی ایپ انسٹال نہیں ہے"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"تبدیل کریں"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"موجودہ کو برقرار رکھیں"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"‏دیگر NFC سروسز"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>دھوکے باز آپ سے کسی ایپ کے لیے ایکسیسبیلٹی رسائی کی اجازت دینے کے لیے کہہ کر آپ کے آلے کا کنٹرول حاصل کرنے کی کوشش کر سکتے ہیں۔"</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"‫<xliff:g id="EMPTY_LINE">
+
+</xliff:g>دھوکے باز اکثر فون کال گفتگوؤں کے دوران اس قسم کی کارروائی کی درخواست کرتے ہیں۔ اگر آپ کو کسی ایسے شخص کے ذریعے سے یہ کارروائی کرنے کے لیے رہنمائی کی جا رہی ہے جس پر آپ کو بھروسہ نہیں ہے تو یہ ایک فریب کاری ہو سکتی ہے۔"</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"<xliff:g id="PERMISSION_NAME">%1$s</xliff:g> تک ایپ کی رسائی کو مسترد کر دیا گیا"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"‏ایپ نے ایک حساس اجازت تک رسائی کی درخواست کی ہے جو آپ کی ذاتی اور مالی معلومات کو خطرے میں ڈال سکتی ہے۔<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>یہ ممکن ہے کہ اس محدود اجازت کے بغیر ایپ ٹھیک سے کام نہ کرے۔ &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;رسائی کی اجازت دینے کا طریقہ جانیں&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"ڈیفالٹ <xliff:g id="ROLE_NAME">%1$s</xliff:g> ہونے کے لیے ایپ کی رسائی کو مسترد کر دیا گیا"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"اپنا فون چیک کریں"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"آپ کے فون سے منسلک نہیں کیا جا سکا"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"دوبارہ کوشش کریں؟"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"ایجنٹس"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"وہ ایجنٹس جو ایپس میں معلومات تک رسائی حاصل کر سکتے ہیں یا کارروائیاں کر سکتے ہیں"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"ایجنٹس"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"اس آلہ پر ایجنٹس کے لیے رسائی کا نظم کریں"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"کوئی ایجنٹ ایپ دستیاب نہیں ہے"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"اس خصوصیت کو فعال کرنے کے لیے اپنے آلے پر ایک ایجنٹ ایپ انسٹال کریں"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"ایپ تک رسائی"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"ایپس اور ترتیبات جن تک یہ ایجنٹ آپ کی معلومات حاصل کرنے اور کارروائیاں کرنے کے لیے رسائی حاصل کر سکتا ہے"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"‫<xliff:g id="APP_NAME">%1$s</xliff:g> تک رسائی کے لیے کوئی ایپ دستیاب نہیں ہے"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"سسٹم"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"ایپس"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"ایجنٹ تک رسائی"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"وہ ایجنٹس جو اس ایپ میں معلومات تک رسائی حاصل کر سکتے ہیں اور آپ کے لیے کارروائیاں کر سکتے ہیں"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"اجازت یافتہ"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"اجازت نہیں ہے"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"کوئی ایجنٹ کی رسائی کی اجازت نہیں ہے"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"کوئی ایجنٹ کی رسائی مسترد نہیں ہوئی"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"کسی ایپ کی رسائی کی اجازت نہیں ہے"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"کوئی ایپ کی رسائی مسترد نہیں ہوئی ہے"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"ایپ تک رسائی"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> تک رسائی"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> کیلئے <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> تک رسائی"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"اجازت دیں"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"اجازت نہ دیں"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"آلہ کی ترتیبات"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"‫<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> کے لیے <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> کو ایجنٹ بننے کی اجازت دیں؟"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"یہ ایجنٹ معلومات حاصل کرنے اور آپ کے لیے کارروائیاں کرنے کے لیے <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> تک رسائی حاصل کر سکے گا"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"اجازت دیں"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"اجازت نہ دیں"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"آٹومیشن"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"ڈیجیٹل اسسٹنٹ ایپس ان ایپس کے ساتھ تعامل کر سکتی ہیں جنہیں آپ ٹاسکس مکمل کرنے میں اپنی مدد کرنے کی اجازت دیتے ہیں"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{‫1 ایپ کو اجازت دی گئی}other{‫# ایپس کی اجازت ہے}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"آٹومیشن"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"ٹاسکس مکمل کرنے میں آپ کی مدد کرنے کے لیے، <xliff:g id="APP_NAME">%1$s</xliff:g> آپ کی اجازت یافتہ ایپس کے ساتھ تعامل کر سکتی ہے، یہاں تک کہ پس منظر میں بھی۔"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"اسکرین آٹومیشن استعمال کرنے کے لیے <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> کو اپنی اسسٹنٹ کے طور پر سیٹ کریں"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"کچھ قسم کی آٹومیشن صرف اس ایپ کے ساتھ کام کرتی ہے جو آپ کے ڈیفالٹ ڈیجیٹل اسسٹنٹ کے طور پر سیٹ ہے"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"اسسٹنٹ کی ترتیبات"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"‫<xliff:g id="APP_NAME">%1$s</xliff:g> تک رسائی کے لیے کوئی ایپ دستیاب نہیں ہے"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"سسٹم"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ایپس"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"آٹومیشن"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"ٹاسکس مکمل کرنے میں آپ کی مدد کے لیے، اسسٹنٹ ایپس <xliff:g id="APP_NAME">%1$s</xliff:g> کے ساتھ تعامل کر سکتی ہیں۔"</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"کچھ قسم کی آٹومیشن آپ کے ڈیفالٹ ڈیجیٹل اسسٹنٹ تک محدود ہو سکتی ہے۔"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"اجازت یافتہ"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"ہر بار پوچھیں"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"اجازت نہیں ہے"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"ڈیفالٹ ڈیجیٹل اسسٹنٹ"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"دیگر ڈیجیٹل اسسٹنٹس"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"ڈیجیٹل اسسٹنٹس"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"کسی ایپ کو اجازت نہیں ہے"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"ایپ تک رسائی"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"آٹومیشن"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"‫<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> پر آٹومیشن کا استعمال کرنا"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"ٹاسکس مکمل کرنے میں آپ کی مدد کرنے کے لیے، <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> کے ساتھ تعامل کر سکتی ہے، یہاں تک کہ پس منظر میں بھی۔"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"اسکرین آٹومیشن استعمال کرنے کے لیے <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> کو اپنی اسسٹنٹ کے طور پر سیٹ کریں"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"یہ ترتیبات اس وقت لاگو ہوں گی جب <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> آپ کی ڈیفالٹ ڈیجیٹل اسسٹنٹ ہوگی"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"اسسٹنٹ تبدیل کریں"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"اجازت دیں"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"ہر بار پوچھیں"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"اجازت نہ دیں"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"یہ کیسے کام کرتا ہے"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"ٹاسکس مکمل کرنے میں آپ کی مدد کرنے کے لیے، <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> درج ذیل کا استعمال کر کے <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> کو خودکار کر سکتی ہے:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"اسکرین آٹومیشن"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"جب <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> آپ کی ڈیفالٹ اسسٹنٹ ہوتی ہے تو <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> کو دیکھ سکتی ہے اور اس کے ساتھ تعامل کر سکتی ہے جیسے آپ خود کر رہے ہوں۔ <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> اسکرین کے مواد کا اشتراک صرف <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> کے ساتھ کیا جاتا ہے۔"</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"‏ایپ کنکشن (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"‫<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> کارروائیوں کا ایک سیٹ فراہم کرتا ہے جو یہ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> کو اپنی ایپ میں انجام دینے کی اجازت دیتا ہے۔ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> کے ساتھ اسکرین کے کسی مواد کا اشتراک نہیں کیا جاتا ہے۔"</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> اور دیگر ڈیجیٹل اسسٹنٹس <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> کا استعمال کر کے ٹاسکس کو دوسرے طریقوں سے خودکار کر سکتی ہیں جو یہاں نہیں دکھائے گئے ہیں"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"آٹومیشن"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{کسی ڈیجیٹل اسسٹنٹ کی اجازت نہیں ہے}=1{‫1 ڈیجیٹل اسسٹنٹ کی اجازت ہے}other{‫# ڈیجیٹل اسسٹنٹس کی اجازت ہے}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"‏‫&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; کو &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; کو خودکار بنانے کی اجازت دیں؟"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"ٹاسکس مکمل کرنے میں آپ کی مدد کرنے کے لیے، <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> پس منظر میں بھی <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> کے ساتھ تعامل کر سکتی ہے۔<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> ایپس کو ان طریقوں سے خودکار کر سکتی ہے جو اس اجازت کے زیر کنٹرول نہیں ہیں۔"</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"اجازت دیں"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"صرف اس وقت"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"اجازت نہ دیں"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"‏‫‎&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; کو اسکرین اور ایپ کا ڈیٹا استعمال کرنے کی اجازت دیں؟"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"یہ اسسٹنٹ آپ کی اسکرین پر ایپ اوپن سے معلومات اور مواد تک رسائی حاصل کر سکے گی"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"اجازت دیں"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"اسکرین اور ایپ کا ڈیٹا استعمال کریں"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"اسسٹنٹ کو اپنی اسکرین پر ایپ اوپن سے معلومات اور مواد تک رسائی کی اجازت دیں"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"‫<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> کو اپنی اسکرین پر ایپ اوپن سے معلومات اور مواد تک رسائی کی اجازت دیں"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"فعال معاونت کا استعمال کریں"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"آپ کا اسسٹنٹ آپ کو صحیح وقت پر ذاتی نوعیت کی تجاویز دکھانے کے لیے فعال معاونت کا استعمال کر سکتا ہے"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> آپ کو صحیح وقت پر ذاتی نوعیت کی تجاویز دکھانے کے لیے فعال معاونت کا استعمال کر سکتی ہے"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"اجازت دیں"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"اجازت نہ دیں"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"‏آپ کے قطعی مقام کا اشتراک کرنے کا انتخاب کرنے پر &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; کو اس تک رسائی کی اجازت دیں؟"</string>

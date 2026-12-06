@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"バックグラウンドでのアクセスはポリシーによって有効です"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"フォアグラウンドでのアクセスはポリシーによって有効です"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"管理者により管理されています"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"管理者ユーザーによって管理される権限"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"バックグラウンドでのアクセスは管理者が無効に設定しています"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"バックグラウンドでのアクセスは管理者が有効に設定しています"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"フォアグラウンドでのアクセスは管理者が有効に設定しています"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"プライバシー ダ⁠ッ⁠シ⁠ュ⁠ボ⁠ー⁠ド"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"アプリの権限"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI アシスタントのアクティビティ"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"データログ"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"データログと概要をダウンロードする"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI アシスタントが未インストール"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"過去 24 時間にアクセスなし"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"過去 7 日間にアクセスなし"</string>
@@ -141,7 +145,7 @@
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"アクセスなし"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"この AI アシスタントは、これらのアプリにアクセスして、情報の取得や操作を行いました。これは <xliff:g id="APP_NAME">%1$s</xliff:g> の設定でいつでも変更できます。"</string>
     <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"プライバシー ダッシュボードは、AI アシスタント向けの Android 機能を使用してアプリにアクセスした場合にのみ表示されます。"</string>
-    <string name="device_assistance_title" msgid="1445976710214822208">"デバイス アシスタンス"</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"デバイス アシスタト"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"権限を最近使用したアプリを表示します"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g>の使用状況"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"他の権限を表示"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"許可しない"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>（<xliff:g id="DEVICE_NAME">%2$s</xliff:g>）"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"すべてのファイルにアクセスできるアプリをもっと見る"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"連絡先を管理できるアプリをもっと見る"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;アプリの動作を維持するために許可&lt;/b&gt;&lt;br&gt;&lt;br&gt;アプリは、動作を維持するため、ローカル ネットワークへのアクセスとそのネットワーク上のデバイスとの接続のみが許可されることがあります。&lt;br&gt;&lt;br&gt;付近のすべてのデバイスの検出と接続を許可しない限り、アプリは Bluetooth などの技術を使ってデバイスに接続することはできません。"</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;アプリの動作を維持するために許可&lt;/b&gt;&lt;br&gt;&lt;br&gt;アプリは、動作を維持するため、ローカル ネットワークへのアクセスとそのネットワーク上のデバイスとの接続のみが許可されることがあります。&lt;br&gt;&lt;br&gt;付近のすべてのデバイスの検出と接続を許可しない限り、アプリは Bluetooth などの技術を使ってデバイスに接続することはできません。"</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 日}other{# 日}}"</string>
@@ -384,8 +389,13 @@
     <string name="role_browser_label" msgid="2877796144554070207">"デフォルトのブラウザアプリ"</string>
     <string name="role_browser_short_label" msgid="6745009127123292296">"ブラウザアプリ"</string>
     <string name="role_browser_description" msgid="3465253637499842671">"インターネットにアクセスするためのアプリです。タップしたリンクは、このアプリで開きます。"</string>
-    <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> をデフォルトのブラウザアプリとして設定しますか？"</string>
+    <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> をデフォルトのブラウザアプリにしますか？"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"必要な権限がありません"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"デフォルトの検索エンジンアプリ"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"検索エンジンアプリ"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"表示されているアプリでは、ホーム画面のデフォルトの検索バーからウェブを検索できます。\n\n他のアプリでは、異なる検索エンジンが使用される場合があります。"</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"<xliff:g id="APP_NAME">%1$s</xliff:g> をホーム画面で使用しますか？"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"このアプリはホーム画面のデフォルトの検索バーで使用されます"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"デフォルトの電話アプリ"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"電話アプリ"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"電話の発着信に使うアプリです"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"現在のデフォルト"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"次回から表示しない"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"デフォルトに設定"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"後で"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"マイクは&lt;b&gt;通話&lt;/b&gt;に使用されています"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"カメラとマイクは&lt;b&gt;ビデオ通話&lt;/b&gt;に使用されています"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"カメラは&lt;b&gt;ビデオ通話&lt;/b&gt;に使用されています"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"なし"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"（システムのデ⁠フ⁠ォ⁠ル⁠ト⁠）"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"アプリなし"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"この機能に対応するアプリがインストールされていません"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"変更"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"現在の設定を保持"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"その他の NFC サービス"</string>
@@ -543,7 +555,7 @@
     <string name="permgroupupgraderequest_microphone" msgid="1362781696161233341">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; に対するマイクへのアクセス許可を変更しますか？"</string>
     <string name="permgroupupgraderequest_device_aware_microphone" msgid="8722411173971679806">"&lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt;のマイクに対する &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; のアクセス権を変更しますか？"</string>
     <string name="permgroupupgraderequestdetail_microphone" msgid="2870497719571464239">"このアプリは、いつでも（ユーザーがアプリを使用していない場合でも）音声を録音できる権限を求めています。"<annotation id="link">"[設定] で許可してください。"</annotation></string>
-    <string name="permgrouprequest_activityRecognition" msgid="5415121592794230330">"身体活動データへのアクセスを「&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;」に許可しますか？"</string>
+    <string name="permgrouprequest_activityRecognition" msgid="5415121592794230330">"身体活動データへのアクセスを &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; に許可しますか？"</string>
     <string name="permgrouprequest_device_aware_activityRecognition" msgid="1243869530588745374">"&lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt;内の身体活動データへのアクセスを &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; に許可しますか？"</string>
     <string name="permgrouprequest_camera" msgid="5123097035410002594">"写真と動画の撮影を &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; に許可しますか？"</string>
     <string name="permgrouprequest_device_aware_camera" msgid="5340173564041615494">"&lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt;での写真と動画の撮影を &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; に許可しますか？"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>騙されてユーザー補助機能へのアクセスを許可すると、デバイスが操作されてしまう危険性があります。"</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>このような操作は、詐欺師が電話中によく要求します。信頼できない相手からこのような操作を求められた場合は、詐欺の可能性があります。"</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"アプリは<xliff:g id="PERMISSION_NAME">%1$s</xliff:g>へのアクセスを拒否されました"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"機密情報に関わる権限へのアクセスをアプリがリクエストしました。この権限へのアクセスは、あなたの個人情報や財務情報を危険にさらす恐れがあります。<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>この制限付きの権限がないとアプリは正しく動作しない可能性があります。&lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;アクセスを許可する方法の詳細&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"アプリはデフォルトの<xliff:g id="ROLE_NAME">%1$s</xliff:g>としてのアクセスを拒否されました"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"スマートフォンを確認してください"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"スマートフォンに接続できません"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"再試行しますか？"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"エージェント"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"アプリで情報にアクセスし、操作できるエージェント"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"エージェント"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"このデバイスのエージェントのアクセスを管理"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"利用可能なエージェント アプリはありません"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"この機能を有効にするには、デバイスにエージェント アプリをインストールしてください"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"アプリのアクセス"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"このエージェントが情報にアクセスし、ユーザーに代わって操作できるアプリや設定"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"<xliff:g id="APP_NAME">%1$s</xliff:g> へのアクセスに使用できるアプリはありません"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"システム"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"アプリ"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"エージェント アクセス"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"このアプリで情報にアクセスし、ユーザーに代わって操作できるエージェント"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"許可されたアプリ"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"許可されてないアプリ"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"許可されたエージェント アクセスはありません"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"拒否されたエージェント アクセスはありません"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"許可されたアプリ アクセスはありません"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"拒否されたアプリ アクセスはありません"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"アプリへのアクセス"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> へのアクセス"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> から <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> へのアクセス"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"許可"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"許可しない"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"デバイスの設定"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> のエージェントになることを <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> に許可しますか？"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"このエージェントは <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> にアクセスして、情報の取得と各種の操作が可能になります"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"許可"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"許可しない"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"自動化"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"デジタル アシスタント アプリは、ユーザーが許可したアプリを操作してタスクの完了をサポートできます"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 個のアプリが許可されています}other{# 個のアプリが許可されています}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"自動化"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"タスクの完了をサポートするため、<xliff:g id="APP_NAME">%1$s</xliff:g> は、ユーザーに許可されたアプリを操作できます（バックグラウンドで動作している場合でも同様です）。"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"スクリーン オートメーションを使用するには、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> をアシスタントに設定してください"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"一部の種類の自動化は、デフォルトのデジタル アシスタントとして設定されているアプリでのみ機能します"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"アシスタントの設定"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> へのアクセスに使用できるアプリはありません"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"システム"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"アプリ"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"自動化"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"アシスタント アプリは、タスクの完了をサポートするために <xliff:g id="APP_NAME">%1$s</xliff:g> を操作できます。"</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"一部の自動化機能は、デフォルトのデジタル アシスタントでのみ利用できる場合があります。"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"許可されたアプリ"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"毎回確認するアプリ"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"許可されていないアプリ"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"デフォルトのデジタル アシスタント"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"他のデジタル アシスタント"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"デジタル アシスタント"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"許可されているアプリはありません"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"アプリへのアクセス"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"自動化"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> での自動化"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"タスクの完了をサポートするため、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> は <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> を操作できます（バックグラウンドで動作している場合でも同様です）。"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"スクリーン オートメーションを使用するには、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> をアシスタントに設定してください"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> をデフォルトのデジタル アシスタントにすると、これらの設定が適用されます"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"アシスタントを変更"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"許可"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"毎回確認"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"許可しない"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"仕組み"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"タスクの完了をサポートするため、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> は以下を使用して <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> での処理を自動化できます。"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"スクリーン オートメーション"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> がデフォルトのアシスタントに設定されている場合、<xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> はユーザーと同様に <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> を参照、操作できます。<xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> の画面コンテンツのみが <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> と共有されます。"</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"アプリの接続（Android MCP）"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> には、<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> がアプリで実行できるアクションが用意されています。画面上のコンテンツが <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> と共有されることはありません。"</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> やその他のデジタル アシスタントは、ここに示されていない方法で <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> でのタスクを自動化できる場合があります。"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"自動化"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{許可されているデジタル アシスタントはありません}=1{1 個のデジタル アシスタントを許可}other{# 個のデジタル アシスタントを許可}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; に &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; の自動化を許可しますか？"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"タスクの完了をサポートするため、<xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> は <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> を操作できます（バックグラウンドで動作している場合でも同様です）。<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> は、この権限で制御されていない方法でアプリを自動化できる可能性があります。"</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"許可"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"今回のみ"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"許可しない"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"画面とアプリのデータの使用を &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; に許可しますか？"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"このアシスタントは、画面で開いているアプリの情報やコンテンツにアクセスできるようになります"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"許可する"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"画面とアプリのデータの使用"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"画面で開いているアプリの情報やコンテンツへのアクセスをアシスタントに許可します"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"画面で開いているアプリの情報やコンテンツへのアクセスを <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> に許可します"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"先回りアシストを使用する"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"アシスタントは先回りアシストを使用して、パーソナライズされた提案を適切なタイミングで表示できます"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> は先回りアシストを使用して、パーソナライズされた提案を適切なタイミングで表示できます"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"許可"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"許可しない"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"正確な位置情報を共有することを選択した場合に、&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; がその情報にアクセスすることを許可しますか？"</string>

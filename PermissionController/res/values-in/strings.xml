@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Akses latar belakang diaktifkan oleh kebijakan"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Akses latar depan diaktifkan oleh kebijakan"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Dikontrol oleh admin"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Izin yang dikelola oleh pengguna admin"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Akses latar belakang dinonaktifkan oleh admin"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Akses latar belakang diaktifkan oleh admin"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Akses latar depan diaktifkan oleh admin"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Dasbor privasi"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Izin aplikasi"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivitas asisten AI"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Log data"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Download log dan ringkasan data"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Tidak ada asisten AI terinstal"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Tak ada akses 24 jam terakhir"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Tak ada akses 7 hari terakhir"</string>
@@ -230,7 +234,7 @@
     <string name="unused_apps_label_v2" msgid="7058776770056517980">"Jeda aktivitas aplikasi jika tak dipakai"</string>
     <string name="unused_apps_label_v3" msgid="693340578642156657">"Kelola aplikasi jika tidak digunakan"</string>
     <string name="unused_apps_summary" msgid="8839466950318403115">"Hapus izin dan file sementara, serta hentikan notifikasi"</string>
-    <string name="unused_apps_summary_v2" msgid="5011313200815115802">"Hapus izin dan file sementara, hentikan notifikasi, dan arsipkan aplikasi"</string>
+    <string name="unused_apps_summary_v2" msgid="5011313200815115802">"Cabut izin, hapus file sementara, hentikan notifikasi, dan arsipkan aplikasi"</string>
     <string name="auto_revoke_summary" msgid="5867548789805911683">"Untuk melindungi data Anda, izin aplikasi ini akan dihapus jika aplikasi tidak digunakan dalam beberapa bulan."</string>
     <string name="auto_revoke_summary_with_permissions" msgid="389712086597285013">"Untuk melindungi data Anda, izin berikut akan dihapus jika aplikasi tidak digunakan dalam beberapa bulan: <xliff:g id="PERMS">%1$s</xliff:g>"</string>
     <string name="auto_revoked_apps_page_summary" msgid="6594753657893756536">"Untuk melindungi data Anda, izin dari aplikasi yang tidak digunakan dalam beberapa bulan telah dihapus."</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Tidak diizinkan"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> di <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Lihat aplikasi lain yang dapat mengakses semua file"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Lihat aplikasi lain yang dapat mengelola kontak"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Izinkan agar aplikasi tetap berjalan&lt;/b&gt;&lt;br&gt;&lt;br&gt;Agar aplikasi dapat terus berjalan, aplikasi tersebut mungkin diizinkan untuk mengakses jaringan lokal Anda dan terhubung dengan perangkat di jaringan ini saja.&lt;br&gt;&lt;br&gt;Aplikasi tidak dapat terhubung ke perangkat menggunakan Bluetooth dan teknologi lainnya kecuali jika Anda mengizinkannya menemukan dan terhubung ke semua perangkat di sekitar."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Diizinkan agar aplikasi tetap berjalan&lt;/b&gt;&lt;br&gt;&lt;br&gt;Agar dapat terus berjalan, aplikasi mungkin diizinkan untuk mengakses jaringan lokal Anda dan terhubung dengan perangkat di jaringan ini saja.&lt;br&gt;&lt;br&gt;Aplikasi tidak dapat terhubung ke perangkat menggunakan Bluetooth dan teknologi lainnya kecuali jika Anda mengizinkannya menemukan dan terhubung ke semua perangkat di sekitar."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 hari}other{# hari}}"</string>
@@ -350,7 +355,7 @@
     <string name="app_perms_7d_access" msgid="4945055548894683751">"Terakhir diakses pada <xliff:g id="TIME_DATE_0">%1$s</xliff:g> pukul <xliff:g id="TIME_DATE_1">%2$s</xliff:g>"</string>
     <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"Diakses dalam 24 jam terakhir"</string>
     <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"Diakses dalam 7 hari terakhir"</string>
-    <string name="app_perms_24h_access_background" msgid="3413674718969576843">"Terakhir diakses <xliff:g id="TIME_DATE">%1$s</xliff:g> • Diizinkan terus-menerus"</string>
+    <string name="app_perms_24h_access_background" msgid="3413674718969576843">"Terakhir diakses pukul <xliff:g id="TIME_DATE">%1$s</xliff:g> • Diizinkan sepanjang waktu"</string>
     <string name="app_perms_24h_access_yest_background" msgid="9174750810998076725">"Terakhir diakses kemarin pada <xliff:g id="TIME_DATE">%1$s</xliff:g> • Diizinkan sepanjang waktu"</string>
     <string name="app_perms_7d_access_background" msgid="408099213372185627">"Terakhir diakses pada <xliff:g id="TIME_DATE_0">%1$s</xliff:g> pukul <xliff:g id="TIME_DATE_1">%2$s</xliff:g> • Diizinkan sepanjang waktu"</string>
     <string name="app_perms_content_provider_24h_background" msgid="3825902995186961496">"Diakses dalam 24 jam terakhir • Diizinkan sepanjang waktu"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Aplikasi yang memberi Anda akses ke internet dan menampilkan link yang Anda ketuk"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Tetapkan <xliff:g id="APP_NAME">%1$s</xliff:g> sebagai aplikasi browser default Anda?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Tidak ada izin yang diperlukan"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Aplikasi mesin telusur default"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Aplikasi mesin telusur"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Aplikasi yang tercantum memungkinkan Anda menelusuri web dari kotak penelusuran default di layar utama.\n\nAplikasi Anda yang lain mungkin menggunakan mesin telusur yang berbeda."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Gunakan <xliff:g id="APP_NAME">%1$s</xliff:g> di layar utama Anda?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Aplikasi ini akan digunakan di kotak penelusuran default di layar utama Anda"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Aplikasi telepon default"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Aplikasi telepon"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Aplikasi yang memungkinkan Anda memulai dan menerima panggilan telepon di perangkat"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Default saat ini"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Jangan tanya lagi"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Jadikan default"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Lain kali"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Mikrofon digunakan untuk &lt;b&gt;panggilan telepon&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Kamera dan Mikrofon digunakan untuk &lt;b&gt;panggilan video&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Kamera digunakan untuk &lt;b&gt;panggilan video&lt;/b&gt;"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Tidak ada"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Default sistem)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Tidak ada aplikasi"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Tidak ada aplikasi yang diinstal untuk fungsi ini"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Ubah"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Jangan ubah"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Layanan NFC lainnya"</string>
@@ -705,7 +717,7 @@
     <string name="allow_restricted_settings" msgid="8073000189478396881">"Izinkan setelan terbatas"</string>
     <string name="enhanced_confirmation_dialog_title" msgid="7562437438040966351">"Setelan terbatas"</string>
     <string name="enhanced_confirmation_dialog_desc" msgid="5921240234843839219">"Demi keamanan Anda, setelan ini tidak tersedia untuk saat ini."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_title" msgid="5054064107559019689">"Tidak bisa menyelesaikan tindakan selama panggilan"</string>
+    <string name="enhanced_confirmation_phone_state_dialog_title" msgid="5054064107559019689">"Tindakan tidak dapat diselesaikan selama panggilan"</string>
     <string name="enhanced_confirmation_phone_state_dialog_desc" msgid="3803423079498712549">"Setelan ini diblokir untuk melindungi perangkat dan data Anda.<xliff:g id="SCAM_USE_SETTING_DESCRIPTION">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_phone_state_dialog_install_desc" msgid="6400007048943674066">"<xliff:g id="EMPTY_LINE">
 
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Scammer mungkin mencoba mengambil kendali perangkat Anda dengan meminta Anda mengizinkan akses aksesibilitas untuk suatu aplikasi."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Scammer sering meminta tindakan semacam ini dalam percakapan telepon. Jika Anda diminta melakukan tindakan ini oleh seseorang yang tidak Anda percayai, hal tersebut mungkin merupakan scam."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Aplikasi tidak diberi akses ke <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Aplikasi meminta akses ke izin sensitif yang dapat membahayakan info pribadi dan keuangan Anda.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Aplikasi mungkin tidak dapat berfungsi dengan baik tanpa izin terbatas ini. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&amp;gtPelajari cara mengizinkan akses&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Aplikasi tidak diberi akses untuk menjadi <xliff:g id="ROLE_NAME">%1$s</xliff:g> default"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Periksa ponsel Anda"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Tidak dapat terhubung ke ponsel"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Coba lagi?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Agen"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Agen yang dapat mengakses info atau mengambil tindakan di aplikasi"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Agen"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Kelola akses untuk agen di perangkat ini"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Tidak ada aplikasi agen yang tersedia"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Instal aplikasi agen di perangkat Anda untuk mengaktifkan fitur ini"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Akses aplikasi"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Aplikasi dan setelan yang dapat diakses agen ini untuk mendapatkan info dan mengambil tindakan untuk Anda"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"Tidak ada aplikasi yang tersedia untuk akses <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"Sistem"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Aplikasi"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Akses agen"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Agen yang dapat mengakses info dan melakukan tindakan untuk Anda di aplikasi ini"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Diizinkan"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Tidak diizinkan"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Tidak ada akses agen yang diizinkan"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Tidak ada akses agen yang ditolak"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Tidak ada akses aplikasi yang diizinkan"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Tidak ada akses aplikasi yang ditolak"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Akses ke aplikasi"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Akses ke <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"Akses <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ke <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Izinkan"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Jangan izinkan"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Setelan Perangkat"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Izinkan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> menjadi agen untuk <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Agen ini akan dapat mengakses <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> untuk mendapatkan info dan mengambil tindakan untuk Anda"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Izinkan"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Jangan izinkan"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Otomatisasi"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Aplikasi asisten digital dapat berinteraksi dengan aplikasi yang Anda izinkan untuk membantu Anda menyelesaikan tugas"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 aplikasi diizinkan}other{# aplikasi diizinkan}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Otomatisasi"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Untuk membantu Anda menyelesaikan tugas, <xliff:g id="APP_NAME">%1$s</xliff:g> dapat berinteraksi dengan aplikasi yang telah Anda izinkan, bahkan di latar belakang."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Setel <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sebagai asisten Anda untuk menggunakan otomatisasi layar"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Otomatisasi tertentu hanya berfungsi dengan apl yang disetel sebagai asisten digital default"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Setelan asisten"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Tidak ada aplikasi yang tersedia untuk akses <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistem"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikasi"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Otomatisasi"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Aplikasi asisten dapat berinteraksi dengan <xliff:g id="APP_NAME">%1$s</xliff:g> untuk membantu Anda menyelesaikan tugas."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Beberapa jenis otomatisasi mungkin dibatasi untuk asisten digital default Anda."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Diizinkan"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Selalu tanya"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Tidak diizinkan"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Asisten digital default"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Asisten digital lainnya"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Asisten digital"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Tidak ada aplikasi yang diizinkan"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Akses ke aplikasi"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Otomatisasi"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Menggunakan otomatisasi di <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Untuk membantu menyelesaikan tugas, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> dapat berinteraksi dengan <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, bahkan di latar belakang."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Setel <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sebagai asisten Anda untuk menggunakan otomatisasi layar"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Setelan ini akan diterapkan saat <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> menjadi asisten digital default Anda"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Ubah asisten"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Izinkan"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Selalu tanya"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Jangan izinkan"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Cara kerjanya"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Untuk membantu menyelesaikan tugas, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> dapat mengotomatiskan <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> dengan:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Otomatisasi layar"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Jika <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> menjadi asisten default Anda, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> dapat melihat dan berinteraksi dengan <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> seolah-olah Anda melakukannya sendiri. Hanya konten layar <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> yang dibagikan ke <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Koneksi aplikasi (MCP Android)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> menyediakan serangkaian tindakan yang diizinkan untuk dilakukan <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> di aplikasinya. Tidak ada konten layar yang dibagikan ke <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> dan asisten digital lain dapat mengotomatiskan tugas dengan <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> dengan cara lain"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Otomatisasi"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Tidak ada asisten digital yang diizinkan}=1{1 asisten digital diizinkan}other{# asisten digital diizinkan}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Izinkan &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; mengotomatiskan &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Untuk membantu Anda menyelesaikan tugas, <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> dapat berinteraksi dengan <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, bahkan di latar belakang.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> mungkin dapat mengotomatiskan aplikasi dengan cara yang tidak dikontrol oleh izin ini."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Izinkan"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Hanya kali ini"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Jangan izinkan"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Izinkan &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; menggunakan data layar dan aplikasi?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Asisten ini akan dapat mengakses info dan konten dari aplikasi yang terbuka di layar Anda"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Izinkan"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Gunakan data layar dan aplikasi"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Izinkan asisten mengakses info dan konten dari aplikasi yang terbuka di layar"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Izinkan <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> mengakses info dan konten dari aplikasi yang terbuka di layar"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Gunakan Bantuan Proaktif"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Asisten Anda dapat menggunakan Bantuan Proaktif untuk menampilkan saran yang dipersonalisasi pada saat yang tepat"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> dapat menggunakan Bantuan Proaktif untuk menampilkan saran yang dipersonalisasi pada saat yang tepat"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Izinkan"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Jangan izinkan"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Izinkan &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; mengakses lokasi presisi saat Anda memilih untuk membagikannya?"</string>

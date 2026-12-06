@@ -25,7 +25,7 @@ import static com.android.permissioncontroller.PermissionControllerStatsLog.APP_
 import static com.android.permissioncontroller.hibernation.HibernationPolicyKt.isHibernationEnabled;
 import static com.android.permissioncontroller.permission.ui.Category.ALLOWED_FOR_COMPATIBILITY;
 import static com.android.permissioncontroller.permission.ui.Category.FOOTER;
-import static com.android.permissioncontroller.permission.ui.Category.STORAGE_FOOTER;
+import static com.android.permissioncontroller.permission.ui.Category.SPECIAL_APP_ACCESS_FOOTER;
 import static com.android.permissioncontroller.permission.ui.handheld.UtilsKt.pressBack;
 
 import static java.util.concurrent.TimeUnit.DAYS;
@@ -33,6 +33,7 @@ import static java.util.concurrent.TimeUnit.DAYS;
 import android.Manifest;
 import android.app.ActionBar;
 import android.app.Activity;
+import android.app.AppInteractionManager;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Context;
@@ -63,6 +64,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
@@ -74,6 +76,7 @@ import com.android.modules.utils.build.SdkLevel;
 import com.android.permission.flags.Flags;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
 import com.android.permissioncontroller.R;
+import com.android.permissioncontroller.appinteraction.AppInteractionUtil;
 import com.android.permissioncontroller.permission.model.livedatatypes.HibernationSettingState;
 import com.android.permissioncontroller.permission.model.v31.AppPermissionUsage;
 import com.android.permissioncontroller.permission.model.v31.PermissionUsages;
@@ -107,6 +110,7 @@ public final class AppPermissionGroupsFragment extends SettingsWithLargeHeader i
 
     private static final String LOG_TAG = AppPermissionGroupsFragment.class.getSimpleName();
     private static final String IS_SYSTEM_PERMS_SCREEN = "_is_system_screen";
+    private static final String AUTOMATION_PREFERENCE_KEY = "automation_preference";
     private static final String AUTO_REVOKE_CATEGORY_KEY = "_AUTO_REVOKE_KEY";
     private static final String AUTO_REVOKE_SWITCH_KEY = "_AUTO_REVOKE_SWITCH_KEY";
     private static final String ASSISTANT_MIC_CATEGORY_KEY = "_ASSISTANT_MIC_KEY";
@@ -182,6 +186,8 @@ public final class AppPermissionGroupsFragment extends SettingsWithLargeHeader i
                         getArguments().getLong(EXTRA_SESSION_ID, 0));
 
         mViewModel = new ViewModelProvider(this, factory).get(AppPermissionGroupsViewModel.class);
+        mViewModel.getTargetAllowedInteractorsCountLiveData()
+                .observe(this, this::setAutomationTargetViewState);
         mViewModel.getPackagePermGroupsLiveData().observe(this, this::updatePreferences);
         mViewModel.getAutoRevokeLiveData().observe(this, this::setAutoRevokeToggleState);
 
@@ -367,7 +373,6 @@ public final class AppPermissionGroupsFragment extends SettingsWithLargeHeader i
             return;
         }
 
-
         Map<String, Long> groupUsageLastAccessTime = new HashMap<>();
         mViewModel.extractGroupUsageLastAccessTime(groupUsageLastAccessTime, mAppPermissionUsages,
                 mPackageName);
@@ -375,9 +380,10 @@ public final class AppPermissionGroupsFragment extends SettingsWithLargeHeader i
         findPreference(Category.ALLOWED_FOREGROUND.getCategoryName()).setVisible(false);
 
         findPreference(ALLOWED_FOR_COMPATIBILITY.getCategoryName()).setVisible(false);
+        findPreference(Category.AUTOMATION.getCategoryName()).setVisible(false);
 
-        // Hide storage footer category
-        findPreference(STORAGE_FOOTER.getCategoryName()).setVisible(false);
+        // Hide special app access footer category
+        findPreference(SPECIAL_APP_ACCESS_FOOTER.getCategoryName()).setVisible(false);
 
         // Hide footer category initially
         findPreference(FOOTER.getCategoryName()).setVisible(false);
@@ -385,6 +391,8 @@ public final class AppPermissionGroupsFragment extends SettingsWithLargeHeader i
 
         long sessionId = getArguments().getLong(EXTRA_SESSION_ID, INVALID_SESSION_ID);
 
+        LiveData<Integer> liveData = mViewModel.getTargetAllowedInteractorsCountLiveData();
+        setAutomationTargetViewState(liveData.getValue());
         for (Category grantCategory : groupMap.keySet()) {
             PreferenceCategory category = findPreference(grantCategory.getCategoryName());
             int numExtraPerms = 0;
@@ -508,6 +516,50 @@ public final class AppPermissionGroupsFragment extends SettingsWithLargeHeader i
             logAppPermissionGroupsFragmentView();
             mIsFirstLoad = false;
         }
+    }
+
+    private void setAutomationTargetViewState(
+            Integer allowedInteractorsCount) {
+        if (getPreferenceScreen() == null || getListView() == null || getView() == null) {
+            return;
+        }
+
+        PreferenceCategory category = getPreferenceScreen().findPreference(
+                Category.AUTOMATION.getCategoryName());
+        if (category == null) {
+            Log.w(LOG_TAG, "Unexpected missing Automation preference category");
+            return;
+        }
+
+        if (!AppInteractionUtil.isAppInteractionUiEnabled(getContext())
+                || allowedInteractorsCount == null) {
+            category.setVisible(false);
+            return;
+        }
+
+        category.setVisible(true);
+
+        CharSequence automationSummary = StringUtils.getIcuPluralsString(
+                getContext(), R.string.app_interaction_automation_permission_subtitle,
+                allowedInteractorsCount);
+
+        Preference automationPreference = category.findPreference(AUTOMATION_PREFERENCE_KEY);
+        if (automationPreference == null) {
+            automationPreference = new Preference(getContext());
+            automationPreference.setKey(AUTOMATION_PREFERENCE_KEY);
+            automationPreference.setTitle(R.string.app_interaction_automation_permission_title);
+            automationPreference.setIcon(Utils.applyTint(getContext(), R.drawable.ic_automation,
+                    android.R.attr.colorControlNormal));
+
+            Intent intent = new Intent(AppInteractionManager.ACTION_MANAGE_TARGET_ACCESS);
+            intent.putExtra(AppInteractionManager.EXTRA_TARGET_PACKAGE_NAME, mPackageName);
+            intent.setPackage(requireContext().getPackageName());
+            automationPreference.setIntent(intent);
+
+            category.addPreference(automationPreference);
+        }
+
+        automationPreference.setSummary(automationSummary);
     }
 
     private void addAutoRevokePreferences(PreferenceScreen screen) {

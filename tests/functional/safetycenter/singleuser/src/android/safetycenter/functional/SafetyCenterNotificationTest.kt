@@ -24,9 +24,6 @@ import android.content.Intent.ACTION_SAFETY_CENTER
 import android.os.Build.VERSION_CODES.CINNAMON_BUN
 import android.os.Build.VERSION_CODES.TIRAMISU
 import android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE
-import android.platform.test.annotations.RequiresFlagsDisabled
-import android.platform.test.annotations.RequiresFlagsEnabled
-import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import android.safetycenter.SafetyCenterData
 import android.safetycenter.SafetyCenterIssue
 import android.safetycenter.SafetyCenterManager
@@ -42,7 +39,6 @@ import androidx.test.filters.SdkSuppress
 import com.android.compatibility.common.util.DisableAnimationRule
 import com.android.compatibility.common.util.FreezeRotationRule
 import com.android.modules.utils.build.SdkLevel
-import com.android.permission.flags.Flags
 import com.android.safetycenter.pendingintents.PendingIntentSender
 import com.android.safetycenter.testing.Coroutines
 import com.android.safetycenter.testing.Coroutines.TIMEOUT_SHORT
@@ -52,6 +48,7 @@ import com.android.safetycenter.testing.SafetyCenterActivityLauncher.handledByPe
 import com.android.safetycenter.testing.SafetyCenterApisWithShellPermissions.clearAllSafetySourceDataForTestsWithPermission
 import com.android.safetycenter.testing.SafetyCenterApisWithShellPermissions.dismissSafetyCenterIssueWithPermission
 import com.android.safetycenter.testing.SafetyCenterApisWithShellPermissions.reportSafetySourceErrorWithPermission
+import com.android.safetycenter.testing.SafetyCenterDismissKeyguardRule
 import com.android.safetycenter.testing.SafetyCenterFlags
 import com.android.safetycenter.testing.SafetyCenterTestConfigs
 import com.android.safetycenter.testing.SafetyCenterTestConfigs.Companion.SOURCE_ID_1
@@ -95,7 +92,6 @@ class SafetyCenterNotificationTest {
         }
     private var uniqueSafetySourceId: String = ""
 
-    @get:Rule(order = 0) val flagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
     @get:Rule(order = 1) val supportsSafetyCenterRule = SupportsSafetyCenterRule(context)
     @get:Rule(order = 2)
     val safetyCenterTestRule =
@@ -103,9 +99,11 @@ class SafetyCenterNotificationTest {
     @get:Rule(order = 3) val disableAnimationRule = DisableAnimationRule()
     @get:Rule(order = 4) val freezeRotationRule = FreezeRotationRule()
     @get:Rule(order = 5) val testNameRule = TestName()
+    @get:Rule(order = 6) val dismissKeyguardRule = SafetyCenterDismissKeyguardRule()
 
     @Before
     fun enableNotificationsForTestSourceBeforeTest() {
+        SafetyCenterFlags.waitOnWrite = true
         SafetyCenterFlags.notificationsEnabled = true
         uniqueSafetySourceId = testNameRule.methodName
         setFlagsForImmediateNotifications(uniqueSafetySourceId)
@@ -334,24 +332,6 @@ class SafetyCenterNotificationTest {
     }
 
     @Test
-    @RequiresFlagsDisabled(Flags.FLAG_MIGRATE_TO_NEW_SAFETY_CENTER_UI_FEATURES)
-    fun setSafetySourceData_withNotificationsAllowedForSourceByFlag_sendsNotification() {
-        SafetyCenterFlags.notificationsAllowedSources = setOf(uniqueSafetySourceId)
-        val data = safetySourceTestData.recommendationWithAccountIssue
-
-        safetyCenterTestHelper.setData(uniqueSafetySourceId, data)
-
-        TestNotificationListener.waitForSingleNotificationMatching(
-            NotificationCharacteristics(
-                title = "Recommendation issue title",
-                text = "Recommendation issue summary",
-                actions = listOf("See issue"),
-                safetySourceId = uniqueSafetySourceId,
-            )
-        )
-    }
-
-    @Test
     fun setSafetySourceData_issueWithTwoActions_notificationWithTwoActions() {
         val intent1 = safetySourceTestData.createTestActivityRedirectPendingIntent(identifier = "1")
         val intent2 = safetySourceTestData.createTestActivityRedirectPendingIntent(identifier = "2")
@@ -422,7 +402,6 @@ class SafetyCenterNotificationTest {
     }
 
     @SdkSuppress(minSdkVersion = CINNAMON_BUN)
-    @RequiresFlagsEnabled(Flags.FLAG_MIGRATE_TO_NEW_SAFETY_CENTER_UI_FEATURES)
     @Test
     fun setSafetySourceData_withNotificationsNotAllowedInConfig_doesntSendNotification() {
         SafetyCenterFlags.notificationsAllowedSources = setOf("MyTestSource")

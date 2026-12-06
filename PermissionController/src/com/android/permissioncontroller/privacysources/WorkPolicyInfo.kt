@@ -30,6 +30,7 @@ import androidx.annotation.RequiresApi
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.privacysources.SafetyCenterReceiver.RefreshEvent
+import com.android.permissioncontroller.safetycenter.trySetSafetySourceData
 import com.android.settingslib.utils.WorkPolicyUtils
 
 /**
@@ -47,6 +48,11 @@ class WorkPolicyInfo(private val workPolicyUtils: WorkPolicyUtils) : PrivacySour
         const val WORK_POLICY_INFO_SOURCE_ID = "AndroidWorkPolicyInfo"
         const val WORK_POLICY_TITLE = "SafetyCenter.WORK_POLICY_TITLE"
         const val WORK_POLICY_SUMMARY = "SafetyCenter.WORK_POLICY_SUMMARY"
+        // Mirrors com.android.settingslib.utils.WorkPolicyUtils.USER_NULL, which is returned by
+        // WorkPolicyUtils.getManagedProfileUserId when there is no managed profile. An existing
+        // API constant cannot be used directly because UserHandle.USER_NULL is @hide / @TestApi
+        // and WorkPolicyUtils.USER_NULL is private.
+        const val USER_NULL = -10000
 
         fun create(context: Context): WorkPolicyInfo {
             val workPolicyUtils = WorkPolicyUtils(context)
@@ -74,7 +80,7 @@ class WorkPolicyInfo(private val workPolicyUtils: WorkPolicyUtils) : PrivacySour
         val safetyEvent: SafetyEvent = createSafetyEventForWorkPolicy(refreshEvent, intent)
         val safetySourceData: SafetySourceData? = createSafetySourceDataForWorkPolicy(context)
 
-        safetyCenterManager.setSafetySourceData(
+        safetyCenterManager.trySetSafetySourceData(
             WORK_POLICY_INFO_SOURCE_ID,
             safetySourceData,
             safetyEvent,
@@ -95,18 +101,23 @@ class WorkPolicyInfo(private val workPolicyUtils: WorkPolicyUtils) : PrivacySour
                     )
                 }
                 profileOwnerIntent != null -> {
-                    val managedProfileContext =
-                        context.createPackageContextAsUser(
-                            context.packageName,
+                    val managedProfileUserId = workPolicyUtils.managedProfileUserId
+                    if (managedProfileUserId == USER_NULL) {
+                        null
+                    } else {
+                        val managedProfileContext =
+                            context.createPackageContextAsUser(
+                                context.packageName,
+                                0,
+                                UserHandle.of(managedProfileUserId),
+                            )
+                        PendingIntent.getActivity(
+                            managedProfileContext,
                             0,
-                            UserHandle.of(workPolicyUtils.managedProfileUserId),
+                            profileOwnerIntent,
+                            PendingIntent.FLAG_IMMUTABLE,
                         )
-                    PendingIntent.getActivity(
-                        managedProfileContext,
-                        0,
-                        profileOwnerIntent,
-                        PendingIntent.FLAG_IMMUTABLE,
-                    )
+                    }
                 }
                 else -> null
             } ?: return null

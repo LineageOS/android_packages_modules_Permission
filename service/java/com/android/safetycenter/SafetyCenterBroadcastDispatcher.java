@@ -49,7 +49,6 @@ import android.util.SparseArray;
 
 import androidx.annotation.Nullable;
 
-import com.android.permission.flags.Flags;
 import com.android.permission.util.PackageUtils;
 import com.android.safetycenter.SafetyCenterConfigReader.Broadcast;
 import com.android.safetycenter.SafetyCenterConfigReader.ExternalSafetySource;
@@ -107,14 +106,12 @@ final class SafetyCenterBroadcastDispatcher {
         BroadcastOptions broadcastOptions = createBroadcastOptions();
 
         ArraySet<String> untrackedSourceIds = SafetyCenterFlags.getUntrackedSourceIds();
-        if (Flags.betterSafetyCenterSourceTrackingOnRefresh()) {
-            int profileParentUserId = userProfileGroup.getProfileParentUserId();
-            boolean hasSentUserInitiatedRefresh =
-                    mSafetyCenterRefreshTracker.hasUserInitiatedRefreshCompleted(
-                            profileParentUserId);
-            if (hasSentUserInitiatedRefresh) {
-                untrackedSourceIds.addAll(getUntrackedSourceIds(userProfileGroup));
-            }
+        int profileParentUserId = userProfileGroup.getProfileParentUserId();
+        boolean hasSentUserInitiatedRefresh =
+                mSafetyCenterRefreshTracker.hasUserInitiatedRefreshCompleted(
+                        profileParentUserId);
+        if (hasSentUserInitiatedRefresh) {
+            untrackedSourceIds.addAll(getUntrackedSourceIds(userProfileGroup));
         }
 
         String broadcastId =
@@ -136,9 +133,8 @@ final class SafetyCenterBroadcastDispatcher {
         }
 
         if (!hasSentAtLeastOneBroadcast
-                || (Flags.betterSafetyCenterSourceTrackingOnRefresh()
-                       && mSafetyCenterRefreshTracker.getRefreshStatus()
-                          == SafetyCenterStatus.REFRESH_STATUS_NONE)) {
+                || mSafetyCenterRefreshTracker.getRefreshStatus()
+                        == SafetyCenterStatus.REFRESH_STATUS_NONE) {
             mSafetyCenterRefreshTracker.clearRefresh(broadcastId);
             return null;
         }
@@ -222,8 +218,6 @@ final class SafetyCenterBroadcastDispatcher {
      * <p>This method also sends an implicit broadcast globally (which requires the {@link
      * android.Manifest.permission#READ_SAFETY_CENTER_STATUS} permission).
      */
-    // TODO(b/227310195): Consider adding a boolean extra to the intent instead of having clients
-    //  rely on SafetyCenterManager#isSafetyCenterEnabled()?
     void sendEnabledChanged() {
         List<Broadcast> broadcasts = mSafetyCenterConfigReader.getBroadcasts();
         BroadcastOptions broadcastOptions = createBroadcastOptions();

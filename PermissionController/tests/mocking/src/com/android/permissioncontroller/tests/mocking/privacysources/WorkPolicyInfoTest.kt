@@ -46,6 +46,7 @@ import org.mockito.ArgumentMatchers.anyInt
 import org.mockito.ArgumentMatchers.eq
 import org.mockito.Mock
 import org.mockito.Mockito
+import org.mockito.Mockito.doThrow
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.Mockito.`when` as whenever
@@ -322,6 +323,50 @@ class WorkPolicyInfoTest {
         whenever(mockWorkPolicyUtils.workPolicyInfoIntentDO).thenReturn(null)
 
         val intent = Intent(Intent.ACTION_BOOT_COMPLETED)
+        workPolicyInfo.rescanAndPushSafetyCenterData(context, intent, RefreshEvent.UNKNOWN)
+
+        val expectedSafetySourceData: SafetySourceData? = null
+        val expectedSafetyEvent =
+            SafetyEvent.Builder(SafetyEvent.SAFETY_EVENT_TYPE_SOURCE_STATE_CHANGED).build()
+
+        verify(mockSafetyCenterManager)
+            .setSafetySourceData(
+                WorkPolicyInfo.WORK_POLICY_INFO_SOURCE_ID,
+                expectedSafetySourceData,
+                expectedSafetyEvent,
+            )
+    }
+
+    @Test
+    fun rescanAndPushSafetyCenterData_throwsIllegalArgumentException_doesNotCrash() {
+        doThrow(IllegalArgumentException::class.java)
+            .`when`(mockSafetyCenterManager)
+            .setSafetySourceData(
+                eq(WorkPolicyInfo.WORK_POLICY_INFO_SOURCE_ID),
+                any(),
+                any(SafetyEvent::class.java),
+            )
+
+        val intent = Intent(Intent.ACTION_BOOT_COMPLETED)
+
+        workPolicyInfo.rescanAndPushSafetyCenterData(context, intent, RefreshEvent.UNKNOWN)
+
+        verify(mockSafetyCenterManager)
+            .setSafetySourceData(
+                eq(WorkPolicyInfo.WORK_POLICY_INFO_SOURCE_ID),
+                any(),
+                any(SafetyEvent::class.java),
+            )
+    }
+
+    @Test
+    fun rescanAndPushSafetyCenterData_profileOwner_userNull_doesNotPushData() {
+        val intent = Intent(Intent.ACTION_BOOT_COMPLETED)
+
+        whenever(mockWorkPolicyUtils.workPolicyInfoIntentDO).thenReturn(null)
+        whenever(mockWorkPolicyUtils.workPolicyInfoIntentPO).thenReturn(intent)
+        whenever(mockWorkPolicyUtils.managedProfileUserId).thenReturn(WorkPolicyInfo.USER_NULL)
+
         workPolicyInfo.rescanAndPushSafetyCenterData(context, intent, RefreshEvent.UNKNOWN)
 
         val expectedSafetySourceData: SafetySourceData? = null

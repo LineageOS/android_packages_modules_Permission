@@ -20,6 +20,7 @@ import static android.safetycenter.SafetyEvent.SAFETY_EVENT_TYPE_RESOLVING_ACTIO
 
 import static com.android.safetycenter.internaldata.SafetyCenterIds.toUserFriendlyString;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.UserIdInt;
 import android.app.Notification;
@@ -39,7 +40,6 @@ import android.util.Log;
 import androidx.annotation.Nullable;
 
 import com.android.modules.utils.build.SdkLevel;
-import com.android.permission.flags.Flags;
 import com.android.safetycenter.SafetyCenterFlags;
 import com.android.safetycenter.SafetySourceIssueInfo;
 import com.android.safetycenter.SafetySourceIssues;
@@ -64,9 +64,8 @@ import javax.annotation.concurrent.NotThreadSafe;
  * Safety Center's issues change.
  *
  * <p>This class isn't thread safe. Thread safety must be handled by the caller.
- *
- * @hide
  */
+@Hide
 @NotThreadSafe
 public final class SafetyCenterNotificationSender {
 
@@ -371,9 +370,7 @@ public final class SafetyCenterNotificationSender {
 
     /** Whether notifications are allowed/disallowed for a source only based on the config file. */
     private boolean isNotificationControlConfigOnly() {
-        // This is a mainline flag which effect we want to limit to new SDKs.
-        return Flags.migrateToNewSafetyCenterUiFeatures()
-                && VERSION.SDK_INT > VERSION_CODES.BAKLAVA;
+        return SdkLevel.isAtLeastC();
     }
 
     private boolean canNotifyDelayedIssueNow(SafetyCenterIssueKey issueKey) {

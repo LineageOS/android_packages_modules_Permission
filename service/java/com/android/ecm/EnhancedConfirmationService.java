@@ -25,6 +25,7 @@ import static com.android.permissioncontroller.PermissionControllerStatsLog.ECM_
 import android.Manifest;
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -56,6 +57,7 @@ import android.permission.flags.Flags;
 import android.provider.ContactsContract;
 import android.provider.ContactsContract.CommonDataKinds.StructuredName;
 import android.provider.ContactsContract.PhoneLookup;
+import android.provider.Settings;
 import android.telecom.Call;
 import android.telecom.PhoneAccount;
 import android.telephony.TelephonyManager;
@@ -91,9 +93,8 @@ import java.util.concurrent.TimeUnit;
  * Service for ECM (Enhanced Confirmation Mode).
  *
  * @see EnhancedConfirmationManager
- *
- * @hide
  */
+@Hide
 @Keep
 @FlaggedApi(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
 @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
@@ -173,7 +174,8 @@ public class EnhancedConfirmationService extends SystemService {
     private Map<String, List<byte[]>> toTrustedPackageMap(Set<SignedPackage> signedPackages) {
         ArrayMap<String, List<byte[]>> trustedPackageMap = new ArrayMap<>();
         for (SignedPackage signedPackage : signedPackages) {
-            if (Flags.appFunctionAccessApiEnabled() && !signedPackage.hasCertificateDigest()) {
+            if (Flags.appInteractionAccessControlEnabled()
+                    && !signedPackage.hasCertificateDigest()) {
                 // certs are mandatory for ECM
                 continue;
             }
@@ -211,10 +213,9 @@ public class EnhancedConfirmationService extends SystemService {
 
         if (Flags.unknownCallPackageInstallBlockingEnabled()) {
             // Requesting package installs, limited during phone calls
-            mUntrustedCallRestrictedSettings.add(
-                    AppOpsManager.OPSTR_REQUEST_INSTALL_PACKAGES);
-            mUntrustedCallRestrictedSettings.add(
-                    AppOpsManager.OPSTR_BIND_ACCESSIBILITY_SERVICE);
+            mUntrustedCallRestrictedSettings.add(AppOpsManager.OPSTR_REQUEST_INSTALL_PACKAGES);
+            mUntrustedCallRestrictedSettings.add(AppOpsManager.OPSTR_BIND_ACCESSIBILITY_SERVICE);
+            mUntrustedCallRestrictedSettings.add(Settings.Global.DEVELOPMENT_SETTINGS_ENABLED);
         }
         loadPackageExemptSettings(context);
     }
@@ -290,11 +291,13 @@ public class EnhancedConfirmationService extends SystemService {
             mAppOpsManager = context.getSystemService(AppOpsManager.class);
         }
 
+        @Override
         public boolean isRestricted(@NonNull String packageName, @NonNull String settingIdentifier,
                 @UserIdInt int userId) {
             return getRestrictionReason(packageName, settingIdentifier, userId) != null;
         }
 
+        @Override
         public String getRestrictionReason(@NonNull String packageName,
                 @NonNull String settingIdentifier,
                 @UserIdInt int userId) {
@@ -326,6 +329,7 @@ public class EnhancedConfirmationService extends SystemService {
             }
         }
 
+        @Override
         public void clearRestriction(@NonNull String packageName, @UserIdInt int userId) {
             enforcePermissions("clearRestriction", userId);
             if (!UserUtils.isUserExistent(userId, getContext())) {
@@ -348,6 +352,7 @@ public class EnhancedConfirmationService extends SystemService {
             }
         }
 
+        @Override
         public boolean isClearRestrictionAllowed(@NonNull String packageName,
                 @UserIdInt int userId) {
             enforcePermissions("isClearRestrictionAllowed", userId);
@@ -365,6 +370,7 @@ public class EnhancedConfirmationService extends SystemService {
             }
         }
 
+        @Override
         public void setClearRestrictionAllowed(@NonNull String packageName, @UserIdInt int userId) {
             enforcePermissions("setClearRestrictionAllowed", userId);
             if (!UserUtils.isUserExistent(userId, getContext())) {

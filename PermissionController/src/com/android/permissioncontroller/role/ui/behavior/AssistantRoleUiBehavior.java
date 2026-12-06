@@ -29,7 +29,8 @@ import android.text.Html;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.android.permission.flags.Flags;
+import com.android.modules.utils.build.SdkLevel;
+import com.android.permissioncontroller.DeviceUtils;
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.permission.utils.Utils;
 import com.android.permissioncontroller.role.ui.RoleApplicationItem;
@@ -56,7 +57,7 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
         if (isAutomotive) {
             return null;
         }
-        if (android.permission.flags.Flags.assistSettingsPrivacyImprovementsEnabled()
+        if (SdkLevel.isAtLeastC()
                 && !packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
                 && !packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)) {
             return null;
@@ -67,11 +68,9 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
     @Nullable
     @Override
     public String getRecommendedApplicationsTitle(@NonNull Role role, @NonNull Context context) {
-        if (Flags.defaultAppsRecommendationEnabled()) {
-            String by = context.getString(R.string.config_recommendedAssistantsBy);
-            if (!by.isEmpty()) {
-                return context.getString(R.string.role_assistant_recommended_title, by);
-            }
+        String by = context.getString(R.string.config_recommendedAssistantsBy);
+        if (!by.isEmpty()) {
+            return context.getString(R.string.role_assistant_recommended_title, by);
         }
         return RoleUiBehavior.super.getRecommendedApplicationsTitle(role, context);
     }
@@ -80,12 +79,9 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
     @Override
     public String getRecommendedApplicationsDescription(@NonNull Role role,
             @NonNull Context context) {
-        if (Flags.defaultAppsRecommendationEnabled()) {
-            String description =
-                    context.getString(R.string.config_recommendedAssistantsDescription);
-            if (!description.isEmpty()) {
-                return description;
-            }
+        String description = context.getString(R.string.config_recommendedAssistantsDescription);
+        if (!description.isEmpty()) {
+            return description;
         }
         return RoleUiBehavior.super.getRecommendedApplicationsDescription(role, context);
     }
@@ -94,8 +90,7 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
     @Override
     public Predicate<RoleApplicationItem> getRecommendedApplicationFilter(
             @NonNull Role role, @NonNull Context context) {
-        if (Flags.defaultAppsRecommendationEnabled()
-                && getRecommendedApplicationsTitle(role, context) != null
+        if (getRecommendedApplicationsTitle(role, context) != null
                 && getRecommendedApplicationsDescription(role, context) != null) {
             List<SignedPackage> signedPackages = SignedPackage.parseList(
                     context.getResources().getString(R.string.config_recommendedAssistants));
@@ -109,9 +104,7 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
     @Override
     public ConfirmationDialogInfo getConfirmationDialogInfo(@NonNull Role role,
             @NonNull String packageName, @NonNull UserHandle user, @NonNull Context context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
-                && android.permission.flags.Flags.newDefaultAppConfirmationDialogEnabled()
-                && android.permission.flags.Flags.assistSettingsPrivacyImprovementsEnabled()) {
+        if (SdkLevel.isAtLeastC()) {
             ApplicationInfo applicationInfo =
                     PackageUtils.getApplicationInfoAsUser(packageName, user, context);
             String appLabel = applicationInfo != null ? Utils.getFullAppLabel(applicationInfo,
@@ -125,9 +118,15 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
             } else {
                 message = context.getString(R.string.assistant_confirmation_message_v37);
             }
+            CharSequence title;
+            if (DeviceUtils.isWear(context)) {
+                title = appLabel;
+            } else {
+                title = Html.fromHtml(context.getString(R.string.assistant_confirmation_title_v37,
+                        escapedAppLabel));
+            }
             return new ConfirmationDialogInfo(true,
-                    Html.fromHtml(context.getString(R.string.assistant_confirmation_title_v37,
-                            escapedAppLabel)),
+                    title,
                     message,
                     context.getString(R.string.default_app_confirmation_positive_button),
                     context.getString(R.string.default_app_confirmation_negative_button), true);

@@ -23,7 +23,11 @@ filegroup {
         "java/**/*.java",
     ],
     path: "java",
-    visibility: ["//visibility:private"],
+    visibility: [
+        "//packages/modules/Permission/service",
+        // To help detect shell commands -> API calls in xTS tests.
+        "//cts/tools/shell-api-extractor",
+    ],
 }
 
 java_library {
@@ -32,6 +36,7 @@ java_library {
         type: "stream",
         include_dirs: [
             "external/protobuf/src",
+            "frameworks/base",
         ],
     },
     srcs: [
@@ -139,7 +144,6 @@ java_sdk_library {
         "com.android.safetycenter",
     ],
     optimize: {
-        proguard_compatibility: false, // TODO(b/215530220): remove when this is default behavior
         proguard_flags_files: ["proguard.flags"],
     },
     aconfig_declarations: [
@@ -148,27 +152,15 @@ java_sdk_library {
     ],
 }
 
-genrule {
-    name: "statslog-service-permission-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module permissioncontroller" +
-        " --javaPackage com.android.permission" +
-        " --javaClass PermissionStatsLog --minApiLevel 29",
-    out: ["com/android/permission/PermissionStatsLog.java"],
-}
-
-java_library {
+java_stats_log_library {
     name: "service-permission-statsd",
-    srcs: [
-        ":statslog-service-permission-java-gen",
-    ],
-    libs: [
-        "androidx.annotation_annotation",
-        "framework-statsd.stubs.module_lib",
-    ],
+    module_name: "permissioncontroller",
+    package_name: "com.android.permission",
+    class_name: "PermissionStatsLog",
+    libs: ["framework-statsd.stubs.module_lib"],
+    sdk_version: "system_server_current",
+    min_sdk_version: "30",
     apex_available: [
         "com.android.permission",
     ],
-    min_sdk_version: "30",
-    sdk_version: "system_server_current",
 }

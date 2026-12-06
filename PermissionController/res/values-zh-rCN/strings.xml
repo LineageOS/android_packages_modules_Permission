@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"已根据相关政策启用后台使用权"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"已根据相关政策启用前台使用权"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"由管理员控制"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"由管理员用户管理的权限"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"管理员已停用后台使用权"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"管理员已启用后台使用权"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"管理员已启用前台使用权"</string>
@@ -128,10 +129,13 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"隐私信息中心"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"应用权限"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI 助理活动记录"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"数据日志"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"下载数据日志和摘要"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"未安装任何 AI 助理"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"过去 24 小时内无访问记录"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"过去 7 天内无访问记录"</string>
-    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"“<xliff:g id="APP_NAME">%1$s</xliff:g>”活动"</string>
+    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"“<xliff:g id="APP_NAME">%1$s</xliff:g>”活动记录"</string>
     <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"过去 24 小时内"</string>
     <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"过去 7 天"</string>
     <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"今天"</string>
@@ -139,8 +143,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"上次访问时间：<xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"查看"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"无访问记录"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"此 AI 助理访问了这些应用，以便获取信息或替您执行操作。您可随时前往“<xliff:g id="APP_NAME">%1$s</xliff:g>”设置更改此访问权限。"</string>
-    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"只有在使用 Android AI 助理功能访问应用时，隐私信息中心才会显示。"</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"为获取信息或替您执行操作，此 AI 助理访问了以下应用。您可随时在“<xliff:g id="APP_NAME">%1$s</xliff:g>”设置中更改此访问权限。"</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"隐私信息中心仅显示使用 Android AI 助理功能访问应用的记录。"</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"设备协助"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"查看最近使用过权限的应用"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g>使用情况"</string>
@@ -215,7 +219,7 @@
     <string name="precise_image_description" msgid="6349638632303619872">"确切位置"</string>
     <string name="approximate_image_description" msgid="938803699637069884">"大致位置"</string>
     <string name="app_permission_location_accuracy" msgid="7166912915040018669">"使用精确位置"</string>
-    <string name="app_permission_location_accuracy_subtitle" msgid="2654077606404987210">"精确位置处于关闭状态时，应用可获取您的大致位置"</string>
+    <string name="app_permission_location_accuracy_subtitle" msgid="2654077606404987210">"精确位置关闭后，应用可获取您的大致位置"</string>
     <string name="app_permission_title" msgid="2090897901051370711">"<xliff:g id="PERM">%1$s</xliff:g>权限"</string>
     <string name="app_permission_header" msgid="2951363137032603806">"是否允许此应用获得“<xliff:g id="PERM">%1$s</xliff:g>”权限"</string>
     <string name="app_permission_header_with_device_name" msgid="7193042925656173271">"此应用在<xliff:g id="DEVICE_NAME">%2$s</xliff:g>上的<xliff:g id="PERM">%1$s</xliff:g>访问权限"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"不允许"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g>上的<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"查看更多可以访问所有文件的应用"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"查看更多可以管理联系人的应用"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;允许应用保持运行&lt;/b&gt;&lt;br&gt;&lt;br&gt;为了让应用保持运行，系统可能会允许其访问您的本地网络，并仅与此网络中的设备连接。&lt;br&gt;&lt;br&gt;除非您允许应用查找并连接到附近的所有设备，否则该应用无法使用蓝牙和其他技术连接到设备。"</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;已允许以确保应用正常运行&lt;/b&gt;&lt;br&gt;&lt;br&gt;为了让应用保持运行，系统可能会允许其访问您的本地网络，并仅与此网络中的设备连接。&lt;br&gt;&lt;br&gt;除非您允许该应用查找并连接到附近的所有设备，否则该应用无法使用蓝牙和其他技术连接到设备。"</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 天}other{# 天}}"</string>
@@ -350,7 +355,7 @@
     <string name="app_perms_7d_access" msgid="4945055548894683751">"上次访问时间：<xliff:g id="TIME_DATE_0">%1$s</xliff:g>，<xliff:g id="TIME_DATE_1">%2$s</xliff:g>"</string>
     <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"上次访问时间：过去 24 小时内"</string>
     <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"上次访问时间：过去 7 天内"</string>
-    <string name="app_perms_24h_access_background" msgid="3413674718969576843">"上次授予时间：<xliff:g id="TIME_DATE">%1$s</xliff:g> • 一律允许"</string>
+    <string name="app_perms_24h_access_background" msgid="3413674718969576843">"上次访问时间：<xliff:g id="TIME_DATE">%1$s</xliff:g> • 始终允许"</string>
     <string name="app_perms_24h_access_yest_background" msgid="9174750810998076725">"上次访问时间：昨天<xliff:g id="TIME_DATE">%1$s</xliff:g> • 一律允许"</string>
     <string name="app_perms_7d_access_background" msgid="408099213372185627">"上次授予时间：<xliff:g id="TIME_DATE_0">%1$s</xliff:g><xliff:g id="TIME_DATE_1">%2$s</xliff:g> • 一律允许"</string>
     <string name="app_perms_content_provider_24h_background" msgid="3825902995186961496">"上次访问时间：过去 24 小时内 • 一律允许"</string>
@@ -365,7 +370,7 @@
     <string name="app_perms_7d_access_all_files" msgid="8246193786397635824">"上次访问时间：<xliff:g id="TIME_DATE_0">%1$s</xliff:g><xliff:g id="TIME_DATE_1">%2$s</xliff:g> • 所有文件"</string>
     <string name="app_perms_content_provider_24h_all_files" msgid="573104317727770850">"上次访问时间：过去 24 小时内 • 所有文件"</string>
     <string name="app_perms_content_provider_7d_all_files" msgid="7962416229708835558">"上次访问时间：过去 7 天内 • 所有文件"</string>
-    <string name="no_permissions_allowed" msgid="6081976856354669209">"未允许任何权限"</string>
+    <string name="no_permissions_allowed" msgid="6081976856354669209">"未允许权限"</string>
     <string name="no_permissions_denied" msgid="8159923922804043282">"未拒绝任何权限"</string>
     <string name="no_apps_allowed" msgid="7718822655254468631">"未允许任何应用"</string>
     <string name="no_apps_allowed_full" msgid="8011716991498934104">"无任何应用获准存取所有文件"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"这类应用可让您访问互联网以及显示您点按的链接"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"要将<xliff:g id="APP_NAME">%1$s</xliff:g>设为您的默认浏览器应用吗？"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"无需任何权限"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"默认搜索引擎应用"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"搜索引擎应用"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"您可以使用所列应用，通过主屏幕上的默认搜索栏进行网络搜索。\n\n您的其他应用可能会使用其他搜索引擎。"</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"要在主屏幕上使用“<xliff:g id="APP_NAME">%1$s</xliff:g>”吗？"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"此应用将用于主屏幕上的默认搜索栏"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"默认电话应用"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"电话应用"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"这类应用可让您通过设备拨打及接听电话"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"当前默认应用"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"不再询问"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"设为默认应用"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"以后再说"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"&lt;b&gt;手机通话&lt;/b&gt;正在使用麦克风"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"&lt;b&gt;视频通话&lt;/b&gt;正在使用摄像头和麦克风"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"&lt;b&gt;视频通话&lt;/b&gt;正在使用摄像头"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"无"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"（系统默认）"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"没有应用"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"未安装可执行此功能的应用"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"更改"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"保留当前设置"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"其他 NFC 服务"</string>
@@ -566,7 +578,7 @@
     <string name="permgroupbackgroundrequestdetail_sensors" msgid="7726767635834043501">"如要允许此应用随时可以访问身体传感器数据（即使在您未使用此应用时），请"<annotation id="link">"前往设置"</annotation>"。"</string>
     <string name="permgroupupgraderequest_sensors" msgid="7576527638411370468">"始终允许“<xliff:g id="APP_NAME">%1$s</xliff:g>”在使用中时访问身体传感器数据？"</string>
     <string name="permgroupupgraderequest_device_aware_sensors" msgid="5542771499929819675">"要继续允许&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;于使用期间在&lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt;上访问身体传感器数据吗？"</string>
-    <string name="permgrouprequest_notifications" msgid="6396739062335106181">"要允许“&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;”向您发送通知吗？"</string>
+    <string name="permgrouprequest_notifications" msgid="6396739062335106181">"允许“&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;”向您发送通知吗？"</string>
     <string name="permgrouprequest_device_aware_notifications" msgid="857671638951040514">"要允许&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;在&lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt;上向您发送通知吗？"</string>
     <string name="auto_granted_permissions" msgid="6009452264824455892">"受控权限"</string>
     <string name="auto_granted_location_permission_notification_title" msgid="7570818224669050377">"<xliff:g id="APP_NAME">%1$s</xliff:g> 具有位置信息访问权限"</string>
@@ -709,11 +721,13 @@
     <string name="enhanced_confirmation_phone_state_dialog_desc" msgid="3803423079498712549">"为保护您的设备和数据，系统已屏蔽此设置。<xliff:g id="SCAM_USE_SETTING_DESCRIPTION">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_phone_state_dialog_install_desc" msgid="6400007048943674066">"<xliff:g id="EMPTY_LINE">
 
-</xliff:g>诈骗者可能会要求您通过陌生的方式安装未知的应用，这往往是有害应用。"</string>
+</xliff:g>诈骗者可能会诱导您通过陌生方式安装未知应用，借此植入有害应用。"</string>
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>诈骗者可能会要求您允许某个应用使用无障碍功能，从而试图控制您的设备。"</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>诈骗者经常会在通话过程中要求执行此类操作。如果您正在不信任的人的指引下执行此类操作，要当心，这可能是骗局。"</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"系统已拒绝向此应用授予<xliff:g id="PERMISSION_NAME">%1$s</xliff:g>访问权限"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"该应用请求获得敏感权限，授予这项权限可能会导致您的个人信息和财务信息面临风险。<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>如果不授予这项受限权限，该应用可能无法正常运行。&lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;了解如何授予访问权限&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"系统已拒绝向此应用授予作为默认<xliff:g id="ROLE_NAME">%1$s</xliff:g>的权限"</string>
@@ -730,42 +744,61 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"请查看您的手机"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"无法连接到您的手机"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"要重试吗？"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"智能体"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"可在应用中访问信息或执行操作的智能体"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"智能体"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"管理此设备上智能体的访问权限"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"暂无可用的代理应用"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"在您的设备上安装代理应用以启用此功能"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"应用访问权限"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"为了帮您获取信息和执行操作，此智能体可访问的应用和设置"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"暂无可供“<xliff:g id="APP_NAME">%1$s</xliff:g>”访问的应用"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"系统"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"应用"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"智能体访问权限"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"可在此应用中访问信息并为您执行操作的智能体"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"允许"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"不允许"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"未允许任何代理访问"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"未拒绝任何代理访问"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"未允许任何应用访问"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"未拒绝任何应用访问"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"对应用的访问"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"对“<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>”的访问"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"“<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>”对“<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>”的访问"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"允许"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"不允许"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"设备设置"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"要允许“<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>”作为智能体访问“<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>”吗？"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"此智能体将能够访问“<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>”，帮助您获取信息和执行操作"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"允许"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"不允许"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"自动化操作"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"数字助理应用可与您允许的应用进行交互，助您完成任务"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{已允许 1 个应用}other{已允许 # 个应用}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"自动化操作"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"为了帮助您完成任务，“<xliff:g id="APP_NAME">%1$s</xliff:g>”可以与您允许的应用互动，即使这些应用在后台运行也是如此。"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"将“<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>”设为助理，即可使用屏幕自动化操作"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"某些类型的自动化操作仅适用于设为默认数字助理的应用"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"助理设置"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"没有可供“<xliff:g id="APP_NAME">%1$s</xliff:g>”访问的应用"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"系统"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"应用"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"自动化操作"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"助理应用可以与“<xliff:g id="APP_NAME">%1$s</xliff:g>”互动，帮助您完成任务。"</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"某些类型的自动化操作可能仅限默认数字助理使用。"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"允许"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"每次都询问"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"不允许"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"默认数字助理"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"其他数字助理"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"数字助理"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"未允许任何应用"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"对应用的访问"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"自动化操作"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"在“<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>”上使用自动化操作"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"为帮您完成任务，“<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>”可能会与“<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>”互动，即使后者在后台运行也是如此。"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"将“<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>”设为助理，即可使用屏幕自动化操作"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"当“<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>”是默认数字助理时，这些设置就会生效"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"更改助理"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"允许"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"每次都询问"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"不允许"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"运作方式"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"为帮您完成任务，“<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>”可能会通过以下方式自动操作“<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>”："</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"屏幕自动化操作"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"将“<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>”设为默认助理后，“<xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>”将能查看“<xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>”并与之互动，就像您亲自操作一样。系统仅与“<xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>”分享“<xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g>”的屏幕内容。"</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"应用连接 (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"“<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>”提供了一组操作，“<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>”可在其应用中执行这些操作。系统不会与“<xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>”分享屏幕内容。"</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"“<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>”和其他数字助理可能会通过此处未列出的其他方式，使用“<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>”自动执行任务"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"自动化操作"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{未授权给数字助理}=1{已授权给 1 个数字助理}other{已授权给 # 个数字助理}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"允许 &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; 自动操作 &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;？"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"为帮您完成任务，“<xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g>”可以与“<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>”互动，即使后者在后台运行时也是如此。<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g>“<xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g>”或许能以不受此权限控制的方式自动操作应用。"</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"允许"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"仅限这一次"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"不允许"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"要允许“&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt;”使用屏幕和应用数据吗？"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"该助理将能够访问屏幕上打开的应用中的信息和内容"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"允许"</string>
     <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"不允许"</string>
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"使用屏幕和应用数据"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"允许助理访问屏幕上打开的应用中的信息和内容"</string>
-    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"允许“<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>”访问屏幕上打开的应用中的信息和内容"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"允许“<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>”访问当前屏幕上应用的信息和内容"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"使用“主动协助”"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"您的助理可以使用“主动协助”适时显示个性化建议"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"“<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>”可以使用“主动协助”适时显示个性化建议"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"允许"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"不允许"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"要允许“&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;”在您选择分享时获取精确位置吗？"</string>

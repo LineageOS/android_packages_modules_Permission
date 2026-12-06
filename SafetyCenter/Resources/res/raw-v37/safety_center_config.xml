@@ -39,7 +39,8 @@
                 titleForPrivateProfile="@com.android.safetycenter.resources:string/fingerprint_unlock_title_for_private_profile"
                 searchTerms="@com.android.safetycenter.resources:string/fingerprint_unlock_search_terms"
                 refreshOnPageOpenAllowed="true"
-                initialDisplayState="hidden"/>
+                initialDisplayState="hidden"
+                notificationsAllowed="true"/>
             <!-- Optional -->
             <dynamic-safety-source
                 id="AndroidFaceUnlock"
@@ -50,7 +51,8 @@
                 titleForPrivateProfile="@com.android.safetycenter.resources:string/face_unlock_title_for_private_profile"
                 searchTerms="@com.android.safetycenter.resources:string/face_unlock_search_terms"
                 refreshOnPageOpenAllowed="true"
-                initialDisplayState="hidden"/>
+                initialDisplayState="hidden"
+                notificationsAllowed="true"/>
             <!-- Optional -->
             <dynamic-safety-source
                 id="AndroidWearUnlock"
@@ -115,15 +117,6 @@
                 refreshOnPageOpenAllowed="false"
                 title="@com.android.safetycenter.resources:string/health_connect_title"
                 searchTerms="@com.android.safetycenter.resources:string/health_connect_search_terms"/>
-            <!-- Optional -->
-            <dynamic-safety-source
-                id="AndroidAppFunctionAccess"
-                packageName="com.android.permissioncontroller"
-                profile="primary_profile_only"
-                initialDisplayState="hidden"
-                refreshOnPageOpenAllowed="false"
-                title="@com.android.safetycenter.resources:string/app_function_access_settings_title"
-                maxSeverityLevel="0"/>
             <dynamic-safety-source
                 id="AndroidPrivacyAppDataSharingUpdates"
                 packageName="com.android.permissioncontroller"
@@ -167,6 +160,13 @@
             <issue-only-safety-source
                 id="AndroidCertificateTransparency"
                 packageName="android"
+                profile="primary_profile_only"
+                notificationsAllowed="false"
+                refreshOnPageOpenAllowed="true"/>
+            <!-- Optional -->
+            <issue-only-safety-source
+                id="AndroidAppLock"
+                packageName="com.android.settings"
                 profile="primary_profile_only"
                 notificationsAllowed="false"
                 refreshOnPageOpenAllowed="true"/>

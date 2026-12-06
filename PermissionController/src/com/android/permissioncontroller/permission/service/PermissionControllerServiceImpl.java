@@ -56,7 +56,12 @@ import androidx.annotation.RequiresApi;
 
 import com.android.permissioncontroller.PermissionControllerProto.PermissionControllerDumpProto;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
+import com.android.permissioncontroller.R;
+import com.android.permissioncontroller.appinteraction.AppInteractionUtil;
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository;
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase;
 import com.android.permissioncontroller.ecm.EnhancedConfirmationStatsLogUtils;
+import com.android.permissioncontroller.flags.Flags;
 import com.android.permissioncontroller.permission.model.AppPermissionGroup;
 import com.android.permissioncontroller.permission.model.AppPermissions;
 import com.android.permissioncontroller.permission.model.Permission;
@@ -74,6 +79,9 @@ import com.android.role.controller.model.Role;
 import com.android.role.controller.model.Roles;
 
 import kotlin.Pair;
+
+import kotlinx.coroutines.BuildersKt;
+import kotlinx.coroutines.GlobalScope;
 
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlSerializer;
@@ -96,9 +104,6 @@ import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 import java.util.stream.Collectors;
 
-import kotlinx.coroutines.BuildersKt;
-import kotlinx.coroutines.GlobalScope;
-
 /**
  * Calls from the system into the permission controller.
  *
@@ -110,7 +115,6 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
     public static final String ONE_TIME_PERMISSION_REVOKED_REASON = "one-time permission revoked";
     private static final int MAX_RETRY_ATTEMPTS = 3;
     private static final long RETRY_DELAY_MS = 500;
-
 
     private final PermissionControllerServiceModel mServiceModel = new
             PermissionControllerServiceModel(this);
@@ -412,7 +416,7 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
 
             new BackupHelper(this, user).restoreState(parser);
         } catch (Exception e) {
-            Log.e(LOG_TAG, "Exception restoring permissions: " + e.getMessage());
+            Log.e(LOG_TAG, "Exception restoring permissions", e);
         }
     }
 
@@ -428,7 +432,7 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
         try {
             return new BackupHelper(this, user).restoreDelayedState(packageName);
         } catch (Exception e) {
-            Log.e(LOG_TAG, "Exception restoring delayed permissions: " + e.getMessage());
+            Log.e(LOG_TAG, "Exception restoring delayed permissions for " + packageName, e);
             return false;
         }
     }
@@ -438,6 +442,27 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
             @NonNull Consumer<List<RuntimePermissionPresentationInfo>> callback) {
         mServiceModel.onGetAppPermissions(packageName, (groupUiInfos) -> {
             List<RuntimePermissionPresentationInfo> permissions = new ArrayList<>();
+
+            if (AppInteractionUtil.isAppInteractionUiEnabled(this)) {
+                AppInteractionRepository repository =
+                        AppInteractionRepository.Companion.getInstance(getApplication());
+                Map<String, Integer> interactors = repository.getTargetAccessFlags(packageName);
+
+                if (interactors != null) {
+                    boolean hasGrantedAutomation = false;
+                    for (Integer flags : interactors.values()) {
+                        if (GetAccessStateUseCase.getAccessState(flags)
+                                == GetAccessStateUseCase.ACCESS_STATE_ALLOWED) {
+                            hasGrantedAutomation = true;
+                            break;
+                        }
+                    }
+                    CharSequence automationLabel =
+                            getString(R.string.app_interaction_automation_permission_title);
+                    permissions.add(new RuntimePermissionPresentationInfo(
+                            automationLabel, hasGrantedAutomation, true));
+                }
+            }
 
             for (Pair<String, AppPermGroupUiInfo> groupNameAndUiInfo : groupUiInfos) {
                 String groupName = groupNameAndUiInfo.getFirst();
@@ -453,6 +478,7 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
                                 isPlatform);
                 permissions.add(permission);
             }
+
             callback.accept(permissions);
         });
     }
@@ -779,13 +805,21 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
 
     @Override
     public void onGetUnusedAppCount(@NonNull IntConsumer callback) {
-        mServiceModel.onCountUnusedApps(callback);
+        if (Flags.autoRevokeAndHibernationLiveDataRefactor()) {
+            mServiceModel.onCountUnusedAppsV2(callback);
+        } else {
+            mServiceModel.onCountUnusedApps(callback);
+        }
     }
 
     @Override
     public void onGetHibernationEligibility(@NonNull String packageName,
             @NonNull IntConsumer callback) {
-        mServiceModel.onGetHibernationEligibility(packageName, callback);
+        if (Flags.autoRevokeAndHibernationLiveDataRefactor()) {
+            mServiceModel.onGetHibernationEligibilityV2(packageName, callback);
+        } else {
+            mServiceModel.onGetHibernationEligibility(packageName, callback);
+        }
     }
 
     @Override

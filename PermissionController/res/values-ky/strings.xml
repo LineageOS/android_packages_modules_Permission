@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Фондук режимде дайындарга мүмкүнчүлүк алуу саясат тарабынан иштетилген"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Активдүү режимде мүмкүнчүлүк алуу саясат аркылуу иштетилген"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Администратор тарабынан көзөмөлдөнөт"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Уруксаттарды администратор тескейт"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Фондук режимде дайындарга мүмкүнчүлүк алуу админ тарабынан өчүрүлгөн"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Фондук режимде дайындарга мүмкүнчүлүк алуу админ тарабынан иштетилген"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Активдүү режимде мүмкүнчүлүк алуу админ тарабынан иштетилген"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Купуялык тактасы"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Колдонмонун уруксаттары"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"ЖИ жардамчысындагы аракеттер"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Маалымат таржымалдары"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Маалымат таржымалдарын, корутундуларды жүктөп алуу"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"ЖИ жардамчылары орнотулган жок"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Акыркы 24 саатта колдонулган жок"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Акыркы 7 күндө колдонулган жок"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Тыюу салынган"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>–<xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Дагы кайсы колдонмолорго бардык файлдар жеткиликтүү?"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Байланыштарды тескей алган башка колдонмолорду көрүү"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Колдонмо иштеши үчүн уруксат берүү&lt;/b&gt;&lt;br&gt;&lt;br&gt;Колдонмо иштеши үчүн, ага жергиликтүү тармакка кирүүгө жана ушул тармактагы түзмөктөргө гана туташууга уруксат берилиши мүмкүн.&lt;br&gt;&lt;br&gt;Эгер колдонмого жакын жердеги бардык түзмөктөрдү таап, аларга туташууга уруксат бербесеңиз, ал Bluetooth жана башка технологиялар аркылуу түзмөктөргө туташа албайт."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Колдонмо иштеши үчүн уруксат берилди&lt;/b&gt;&lt;br&gt;&lt;br&gt;Колдонмо иштеши үчүн, ага жергиликтүү тармакка кирүүгө жана ушул тармактагы түзмөктөргө гана туташууга уруксат берилиши мүмкүн.&lt;br&gt;&lt;br&gt;Эгер колдонмого жакын жердеги бардык түзмөктөрдү таап, аларга туташууга уруксат бербесеңиз, ал Bluetooth жана башка технологиялар аркылуу түзмөктөргө туташа албайт."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 күн}other{# күн}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Сайттарга кирип, шилтемелер боюнча өткөнгө мүмкүнчүлүк берген колдонмолор."</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> колдонмосун демейки серепчи колдонмосу катары коёсузбу?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Уруксаттардын кереги жок"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Демейки издөө куралы колдонмосу"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Издөө куралы колдонмосу"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Тизмедеги колдонмолор башкы экрандагы демейки издөө тилкесинен Интернетте издөөгө мүмкүндүк берет.\n\nБашка колдонмолоруңуз башка издөө куралын колдонушу мүмкүн."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"<xliff:g id="APP_NAME">%1$s</xliff:g> башкы экранда колдонулсунбу?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Бул колдонмо башкы экрандагы демейки издөө тилкесинде колдонулат"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Демейки телефон колдонмосу"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"\"Телефон\" колдонмосу"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Кимдир бирөөгө чалууга жана чалууну кабыл алууга мүмкүнчүлүк берген колдонмолор"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Учурдагы демейки колдонмо"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Экинчи суралбасын"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Демейки катары коюу"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Азыр эмес"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Микрофон &lt;b&gt;телефон чалуу&lt;/b&gt; үчүн колдонулуп жатат"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Камера менен микрофон &lt;b&gt;видео режиминдеги чалуу&lt;/b&gt; үчүн колдонулуп жатат"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Камера &lt;b&gt;видео режиминдеги чалууда&lt;/b&gt; колдонулуп жатат"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Жок"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Демейки тутум)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Бир да колдонмо жок"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Бул функция үчүн орнотулган колдонмолор жок"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Өзгөртүү"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Азыркыны калтыруу"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Башка NFC кызматтары"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Шылуундар колдонмого атайын мүмкүнчүлүктөрдү берүүнү суранып, түзмөгүңүздү көзөмөлдөөгө аракет кылышы мүмкүн."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Телефон чалуу аркылуу сүйлөшүп жатканда шылуундар көбүнчө ушул сыяктуу аракетти аткарууну суранышат. Эгер сиз ишенбеген адам мындай аракетти аткарууну айтса, ал кесепчилик болушу мүмкүн."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Колдонмого <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> параметрин колдонууга тыюу салынды"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Колдонмо жеке жана каржы маалыматыңызга коркунуч жаратышы мүмкүн болгон купуя маалыматты көрүүгө уруксат сурады.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Мындай уруксатсыз колдонмо ойдогудай иштебей коюшу мүмкүн. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Мүмкүнчүлүк берүү жөнүндө кеңири маалымат&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Колдонмого демейки <xliff:g id="ROLE_NAME">%1$s</xliff:g> ролуна тыюу салынды"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Телефонуңузду текшериңиз"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Телефонго туташкан жок"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Дагы аракет кыласызбы?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Агенттер"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Маалыматтарга кирип же колдонмолордо чара көрө алган агенттер"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Агенттер"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Бул түзмөктө агенттердин кирүү мүмкүнчүлүгүн тескөө"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Агент колдонмолор жеткиликтүү эмес"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Бул функцияны күйгүзүү үчүн түзмөгүңүздө агент колдонмосун орнотуңуз"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Колдонмого кирүү"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Бул агент сиз үчүн маалымат алуу жана чара көрүү үчүн кире алган колдонмолор жана параметрлер"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"<xliff:g id="APP_NAME">%1$s</xliff:g> колдонмосуна кире алган колдонмолор жок"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"Тутум"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Колдонмолор"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Агенттин кирүү мүмкүнчүлүгү"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Бул колдонмодо маалымат көрүп жана аракет аткара алган агенттер"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Уруксат берилген"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Тыюу салынган"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Бир да агентке кирүүгө уруксат берилген жок"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Бир да агентке кирүүгө тыюу салынган жок"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Бир да колдонмого кирүүгө уруксат берилген жок"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Бир да колдонмого кирүүгө тыюу салынган жок"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Колдонмону пайдалануу"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> колдонмосуна кирүү мүмкүнчүлүгү"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> колдонмосунун <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> колдонмосуна кирүү мүмкүнчүлүгү"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Уруксат берүү"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Тыюу салуу"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Түзмөктүн параметрлери"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> үчүн агент болуп дайындалсынбы?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Маалыматты алып жана сиздин атыңыздан аракеттерди аткаруу үчүн бул агент <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> иштете алат"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Ооба"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Тыюу салуу"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Автоматташтыруу"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Санариптик жардамчы колдонмолору тапшырмаларды аткарууга жардам берүү үчүн сиз уруксат берген колдонмолор менен аракеттеше алат"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 колдонмого уруксат бар}other{# колдонмого уруксат берилди}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Автоматташтыруу"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Иштериңизди бүтүргөнгө жардам берүү үчүн <xliff:g id="APP_NAME">%1$s</xliff:g> сиз уруксат берген колдонмолор менен аракеттешет (фондо да)."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Автоматтык аракеттерди колдонуу үчүн <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> колдонмосун жардамчы катары тууралаңыз"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Автоматташтыруунун айрым түрлөрү демейки санариптик жардамчы катары коюлган колдонмо менен гана иштейт"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Жардамчынын параметрлери"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> колдонмосуна кире алган колдонмолор жок"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Система"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Колдонмолор"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Автоматташтыруу"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Жардамчы колдонмолор иштериңизди бүтүргөнгө жардам берүү үчүн <xliff:g id="APP_NAME">%1$s</xliff:g> менен аракеттеше алышат."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Автоматташтыруунун айрым түрлөрү демейки санариптик жардамчыңыз үчүн гана жеткиликтүү болушу мүмкүн."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Уруксат берилген"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Ар дайым суралсын"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Тыюу салынган"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Демейки санариптик жардамчы"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Башка санариптик жардамчылар"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Санариптик жардамчылар"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Бир да колдонмого уруксат берилген жок"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Колдонмону пайдалануу"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Автоматташтыруу"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> колдонмосунда автоматташтыруу колдонулууда"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Иштериңизди бүтүргөнгө жардам берүү үчүн <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> менен фондо да иштей алат."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Автоматтык аракеттерди колдонуу үчүн <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> колдонмосун жардамчы катары тууралаңыз"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Бул параметрлер <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> демейки санариптик жардамчыңыз болгондо колдонулат"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Жардамчыны өзгөртүү"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Уруксат берүү"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Ар дайым суралсын"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Тыюу салуу"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Кантип иштейт"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Төмөнкүлөрдүн жардамы менен, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>  <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> колдонмосун автоматташтыра алат:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Автоматтык аракеттер"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> демейки жардамчыңыз болсо, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> колдонмосундагы нерселерди өзүңүздөй эле көрүп, иштей алат. <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g><xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> экранындагы нерселерди гана көрө алат."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Колдонмону байланыштыруу (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> аттуу колдонуучу өз колдонмосунда кандай иштерди бүтүрө аларын аныктайт. <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> экрандагы нерселерди көрбөйт."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> жана башка санариптик жардамчылар <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> аркылуу тапшырмаларды автоматташтыра алышы мүмкүн (бул жерде көрсөтүлбөгөн башка жолдор менен)"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Автоматташтыруу"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Санариптик жардамчыларга уруксат берилген жок}=1{1 санариптик жардамчыга уруксат берилди}other{# санариптик жардамчыга уруксат берилди}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; колдонмосуна &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; түзмөгүн пайдаланууга уруксат бересизби?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Иштериңизди бүтүргөнгө жардам берүү үчүн <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> менен фондо да аракеттеше алат.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> бул уруксат көзөмөлдөбөгөн жолдор менен колдонмолорду автоматташтыра алат."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Уруксат берүү"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Ушул жолу гана"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Тыюу салуу"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; колдонмосуна экрандагы жана колдонмодогу нерселерди колдонууга уруксат бересизби?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Жардамчы экраныңызда ачылып турган колдонмодогу маалыматты жана контентти көрө алат"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Уруксат берүү"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Экрандагы жана колдонмодогу нерселерди колдонуу"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Жардамчыга экраныңызда ачылып турган колдонмодогу маалыматты жана контентти колдонууга уруксат бериңиз"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> колдонмосуна экраныңызда ачылып турган колдонмодогу маалыматты жана контентти колдонууга уруксат бериңиз"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Алдын ала жардамды колдонуу"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Жардамчыңыз \"Алдын ала жардам\" функциясынын жардамы менен сизге керектүү нерселерди дал өз убагында сунуштай алат"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> Алдын ала жардам функциясы менен сизге керектүү нерселерди дал өз убагында сунуштай алат"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Уруксат берүү"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Тыюу салуу"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Жайгашкан жерди бөлүшүүнү тандаганыңызда &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; колдонмосуна так даректи аныктоого уруксат бересизби?"</string>

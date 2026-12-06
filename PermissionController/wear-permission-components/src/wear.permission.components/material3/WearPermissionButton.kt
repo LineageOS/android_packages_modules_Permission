@@ -21,21 +21,19 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.requiredSizeIn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonColors
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.LocalTextConfiguration
-import androidx.wear.compose.material3.LocalTextStyle
 import androidx.wear.compose.material3.Text
-import com.android.permissioncontroller.wear.permission.components.material2.Chip
 import com.android.permissioncontroller.wear.permission.components.theme.LocalCustomDimensions
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 
 /**
  * This component is wrapper on material Button component
@@ -46,7 +44,6 @@ import com.android.permissioncontroller.wear.permission.components.theme.WearPer
 fun WearPermissionButton(
     label: String,
     modifier: Modifier = Modifier,
-    materialUIVersion: WearPermissionMaterialUIVersion = ResourceHelper.materialUIVersionInSettings,
     iconBuilder: WearPermissionIconBuilder? = null,
     labelMaxLines: Int? = null,
     secondaryLabel: String? = null,
@@ -55,20 +52,7 @@ fun WearPermissionButton(
     enabled: Boolean = true,
     style: WearPermissionButtonStyle = WearPermissionButtonStyle.Secondary,
 ) {
-    if (materialUIVersion == WearPermissionMaterialUIVersion.MATERIAL2_5) {
-        Chip(
-            label = label,
-            labelMaxLines = labelMaxLines,
-            onClick = onClick,
-            modifier = modifier,
-            secondaryLabel = secondaryLabel,
-            secondaryLabelMaxLines = secondaryLabelMaxLines,
-            icon = iconBuilder?.let { { iconBuilder.build() } },
-            largeIcon = false,
-            colors = style.material2ChipColors(),
-            enabled = enabled,
-        )
-    } else {
+    CompositionLocalProvider(LocalHapticFeedback provides style.hapticFeedback()) {
         WearPermissionButtonInternal(
             iconBuilder = iconBuilder,
             label = label,
@@ -104,28 +88,32 @@ internal fun WearPermissionButtonInternal(
         } else {
             1.dp // Settings 0.dp uses framework minHeight.
         }
-    val iconParam: (@Composable BoxScope.() -> Unit)? = iconBuilder?.let { { it.build() } }
+    val iconParam: (@Composable BoxScope.() -> Unit)? =
+        remember(iconBuilder) { iconBuilder?.let { { it.build() } } }
+    val localMaxLines = LocalTextConfiguration.current.maxLines
     val labelParam: (@Composable RowScope.() -> Unit)? =
-        label?.let {
-            {
-                Text(
-                    text = label,
-                    modifier = Modifier.fillMaxWidth(),
-                    maxLines = labelMaxLines ?: LocalTextConfiguration.current.maxLines,
-                    style = LocalTextStyle.current.copy(hyphens = Hyphens.Auto),
-                )
+        remember(label, labelMaxLines, localMaxLines) {
+            label?.let {
+                {
+                    Text(
+                        text = it,
+                        modifier = Modifier.fillMaxWidth(),
+                        maxLines = labelMaxLines ?: localMaxLines,
+                    )
+                }
             }
         }
 
     val secondaryLabelParam: (@Composable RowScope.() -> Unit)? =
-        secondaryLabel?.let {
-            {
-                Text(
-                    text = secondaryLabel,
-                    modifier = Modifier.fillMaxWidth(),
-                    maxLines = secondaryLabelMaxLines ?: LocalTextConfiguration.current.maxLines,
-                    style = LocalTextStyle.current.copy(hyphens = Hyphens.Auto),
-                )
+        remember(secondaryLabel, secondaryLabelMaxLines, localMaxLines) {
+            secondaryLabel?.let {
+                {
+                    Text(
+                        text = it,
+                        modifier = Modifier.fillMaxWidth(),
+                        maxLines = secondaryLabelMaxLines ?: localMaxLines,
+                    )
+                }
             }
         }
 

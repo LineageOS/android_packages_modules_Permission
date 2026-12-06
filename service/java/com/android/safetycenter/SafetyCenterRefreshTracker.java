@@ -22,6 +22,7 @@ import static com.android.permission.PermissionStatsLog.SAFETY_CENTER_SYSTEM_EVE
 import static com.android.safetycenter.logging.SafetyCenterStatsdLogger.toSystemEventResult;
 
 import android.annotation.ElapsedRealtimeLong;
+import android.annotation.Hide;
 import android.annotation.UserIdInt;
 import android.content.Context;
 import android.os.SystemClock;
@@ -35,7 +36,6 @@ import android.util.SparseBooleanArray;
 
 import androidx.annotation.Nullable;
 
-import com.android.permission.flags.Flags;
 import com.android.safetycenter.logging.SafetyCenterStatsdLogger;
 
 import java.io.PrintWriter;
@@ -49,9 +49,8 @@ import javax.annotation.concurrent.NotThreadSafe;
  * A class to store the state of a refresh of safety sources, if any is ongoing.
  *
  * <p>This class isn't thread safe. Thread safety must be handled by the caller.
- *
- * @hide
  */
+@Hide
 @NotThreadSafe
 public final class SafetyCenterRefreshTracker {
     private static final String TAG = "SafetyCenterRefreshTrac";
@@ -221,10 +220,8 @@ public final class SafetyCenterRefreshTracker {
      */
     void clear() {
         clearRefreshInternal();
-        if (Flags.betterSafetyCenterSourceTrackingOnRefresh()) {
-            mUserInitiatedRefreshesSent.clear();
-            mRefreshCounter = 0;
-        }
+        mUserInitiatedRefreshesSent.clear();
+        mRefreshCounter = 0;
     }
 
     /**
@@ -333,8 +330,7 @@ public final class SafetyCenterRefreshTracker {
     private void maybeUpdateUserInitiatedRefreshes(
                 @RefreshReason int refreshReason, RefreshInProgress refreshInProgress) {
         boolean isUserInitiated = !RefreshReasons.isBackgroundRefresh(refreshReason);
-        if (Flags.betterSafetyCenterSourceTrackingOnRefresh()
-                && isUserInitiated) {
+        if (isUserInitiated) {
             mUserInitiatedRefreshesSent.put(
                     refreshInProgress.getUserProfileGroup().getProfileParentUserId(), true);
         }

@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Qasja në sfond është e aktivizuar sipas politikës"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Qasja në planin e parë është e aktivizuar sipas politikës"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Kontrolluar nga administratori"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Lejet e menaxhuara nga një përdorues administrator"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Qasja në sfond është e çaktivizuar nga administratori"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Qasja në sfond është e aktivizuar nga administratori"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Qasja në planin e parë është e aktivizuar nga administratori"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Paneli i privatësisë"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Lejet e aplikacionit"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktiviteti i asistentit me IA"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Evidencat e të dhënave"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Shkarko evidencat dhe përmbledhjet e të dhënave"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Asnjë asistent IA i instaluar"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Nuk ka pasur qasje në 24 orët e fundit"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Nuk ka pasur qasje në 7 ditët e fundit"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Nuk lejohet"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> në <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Shiko më shumë aplikacione me qasje te të gjithë skedarët"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Shiko më shumë aplikacione që mund të menaxhojnë kontaktet"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Lejo që aplikacioni të vazhdojë të funksionojë&lt;/b&gt;&lt;br&gt;&lt;br&gt;Për të bërë të mundur që një aplikacion të funksionojë, mund të lejohet që ai të ketë qasje te rrjeti yt lokal dhe të lidhet vetëm me pajisjet në këtë rrjet.&lt;br&gt;&lt;br&gt;Aplikacioni nuk mund të lidhet me pajisjet duke përdorur Bluetooth-in dhe teknologji të tjera, përveçse nëse ti e lejon atë që të gjejë dhe të lidhet me të gjitha pajisjet në afërsi."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Lejohet që aplikacioni të funksionojë&lt;/b&gt;&lt;br&gt;&lt;br&gt;Për të bërë të mundur që një aplikacion të funksionojë, mund të lejohet që ai të ketë qasje te rrjeti yt lokal dhe të lidhet vetëm me pajisjet në këtë rrjet.&lt;br&gt;&lt;br&gt;Aplikacioni nuk mund të lidhet me pajisjet duke përdorur Bluetooth dhe teknologji të tjera, përveçse nëse ti e lejon atë që të gjejë dhe të lidhet me të gjitha pajisjet në afërsi."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 ditë}other{# ditë}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Aplikacionet që të japin qasje në internet dhe që shfaqin lidhjet që troket ti"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Dëshiron ta caktosh <xliff:g id="APP_NAME">%1$s</xliff:g> si aplikacionin e parazgjedhur të shfletuesit?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Nuk ka nevojë për asnjë autorizim"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Motori i parazgj. i kërkimit"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Apl. i motorit të kërkimit"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Aplikacionet e listuara të lejojnë të kërkosh në ueb nga shiriti i parazgjedhur i kërkimit në ekranin bazë.\n\nAplikacionet e tua të tjera mund të përdorin një motor tjetër kërkimi."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Të përdoret <xliff:g id="APP_NAME">%1$s</xliff:g> në ekranin bazë?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Ky aplikacion do të përdoret në shiritin e parazgjedhur të kërkimit në ekranin bazë"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Aplikacioni i parazgjedhur i telefonit"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Aplikacioni \"Telefoni\""</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Aplikacione që të lejojnë të bësh dhe të marrësh telefonata në pajisjen tënde"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Parazgjedhja aktuale"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Mos pyet më"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Cakto si parazgjedhje"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Jo tani"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Mikrofoni po përdoret në &lt;b&gt;telefonatë&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Kamera dhe telefoni po përdoren në &lt;b&gt;telefonatë me video&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Kamera po përdoret në &lt;b&gt;telefonatë me video&lt;/b&gt;"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Asnjë"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Parazgjedhja e sistemit)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Nuk ka aplikacione"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Asnjë aplikacion i instaluar për këtë funksion"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Ndrysho"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Mbaj aktualin"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Shërbime të tjera të NFC-së"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Mashtruesit mund të përpiqen të marrin kontrollin e pajisjes sate duke të të kërkuar që të lejosh qasjen për shërbimin e qasshmërisë për një aplikacion."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Mashtruesit e kërkojnë shpesh këtë lloj veprimi gjatë bisedave të telefonatave. Nëse po udhëzohesh ta kryesh këtë veprim nga dikush që nuk i beson, mund të jetë një mashtrim."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Aplikacionit iu refuzua qasja te: <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Aplikacioni kërkoi qasje në një leje delikate që mund t\'i vendosë në rrezik informacionet e tua personale dhe financiare.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Ka mundësi që aplikacioni të mos funksionojë si duhet pa këtë leje të kufizuar. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Mëso se si të lejosh qasjen&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Aplikacionit iu refuzua qasja për të qenë parazgjedhja për: <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Kontrollo telefonin"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Telefoni nuk mund të arrihej"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Të riprovohet?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Agjentët"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Agjentët që mund të kenë qasje në informacione dhe të ndërmarrin veprime në aplikacione"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Agjentët"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Menaxho qasjen për agjentët në këtë pajisje"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Nuk ofrohet asnjë aplikacion agjenti"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Instalo një aplikacion agjenti në pajisjen tënde për ta aktivizuar këtë veçori"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Qasja e aplikacionit"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Aplikacionet dhe cilësimet ku mund të qaset ky agjent për të marrë informacione dhe për të ndërmarrë veprime për ty"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"Nuk ofrohet asnjë aplikacion për qasjen e <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"Sistemi"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Aplikacionet"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Qasja e agjentit"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Agjentët që mund të kenë qasje në informacione dhe të ndërmarrin veprime për ty në këtë aplikacion"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Lejohet"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Nuk lejohet"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Nuk lejohet asnjë qasje nga agjentët"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Nuk është refuzuar asnjë qasje nga agjentët"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Nuk lejohet asnjë qasje nga aplikacionet"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Nuk është refuzuar asnjë qasje nga aplikacionet"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Qasja te aplikacioni"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Qasja te <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"Qasja e <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> te <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Lejo"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Mos lejo"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Cilësimet e pajisjes"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Të lejohet që <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> të jetë një agjent për <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Ky agjent do të mund të ketë qasje te <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> për të marrë informacione dhe për të ndërmarrë veprime për ty"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Lejo"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Mos lejo"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Automatizimi"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Aplikacionet e asistentëve dixhitalë mund të ndërveprojnë me aplikacionet që ti lejon për të të ndihmuar të përfundosh detyrat"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 aplikacion i lejuar}other{# aplikacione të lejuara}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizimi"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Për të të ndihmuar të përfundosh detyrat, <xliff:g id="APP_NAME">%1$s</xliff:g> mund të ndërveprojë me aplikacionet që ke lejuar, edhe në sfond."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Cakto <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> si asistentin tënd për të përdorur automatizimin e ekranit"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Disa lloje automat. funksionojnë vetëm me apl. që është caktuar si asist. dixhital i parazgjedh."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Cilësimet e \"Asistentit\""</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Nuk ofrohet asnjë aplikacion për qasjen e <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistemi"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikacionet"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatizimi"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Aplikacionet e asistentit mund të ndërveprojnë me <xliff:g id="APP_NAME">%1$s</xliff:g> për të të ndihmuar të përfundosh detyrat."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Disa lloje automatizimi mund të jenë të kufizuara për asistentin tënd dixhital të parazgjedhur."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Lejohet"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Pyet çdo herë"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Nuk lejohet"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Asistenti dixhital i parazgjedhur"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Asistentët e tjerë dixhitalë"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Asistentët dixhitalë"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Nuk lejohet asnjë aplikacion"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Qasja tek aplikacioni"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatizimi"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Përdorimi i automatizimit në <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Për të të ndihmuar të përfundosh detyrat, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> mund të ndërveprojë me <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, edhe në sfond."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Cakto <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> si asistentin tënd për të përdorur automatizimin e ekranit"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Cilësimet do të zbatohen kur <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> të jetë asist. dixhital i parazgjedhur"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Ndrysho asistentin"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Lejo"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Pyet çdo herë"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Mos lejo"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Si funksionon"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Për të ndihmuar të përfundosh detyrat, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> mund të automatizojë <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> përmes:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Automat. i ekranit"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Kur <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> është asist. i parazgjedh., <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> mund të shikojë e ndërveprojë me <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> sikur ta bëje vetë. Vetëm përmbajtjet e ekranit të <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> ndahen me <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Lidhja e apl. (MCP e Android)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ofron një grup veprimesh që i lejon <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> të kryejë në apl. Nuk ndahet asnjë përmbajtje ekrani me <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> dhe asistentët e tjerë dixhitalë mund të jenë në gjendje të automatizojnë detyrat duke përdorur <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> në mënyra të tjera që nuk shfaqen këtu"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizimi"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nuk lejohet asnjë asistent dixhital}=1{1 asistent dixhital i lejuar}other{# asistentë dixhitalë të lejuar}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Të lejohet që &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; të automatizojë &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Për të të ndihmuar të përfundosh detyrat, <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> mund të ndërveprojë me <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, edhe në sfond.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> mund të automatizojë apl. në mënyra që nuk kontrollohen nga kjo leje."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Lejo"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Vetëm këtë herë"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Mos lejo"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Të lejohet që &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; të përdorë të dhënat e ekranit dhe të aplikacionit?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Ky asistent do të mund të ketë qasje tek informacionet dhe përmbajtjet nga aplikacioni i hapur në ekranin tënd"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Lejo"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Përdor të dhënat e ekranit dhe të aplikacionit"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Lejo që asistenti të ketë qasje tek informacionet dhe përmbajtjet nga aplikacioni i hapur në ekranin tënd"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Lejo që <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> të ketë qasje tek informacionet dhe përmbajtjet nga aplikacioni i hapur në ekranin tënd"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Përdor \"Ndihmën proaktive\""</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Asistenti yt mund të përdorë \"Ndihmën proaktive\" për të të shfaqur sugjerime të personalizuara në kohën e duhur"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> mund të përdorë \"Ndihmën proaktive\" për të të shfaqur sugjerime të personalizuara në kohën e duhur"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Lejo"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Mos lejo"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Të lejohet që &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; të ketë qasje te vendndodhja e saktë kur ti zgjedh që ta ndash atë?"</string>

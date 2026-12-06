@@ -18,6 +18,7 @@ package com.android.permissioncontroller.pm.data.repository.v31
 
 import android.app.Application
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.PackageManager.PackageInfoFlags
 import android.content.res.Resources
@@ -26,6 +27,7 @@ import android.os.UserHandle
 import android.provider.Settings
 import android.util.Log
 import com.android.modules.utils.build.SdkLevel
+import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
 import com.android.permissioncontroller.permission.utils.KotlinUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.pm.data.model.v31.PackageAttributionModel
@@ -70,6 +72,16 @@ interface PackageRepository {
     ): PackageInfoModel?
 
     /**
+     * Returns a [LightPackageInfo] for the given [packageName] and [user] Returns null if the
+     * package is not found.
+     */
+    suspend fun getLightPackageInfo(
+        packageName: String,
+        user: UserHandle,
+        flags: Int = PackageManager.GET_PERMISSIONS,
+    ): LightPackageInfo?
+
+    /**
      * Returns a [PackageAttributionModel] for the given [packageName] and [user] Returns null if
      * the package is not found.
      */
@@ -84,18 +96,28 @@ interface PackageRepository {
     /** Returns a list of packages holding permissions specified */
     fun getPackagesHoldingPermissions(permissions: List<String>, user: UserHandle): List<String>
 
+    /** Returns a list of [PackageInfoModel] for all installed packages for the given [user]. */
+    suspend fun getInstalledPackages(user: UserHandle, flags: Int): List<PackageInfoModel>
+
+    /** Returns a set of package names that have a launcher activity for the given [user]. */
+    suspend fun getLauncherPackages(user: UserHandle): Set<String>
+
+    /** Returns true if the device has the specified system feature. */
+    fun hasSystemFeature(featureName: String): Boolean
+
     companion object {
         @Volatile private var instance: PackageRepository? = null
 
         fun getInstance(app: Application): PackageRepository =
             instance ?: synchronized(this) { PackageRepositoryImpl(app).also { instance = it } }
 
-        fun createInstance(context: Context): PackageRepository = PackageRepositoryImpl(context)
+        fun createInstance(context: Context): PackageRepository =
+            PackageRepositoryImpl(context.applicationContext as Application)
     }
 }
 
 class PackageRepositoryImpl(
-    private val context: Context,
+    private val context: Application,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : PackageRepository {
     override fun getPackageUid(packageName: String, user: UserHandle): Int {
@@ -139,6 +161,24 @@ class PackageRepositoryImpl(
                         .packageManager
                         .getPackageInfo(packageName, flags)
                 PackageInfoModel(packageInfo)
+            } catch (e: PackageManager.NameNotFoundException) {
+                Log.w(LOG_TAG, "package $packageName not found for user ${user.identifier}")
+                null
+            }
+        }
+
+    override suspend fun getLightPackageInfo(
+        packageName: String,
+        user: UserHandle,
+        flags: Int,
+    ): LightPackageInfo? =
+        withContext(dispatcher) {
+            try {
+                val packageInfo =
+                    Utils.getUserContext(context, user)
+                        .packageManager
+                        .getPackageInfo(packageName, flags)
+                LightPackageInfo(packageInfo)
             } catch (e: PackageManager.NameNotFoundException) {
                 Log.w(LOG_TAG, "package $packageName not found for user ${user.identifier}")
                 null
@@ -218,6 +258,43 @@ class PackageRepositoryImpl(
             it.packageName
         }
     }
+
+    override suspend fun getInstalledPackages(
+        user: UserHandle,
+        flags: Int,
+    ): List<PackageInfoModel> =
+        withContext(dispatcher) {
+            val pm = Utils.getUserContext(context, user).packageManager
+            pm.getInstalledPackages(flags).map { PackageInfoModel(it) }
+        }
+
+    override suspend fun getLauncherPackages(user: UserHandle): Set<String> =
+        withContext(dispatcher) {
+            val pm = Utils.getUserContext(context, user).packageManager
+            val launcherPkgs = mutableSetOf<String>()
+
+            val launcherIntent =
+                Intent(Intent.ACTION_MAIN, null).addCategory(Intent.CATEGORY_LAUNCHER)
+
+            val flags =
+                PackageManager.MATCH_DIRECT_BOOT_AWARE or PackageManager.MATCH_DIRECT_BOOT_UNAWARE
+
+            pm.queryIntentActivities(launcherIntent, flags).forEach {
+                launcherPkgs.add(it.activityInfo.packageName)
+            }
+
+            if (pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK)) {
+                val leanbackIntent =
+                    Intent(Intent.ACTION_MAIN, null).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+                pm.queryIntentActivities(leanbackIntent, flags).forEach {
+                    launcherPkgs.add(it.activityInfo.packageName)
+                }
+            }
+            launcherPkgs
+        }
+
+    override fun hasSystemFeature(featureName: String): Boolean =
+        context.packageManager.hasSystemFeature(featureName)
 
     companion object {
         private const val LOG_TAG = "PackageRepository"

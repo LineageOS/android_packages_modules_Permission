@@ -81,6 +81,7 @@ import android.view.inputmethod.InputMethod
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.MainThread
 import androidx.annotation.RequiresApi
+import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.MutableLiveData
 import androidx.preference.PreferenceManager
 import com.android.modules.utils.build.SdkLevel
@@ -89,6 +90,7 @@ import com.android.permissioncontroller.DeviceUtils
 import com.android.permissioncontroller.DumpableLog
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.R
+import com.android.permissioncontroller.flags.Flags
 import com.android.permissioncontroller.hibernation.v31.HibernationController
 import com.android.permissioncontroller.hibernation.v31.InstallerPackagesLiveData
 import com.android.permissioncontroller.permission.data.AllPackageInfosLiveData
@@ -104,18 +106,22 @@ import com.android.permissioncontroller.permission.data.UsageStatsLiveData
 import com.android.permissioncontroller.permission.data.get
 import com.android.permissioncontroller.permission.data.getUnusedPackages
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
-import com.android.permissioncontroller.permission.service.revokeAppPermissions
+import com.android.permissioncontroller.permission.service.LegacyPermissionAutoRevokeController
+import com.android.permissioncontroller.permission.service.PermissionAutoRevokeController
+import com.android.permissioncontroller.permission.service.PermissionAutoRevokeControllerImpl
 import com.android.permissioncontroller.permission.utils.IPC
 import com.android.permissioncontroller.permission.utils.KotlinUtils
 import com.android.permissioncontroller.permission.utils.StringUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.permission.utils.forEachInParallel
+import com.android.permissioncontroller.safetycenter.trySetSafetySourceData
 import java.util.Date
 import java.util.Random
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers.Main
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 private const val LOG_TAG = "HibernationPolicy"
@@ -224,13 +230,13 @@ fun rescanAndPushDataToSafetyCenter(context: Context, sessionId: Long, safetyEve
                 .build()
 
         val safetySourceData = SafetySourceData.Builder().addIssue(issue).build()
-        safetyCenterManager.setSafetySourceData(
+        safetyCenterManager.trySetSafetySourceData(
             Constants.UNUSED_APPS_SAFETY_CENTER_SOURCE_ID,
             safetySourceData,
             safetyEvent,
         )
     } else {
-        safetyCenterManager.setSafetySourceData(
+        safetyCenterManager.trySetSafetySourceData(
             Constants.UNUSED_APPS_SAFETY_CENTER_SOURCE_ID,
             /* safetySourceData= */ null,
             safetyEvent,
@@ -318,6 +324,7 @@ class HibernationBroadcastReceiver : BroadcastReceiver() {
                 )
             }
 
+            adjustSnapshotTimesIfClockJumpDetected(context.sharedPreferences)
             setSystemTimeSnapshots(context.sharedPreferences)
 
             // If this user is a profile, then its hibernation/auto-revoke will be handled by the
@@ -411,7 +418,8 @@ class HibernationBroadcastReceiver : BroadcastReceiver() {
  */
 @MainThread
 @Suppress("MissingPermission")
-private suspend fun getAppsToHibernate(context: Context): Map<UserHandle, List<LightPackageInfo>> {
+@VisibleForTesting
+suspend fun getAppsToHibernate(context: Context): Map<UserHandle, List<LightPackageInfo>> {
     val now = System.currentTimeMillis()
     val startTimeOfUnusedAppTracking = getStartTimeOfUnusedAppTracking(context.sharedPreferences)
 
@@ -502,6 +510,10 @@ private suspend fun getAppsToHibernate(context: Context): Map<UserHandle, List<L
             DumpableLog.w(LOG_TAG, "Skipping $user - locked direct boot state")
             continue
         }
+
+        // Note: Headless system user is already filtered out above because it is skipped
+        // in UsageStatsLiveData, and any user not in userStats is removed from unusedApps.
+
         val userAppsToHibernate = mutableListOf<LightPackageInfo>()
         userApps.forEachInParallel(Main) { pkg: LightPackageInfo ->
             if (isPackageHibernationExemptBySystem(pkg, user)) {
@@ -590,6 +602,17 @@ suspend fun isPackageHibernationExemptBySystem(pkg: LightPackageInfo, user: User
         }
         return true
     }
+
+    val context = PermissionControllerApplication.get()
+    if (Utils.isHsuAndNonAdminUser(context, user)) {
+        if (Log.isLoggable(LOG_TAG, Log.INFO)) {
+            DumpableLog.i(
+                LOG_TAG,
+                "Exempted ${pkg.packageName} - $user is HSU and current user is non-admin",
+            )
+        }
+        return true
+    }
     if (Utils.isUserDisabledOrWorkProfile(user)) {
         if (Log.isLoggable(LOG_TAG, Log.INFO)) {
             DumpableLog.i(
@@ -606,8 +629,6 @@ suspend fun isPackageHibernationExemptBySystem(pkg: LightPackageInfo, user: User
         }
         return true
     }
-
-    val context = PermissionControllerApplication.get()
     if (context.getSystemService(DevicePolicyManager::class.java)!!.isDeviceManaged) {
         // TODO(b/237065504): Use proper system API to check if the device is financed in U.
         val isFinancedDevice =
@@ -700,6 +721,14 @@ suspend fun isPackageHibernationExemptBySystem(pkg: LightPackageInfo, user: User
                     -1 /* pid */,
                     pkg.uid,
                 ) == PERMISSION_GRANTED
+        val hasInstallPackagesAsRegisteredAppStorePermission =
+            SdkLevel.isAtLeastC() &&
+                android.permission.flags.Flags.registeredAppStore() &&
+                context.checkPermission(
+                    Manifest.permission.INSTALL_PACKAGES_AS_REGISTERED_APP_STORE,
+                    -1 /* pid */,
+                    pkg.uid,
+                ) == PERMISSION_GRANTED
         val hasUpdatePackagesWithoutUserActionPermission =
             context.checkPermission(UPDATE_PACKAGES_WITHOUT_USER_ACTION, -1 /* pid */, pkg.uid) ==
                 PERMISSION_GRANTED
@@ -709,7 +738,11 @@ suspend fun isPackageHibernationExemptBySystem(pkg: LightPackageInfo, user: User
             ) && hasUpdatePackagesWithoutUserActionPermission
         // Grant if app w/ privileged install/update permissions or app is an installer app that
         // updates packages without user action.
-        if (hasInstallOrUpdatePermissions || isInstallerOfRecord) {
+        if (
+            hasInstallOrUpdatePermissions ||
+                hasInstallPackagesAsRegisteredAppStorePermission ||
+                isInstallerOfRecord
+        ) {
             if (Log.isLoggable(LOG_TAG, Log.INFO)) {
                 DumpableLog.i(LOG_TAG, "Exempted ${pkg.packageName} - installer app")
             }
@@ -852,11 +885,7 @@ fun getStartTimeOfUnusedAppTracking(sharedPreferences: SharedPreferences): Long 
         return actualSystemTime
     }
 
-    val diffSystemTime = getSystemTime(sharedPreferences).diffSystemTime
-    // If the value stored is older than a day adjust start time.
-    if (diffSystemTime > ONE_DAY_MS) {
-        adjustSnapshotTimes(sharedPreferences)
-    }
+    adjustSnapshotTimesIfClockJumpDetected(sharedPreferences)
     return sharedPreferences.getLong(
         PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING,
         SNAPSHOT_UNINITIALIZED,
@@ -876,6 +905,14 @@ private fun maybeInitStartTimeUnusedAppTracking(sharedPreferences: SharedPrefere
             .edit()
             .putLong(PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING, systemTimeSnapshot)
             .apply()
+    }
+}
+
+private fun adjustSnapshotTimesIfClockJumpDetected(sharedPreferences: SharedPreferences) {
+    val systemTime = getSystemTime(sharedPreferences)
+    if (Math.abs(systemTime.diffSystemTime) > ONE_DAY_MS) {
+        DumpableLog.i(LOG_TAG, "Clock jump detected! Adjusting snapshots.")
+        adjustSnapshotTimes(sharedPreferences)
     }
 }
 
@@ -962,6 +999,11 @@ class HibernationJobService : JobService() {
     var job: Job? = null
     var jobStartTime: Long = -1L
 
+    private val jobScope =
+        kotlinx.coroutines.CoroutineScope(
+            kotlinx.coroutines.Dispatchers.Default + kotlinx.coroutines.SupervisorJob()
+        )
+
     override fun onStartJob(params: JobParameters?): Boolean {
         if (Log.isLoggable(LOG_TAG, Log.INFO)) {
             DumpableLog.i(LOG_TAG, "onStartJob")
@@ -988,14 +1030,21 @@ class HibernationJobService : JobService() {
 
         jobStartTime = System.currentTimeMillis()
         job =
-            GlobalScope.launch(Main) {
+            jobScope.launch {
                 try {
                     var sessionId = Constants.INVALID_SESSION_ID
                     while (sessionId == Constants.INVALID_SESSION_ID) {
                         sessionId = Random().nextLong()
                     }
 
-                    val appsToHibernate = getAppsToHibernate(this@HibernationJobService)
+                    val getUnusedApps: GetUnusedAppsUseCase =
+                        if (Flags.autoRevokeAndHibernationLiveDataRefactor()) {
+                            GetUnusedAppsUseCaseImpl.create()
+                        } else {
+                            LegacyGetUnusedAppsUseCaseImpl()
+                        }
+
+                    val unusedApps = getUnusedApps(this@HibernationJobService)
                     var hibernatedApps: Set<Pair<String, UserHandle>> = emptySet()
                     if (isHibernationEnabled()) {
                         val hibernationController =
@@ -1004,14 +1053,27 @@ class HibernationJobService : JobService() {
                                 getUnusedThresholdMs(),
                                 hibernationTargetsPreSApps(),
                             )
-                        hibernatedApps = hibernationController.hibernateApps(appsToHibernate)
+                        hibernatedApps = hibernationController.hibernateApps(unusedApps)
                     }
+
+                    val revokePermissions: PermissionAutoRevokeController =
+                        if (Flags.autoRevokeAndHibernationLiveDataRefactor()) {
+                            PermissionAutoRevokeControllerImpl()
+                        } else {
+                            LegacyPermissionAutoRevokeController()
+                        }
                     val revokedApps =
-                        revokeAppPermissions(appsToHibernate, this@HibernationJobService, sessionId)
-                    val unusedApps: Set<Pair<String, UserHandle>> = hibernatedApps + revokedApps
-                    if (unusedApps.isNotEmpty()) {
+                        revokePermissions.revokeAppPermissions(
+                            unusedApps,
+                            this@HibernationJobService,
+                            sessionId,
+                        )
+
+                    val allUnusedApps: Set<Pair<String, UserHandle>> =
+                        hibernatedApps.union(revokedApps)
+                    if (allUnusedApps.isNotEmpty()) {
                         showUnusedAppsNotification(
-                            unusedApps.size,
+                            allUnusedApps.size,
                             sessionId,
                             Process.myUserHandle(),
                         )
@@ -1107,8 +1169,13 @@ class HibernationJobService : JobService() {
             b.build(),
         )
         GlobalScope.launch(IPC) {
-            // Preload the unused packages
-            getUnusedPackages().getInitializedValue(staleOk = true)
+            if (
+                !com.android.permissioncontroller.flags.Flags
+                    .autoRevokeAndHibernationLiveDataRefactor()
+            ) {
+                // Preload the legacy unused packages
+                getUnusedPackages().getInitializedValue(staleOk = true)
+            }
         }
     }
 
@@ -1116,6 +1183,11 @@ class HibernationJobService : JobService() {
         DumpableLog.w(LOG_TAG, "onStopJob after ${System.currentTimeMillis() - jobStartTime}ms")
         job?.cancel()
         return true
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        jobScope.coroutineContext[kotlinx.coroutines.Job]?.cancel()
     }
 }
 

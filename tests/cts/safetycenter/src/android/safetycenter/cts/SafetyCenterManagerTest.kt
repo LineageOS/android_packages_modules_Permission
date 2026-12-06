@@ -16,7 +16,6 @@
 
 package android.safetycenter.cts
 
-import android.app.privatecompute.flags.Flags as PccFlags
 import android.content.Context
 import android.content.Intent
 import android.os.Build.VERSION_CODES.BAKLAVA
@@ -47,7 +46,6 @@ import androidx.test.core.app.ApplicationProvider.getApplicationContext
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
-import com.android.permission.flags.Flags as MainlineFlags
 import com.android.safetycenter.resources.SafetyCenterResourcesApk
 import com.android.safetycenter.testing.Coroutines.TIMEOUT_LONG
 import com.android.safetycenter.testing.Coroutines.TIMEOUT_SHORT
@@ -1332,7 +1330,6 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
     fun refreshSafetySources_withCalculatedUntrackedSourceThatTimesOut_doesNotTimeOut() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.multipleSourcesConfig)
@@ -1369,7 +1366,6 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
     fun refreshSafetySources_refreshCompletionMarksUserInitiatedRefreshComplete_doesNotTimeOut() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.multipleSourcesConfig)
@@ -1407,7 +1403,6 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
     fun refreshSafetySources_refreshCompletionDoesntMarkUserInitiatedRefreshComplete_timesOut() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.multipleSourcesConfig)
@@ -1445,7 +1440,6 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
     fun refreshSafetySources_withCalculatedTrackedSourceThatTimesOut_timesOut() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.multipleSourcesConfig)
@@ -1483,7 +1477,6 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
     fun refreshSafetySources_initialRefresh_usesFlagUntrackedSources() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleSourceConfig)
@@ -2587,9 +2580,8 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(PccFlags.FLAG_ENABLE_PCC_FRAMEWORK_SUPPORT)
     @SdkSuppress(minSdkVersion = CINNAMON_BUN, codeName = "CinnamonBun")
-    fun setSafetySourceData_withPccFlagEnabled_exercisesEnforcePackage() {
+    fun setSafetySourceData_exercisesEnforcePackage() {
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleSourceConfig)
 
         val dataToSet = safetySourceTestData.unspecified
@@ -2602,9 +2594,8 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(PccFlags.FLAG_ENABLE_PCC_FRAMEWORK_SUPPORT)
     @SdkSuppress(minSdkVersion = CINNAMON_BUN, codeName = "CinnamonBun")
-    fun getSafetyCenterData_withPccFlagEnabled_exercisesEnforcePackage() {
+    fun getSafetyCenterData_exercisesEnforcePackage() {
         val safetyCenterData = safetyCenterManager.getSafetyCenterDataWithPermission()
 
         assertThat(safetyCenterData).isNotNull()

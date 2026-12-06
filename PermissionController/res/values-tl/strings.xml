@@ -75,7 +75,7 @@
     <string name="app_disable_dlg_positive" msgid="7418444149981904940">"I-disable ang app"</string>
     <string name="app_disable_dlg_text" msgid="3126943217146120240">"Kung idi-disable mo ang app na ito, baka hindi na gumana ang Android at iba pang app gaya ng inaasahan. Tandaan, hindi mo made-delete ang app na ito dahil naka-preinstall ito sa iyong device. Sa pamamagitan ng pag-disable nito, io-off mo ang app na ito at itatago mo ito sa iyong device."</string>
     <string name="app_permission_manager" msgid="3903811137630909550">"Manager ng pahintulot"</string>
-    <string name="never_ask_again" msgid="4728762438198560329">"Huwag nang itanong muli"</string>
+    <string name="never_ask_again" msgid="4728762438198560329">"Huwag nang itanong ulit"</string>
     <string name="no_permissions" msgid="3881676756371148563">"Walang pahintulot"</string>
     <string name="additional_permissions" msgid="5801285469338873430">"Mga karagdagang pahintulot"</string>
     <string name="app_permissions_info_button_label" msgid="7633312050729974623">"Buksan ang impormasyon ng app"</string>
@@ -84,7 +84,7 @@
     <string name="storage_supergroup_warning_allow" msgid="103093462784523190">"Idinisenyo ang app na ito para sa mas lumang bersyon ng Android. Kung ibibigay mo ang pahintulot na ito, papayagan ang pag-access sa lahat ng storage (kabilang ang mga larawan, video, musika, audio, at iba pang file)."</string>
     <string name="storage_supergroup_warning_deny" msgid="6420765672683284347">"Idinisenyo ang app na ito para sa mas lumang bersyon ng Android. Kung hindi mo ibibigay ang pahintulot na ito, hindi papayagan ang pag-access sa lahat ng storage (kabilang ang mga larawan, video, musika, audio, at iba pang file)."</string>
     <string name="default_permission_description" msgid="4624464917726285203">"magsagawa ng hindi kilalang pagkilos"</string>
-    <string name="app_permissions_group_summary" msgid="8788419008958284002">"Pinapayagan ang <xliff:g id="COUNT_0">%1$d</xliff:g> sa <xliff:g id="COUNT_1">%2$d</xliff:g> (na) app"</string>
+    <string name="app_permissions_group_summary" msgid="8788419008958284002">"<xliff:g id="COUNT_0">%1$d</xliff:g> sa <xliff:g id="COUNT_1">%2$d</xliff:g> (na) app ang pinapayagan"</string>
     <string name="app_permissions_group_summary2" msgid="4329922444840521150">"<xliff:g id="COUNT_0">%1$d</xliff:g>/<xliff:g id="COUNT_1">%2$d</xliff:g> app ang pinayagan"</string>
     <string name="menu_show_system" msgid="4254021607027872504">"Ipakita ang system"</string>
     <string name="menu_hide_system" msgid="3855390843744028465">"Itago ang system"</string>
@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Na-enable ayon sa patakaran: access habang nasa background"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Na-enable ayon sa patakaran: access habang nasa foreground"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Kinokontrol ng admin"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Mga pahintulot na pinapamahalaan ng admin user"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Na-disable ng admin ang access habang nasa background"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Na-enable ng admin ang access habang nasa background"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Na-enable ng admin ang access habang nasa foreground"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Privacy dashboard"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Mga pahintulot sa app"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktibidad ng AI assistant"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Mga log ng data"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"I-download ang mga log at buod ng data"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Walang naka-install na AI assistant"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Hindi na-access nang 24 oras"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Hindi na-access nang 7 araw"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Hindi pinapayagan"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> noong <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Tumingin pa ng mga app na puwedeng mag-access ng lahat ng file"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Tumingin pa ng mga app na puwedeng mamahala ng mga contact"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Payagan para mapanatiling gumagana ang app&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para patuloy na gumana ang isang app, posibleng payagan itong i-access ang iyong lokal na network at kumonekta lang sa mga device sa network na ito.&lt;br&gt;&lt;br&gt;Hindi makakonekta ang app sa mga device gamit ang Bluetooth at iba pang teknolohiya maliban na lang kung papayagan mo itong hanapin at ikonekta ang lahat ng kalapit na device."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Pinapayagang manatiling gumagana ang app&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para patuloy na gumana ang isang app, posibleng payagan itong i-access ang iyong lokal na network at kumonekta lang sa mga device sa network na ito.&lt;br&gt;&lt;br&gt;Hindi makakonekta ang app sa mga device gamit ang Bluetooth at iba pang teknolohiya maliban na lang kung papayagan mo itong hanapin at ikonekta ang lahat ng kalapit na device."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 araw}one{# araw}other{# na araw}}"</string>
@@ -365,7 +370,7 @@
     <string name="app_perms_7d_access_all_files" msgid="8246193786397635824">"Huling na-access noong <xliff:g id="TIME_DATE_0">%1$s</xliff:g> nang <xliff:g id="TIME_DATE_1">%2$s</xliff:g> • Lahat ng File"</string>
     <string name="app_perms_content_provider_24h_all_files" msgid="573104317727770850">"Na-access sa nakalipas na 24 na oras • Lahat ng File"</string>
     <string name="app_perms_content_provider_7d_all_files" msgid="7962416229708835558">"Na-access sa nakalipas na 7 araw • Lahat ng File"</string>
-    <string name="no_permissions_allowed" msgid="6081976856354669209">"Walang pinayagang pahintulot"</string>
+    <string name="no_permissions_allowed" msgid="6081976856354669209">"Walang pinapayagang pahintulot"</string>
     <string name="no_permissions_denied" msgid="8159923922804043282">"Walang tinanggihang pahintulot"</string>
     <string name="no_apps_allowed" msgid="7718822655254468631">"Walang pinayagang app"</string>
     <string name="no_apps_allowed_full" msgid="8011716991498934104">"Walang pinapayagang app para sa lahat ng file"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Mga app na nagbibigay sa iyo ng access sa internet at nagpapakita ng mga link na tina-tap mo"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Itakda ang <xliff:g id="APP_NAME">%1$s</xliff:g> bilang iyong default na browser app?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Walang kailangang pahintulot"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Default na search engine app"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Search engine app"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Nagbibigay-daan sa iyo ang mga nakalistang app na maghanap sa web mula sa default na search bar sa iyong home screen.\n\nPosibleng gumamit ng ibang search engine ang iba mo pang app."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Gamitin ang <xliff:g id="APP_NAME">%1$s</xliff:g> sa iyong home screen?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Gagamitin ang app na ito sa default na search bar sa iyong home screen"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Default na phone app"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Phone app"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Mga app na nagbibigay-daan sa iyong tumawag at tumanggap ng tawag sa telepono sa device mo"</string>
@@ -436,8 +446,9 @@
     <string name="role_wallet_request_title" msgid="4770217108262737093">"Itakda ang <xliff:g id="APP_NAME">%1$s</xliff:g> bilang default mong wallet app?"</string>
     <string name="role_wallet_request_description" msgid="6305487425777483053">"Walang kailangang pahintulot"</string>
     <string name="request_role_current_default" msgid="738722892438247184">"Kasalukuyang default"</string>
-    <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Huwag nang itanong muli"</string>
+    <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Huwag nang itanong ulit"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Itakdang default"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Hindi ngayon"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Ginagamit ang Mikropono sa &lt;b&gt;tawag sa telepono&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Ginagamit ang Camera at Mikropono sa &lt;b&gt;video call&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Ginagamit ang Camera sa &lt;b&gt;video call&lt;/b&gt;"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Wala"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Default ng system)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Walang app"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Walang naka-install na app para sa function na ito"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Palitan"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Panatilihin"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Iba pang serbisyo ng NFC"</string>
@@ -566,7 +578,7 @@
     <string name="permgroupbackgroundrequestdetail_sensors" msgid="7726767635834043501">"Para pahintulutan ang app na ito na i-access ang data ng sensor ng katawan sa lahat ng oras, kahit na hindi mo ginagamit ang app, "<annotation id="link">"pumunta sa mga setting."</annotation></string>
     <string name="permgroupupgraderequest_sensors" msgid="7576527638411370468">"Patuloy na pahintulutan ang &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; na i-access ang data ng sensor ng katawan habang ginagamit ang app?"</string>
     <string name="permgroupupgraderequest_device_aware_sensors" msgid="5542771499929819675">"Patuloy na payagan ang &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; na ma-access ang data ng sensor ng katawan sa &lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt; habang ginagamit ang app?"</string>
-    <string name="permgrouprequest_notifications" msgid="6396739062335106181">"Payagan ang <xliff:g id="APP_NAME">%1$s</xliff:g> na padalhan ka ng mga notification?"</string>
+    <string name="permgrouprequest_notifications" msgid="6396739062335106181">"Payagan ang &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; na padalhan ka ng mga notification?"</string>
     <string name="permgrouprequest_device_aware_notifications" msgid="857671638951040514">"Payagan ang &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; na magpadala sa iyo ng mga notification sa &lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="auto_granted_permissions" msgid="6009452264824455892">"Kontroladong pahintulot"</string>
     <string name="auto_granted_location_permission_notification_title" msgid="7570818224669050377">"May access sa lokasyon ang <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Posibleng subukan ng mga scammer na kontrolin ang iyong device sa pamamagitan ng paghiling sa iyong payagan ang access sa accessibility para sa isang app."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Madalas na humihiling ng ganitong uri ng aksyon ang mga scammer habang tumatawag sa telepono. Kung ginagabayan kang gawin ang aksyong ito ng taong hindi mo pinagkakatiwalaan, posibleng scam ito."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Tinanggihan ang access ng appp sa <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Humiling ang app ng access sa pahintulot sa sensitibong impormasyon na posibleng maglagay ng iyong personal at pinansyal na impormasyon sa panganib.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Posibleng hindi gumana nang maayos ang app kung wala ang pinaghihigpitang pahintulot na ito. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Alamin kung paano payagan ang pag-access&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Tinanggihan ang access ng app na maging default na <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Tingnan ang iyong telepono"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Hindi makakonekta sa iyong telepono"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Subukan ulit?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Mga Agent"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Mga agent na makaka-access ng impormasyon o makakagawa ng aksyon sa mga app"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Mga Agent"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Pamahalaan ang access para sa mga agent sa device na ito"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Walang available na app ng ahente"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Mag-install ng app ng ahente sa iyong device para ma-enable ang feature na ito"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Access ng app"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Mga app at setting na maa-access ng agent na ito para makakuha ng impormasyon at kumilos para sa iyo"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"Walang available na app para sa access ng <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"System"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Mga App"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Access ng agent"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Mga agent na makaka-access ng impormasyon at makakagawa ng aksyon para sa iyo sa app na ito"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Pinapayagan"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Hindi pinapayagan"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Walang pinayagang access ng ahente"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Walang tinanggihang access ng ahente"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Walang pinayagang access ng app"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Walang tinanggihang access ng app"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Access sa app"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Access sa <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"Access ng <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sa <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Payagan"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Huwag payagan"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Mga Setting ng Device"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Payagan ang <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> na maging ahente para sa <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Maa-access ng ahenteng ito ang <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> para kumuha ng impormasyon at kumilos para sa iyo"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Payagan"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Huwag payagan"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Automation"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Puwedeng makipag-interact ang mga digital assistant app sa mga app na pinapayagan mong tulungan kang kumumpleto ng mga gawain"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 app ang pinapayagan}one{# app ang pinapayagan}other{# na app ang pinapayagan}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automation"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Para matulungan kang kumumpleto ng mga gawain, puwedeng makipag-interact ang <xliff:g id="APP_NAME">%1$s</xliff:g> sa mga app na pinayagan mo, kahit sa background."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Itakda ang <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> bilang assistant mo para magamit ang screen automation"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Sa app na default digital assistant lang gumagana ang ilang automation"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Mga setting ng Assistant"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Walang available na app para sa access ng <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"System"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Mga App"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automation"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Puwedeng makipag-interact ang mga assistant app sa <xliff:g id="APP_NAME">%1$s</xliff:g> para matulungan kang kumumpleto ng mga gawain."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Posibleng pinaghihigpitan sa iyong default na digital na assistant ang ilang uri ng automation."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Pinapayagan"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Tanungin palagi"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Hindi pinapayagan"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Default na digital na assistant"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Iba pang digital na assistant"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Mga digital na assistant"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Walang pinayagang app"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Access sa app"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automation"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Paggamit ng automation sa <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Para matulungan kang kumumpleto ng mga gawain, puwedeng makipag-interact ang <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sa <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, kahit sa background."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Itakda ang <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> bilang assistant mo para magamit ang screen automation"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Ilalapat ang mga setting na ito kapag <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ang default digital assistant"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Baguhin ang assistant"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Payagan"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Tanungin palagi"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Huwag payagan"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Paano ito"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Para matulungan kang kumumpleto ng mga gawain, mao-automate ng <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ang <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> gamit ang:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Screen automation"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Kapag <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ang default assistant mo, makikita at makaka-interact ng <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> ang <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> na parang ikaw ang gumagawa nito. Ang content ng screen ng <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> lang ang sine-share sa <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Koneksyon ng app (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"Nagbibigay ang <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ng hanay ng mga aksyon na pinapayagan nitong gawin ng <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> sa app nito. Walang sine-share na content ng screen sa <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"Sa <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, mao-automate ng <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> at digital assistants ang gawain sa ibang paraan"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automation"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Hindi pinapayagan ang mga digital na assistant}=1{1 digital na assistant ang pinapayagan}one{# digital na assistant ang pinapayagan}other{# na digital na assistant ang pinapayagan}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Payagan ang &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; na i-automate ang &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Para matulungan kang kumumpleto ng mga gawain, puwedeng makipag-interact ang <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> sa <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, kahit sa background.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g>Posibleng makapag-automate ang <xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> ng mga app sa mga paraang hindi kinokontrol ng pahintulot na ito."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Payagan"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Sa pagkakataong ito lang"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Huwag payagan"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Payagan ang &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; na gamitin ang data ng screen at app?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Maa-access ng assistant na ito ang impormasyon at content mula sa app na nakabukas sa iyong screen"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Payagan"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Gamitin ang data ng screen at app"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Payagan ang assistant na i-access ang impormasyon at content mula sa app na nakabukas sa iyong screen"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Payagan ang <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> na i-access ang impormasyon at content mula sa app na nakabukas sa iyong screen"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Gamitin ang Proactive na Tulong"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Puwedeng gamitin ng iyong assistant ang Proactive na Tulong para magpakita sa iyo ng mga naka-personalize na suhestyon sa tamang oras"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"Magagamit ng <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> ang Proactive na Tulong para ipakita sa iyo ang mga naka-personalize na suhestyon sa tamang oras"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Payagan"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Huwag payagan"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Payagan ang &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; na i-access ang eksaktong lokasyon kapag pinili mo itong i-share?"</string>

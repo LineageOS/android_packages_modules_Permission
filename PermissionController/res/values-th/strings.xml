@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"เปิดใช้การเข้าถึงในเบื้องหลังโดยนโยบาย"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"เปิดใช้การเข้าถึงในเบื้องหน้าโดยนโยบาย"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"ผู้ดูแลระบบเป็นผู้ควบคุม"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"สิทธิ์ที่จัดการโดยผู้ใช้ที่ดูแลระบบ"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"ปิดใช้การเข้าถึงเมื่ออยู่เบื้องหลังโดยผู้ดูแลระบบ"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"เปิดใช้การเข้าถึงเมื่ออยู่เบื้องหลังโดยผู้ดูแลระบบ"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"เปิดใช้การเข้าถึงเมื่ออยู่เบื้องหน้าโดยผู้ดูแลระบบ"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"แดชบอร์ดความเป็นส่วนตัว"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"สิทธิ์ของแอป"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"กิจกรรมของผู้ช่วย AI"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"บันทึกข้อมูล"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"ดาวน์โหลดบันทึกข้อมูลและข้อมูลสรุป"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"ไม่ได้ติดตั้งผู้ช่วย AI"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"ไม่มีการเข้าถึงในช่วง 24 ชม. ที่ผ่านมา"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"ไม่มีการเข้าถึงในช่วง 7 วันที่ผ่านมา"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"ไม่อนุญาต"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>ใน <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"ดูแอปอื่นๆ ที่สามารถเข้าถึงไฟล์ทั้งหมดได้"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"ดูแอปอื่นๆ ที่จัดการรายชื่อติดต่อได้"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;อนุญาตให้แอปทำงานต่อไป&lt;/b&gt;&lt;br&gt;&lt;br&gt;เพื่อให้แอปทำงานต่อไปได้ อาจต้องอนุญาตให้แอปเข้าถึงเครือข่ายในพื้นที่และเชื่อมต่อกับอุปกรณ์ในเครือข่ายนี้เท่านั้น&lt;br&gt;&lt;br&gt;แอปจะเชื่อมต่อกับอุปกรณ์โดยใช้บลูทูธและเทคโนโลยีอื่นๆ ไม่ได้ เว้นแต่คุณจะอนุญาตให้แอปค้นหาและเชื่อมต่อกับอุปกรณ์ที่อยู่ใกล้เคียงทั้งหมด"</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;อนุญาตแล้วเพื่อให้แอปทำงานต่อ&lt;/b&gt;&lt;br&gt;&lt;br&gt;เพื่อให้แอปทำงานต่อไปได้ อาจต้องอนุญาตให้แอปเข้าถึงเครือข่ายในพื้นที่และเชื่อมต่อกับอุปกรณ์ในเครือข่ายนี้เท่านั้น&lt;br&gt;&lt;br&gt;แอปจะเชื่อมต่อกับอุปกรณ์โดยใช้บลูทูธและเทคโนโลยีอื่นๆ ไม่ได้ เว้นแต่คุณจะอนุญาตให้แอปค้นหาและเชื่อมต่อกับอุปกรณ์ที่อยู่ใกล้เคียงทั้งหมด"</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 วัน}other{# วัน}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"แอปที่ให้คุณเข้าถึงอินเทอร์เน็ตและแสดงลิงก์ที่คุณแตะ"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"ตั้งค่า <xliff:g id="APP_NAME">%1$s</xliff:g> เป็นแอปเบราว์เซอร์เริ่มต้นไหม"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"ไม่ต้องใช้สิทธิ์"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"แอปเครื่องมือค้นหาเริ่มต้น"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"แอปเครื่องมือค้นหา"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"แอปที่แสดงจะช่วยให้คุณค้นหาเว็บจากแถบค้นหาเริ่มต้นในหน้าจอหลักได้\n\nโดยแอปอื่นๆ อาจใช้เครื่องมือค้นหาที่แตกต่างกัน"</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"ใช้ <xliff:g id="APP_NAME">%1$s</xliff:g> ในหน้าจอหลักไหม"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"ระบบจะใช้แอปนี้ในแถบค้นหาเริ่มต้นบนหน้าจอหลัก"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"แอปโทรศัพท์เริ่มต้น"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"แอปโทรศัพท์"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"แอปที่ให้คุณโทรออกและรับสายในอุปกรณ์ได้"</string>
@@ -415,10 +425,10 @@
     <string name="role_call_redirection_description" msgid="6091669882014664420">"แอปที่ให้คุณโอนสายโทรออกไปยังหมายเลขโทรศัพท์อื่น"</string>
     <string name="role_call_redirection_request_title" msgid="2816244455003562925">"ตั้งค่า <xliff:g id="APP_NAME">%1$s</xliff:g> เป็นแอปเปลี่ยนเส้นทางการโทรเริ่มต้นไหม"</string>
     <string name="role_call_redirection_request_description" msgid="3118895714178527164">"ไม่ต้องใช้สิทธิ์"</string>
-    <string name="role_call_screening_label" msgid="883935222060878724">"แอปเริ่มต้นสำหรับสกรีนหมายเลขผู้โทรและสแปม"</string>
-    <string name="role_call_screening_short_label" msgid="2048465565063130834">"แอปสกรีนหมายเลขผู้โทรและสแปม"</string>
+    <string name="role_call_screening_label" msgid="883935222060878724">"แอปเริ่มต้นสำหรับบริการระบุตัวตนผู้โทรและสแปม"</string>
+    <string name="role_call_screening_short_label" msgid="2048465565063130834">"แอประบุตัวตนผู้โทรและสแปม"</string>
     <string name="role_call_screening_description" msgid="2349431420497468981">"แอปที่ให้คุณระบุสายเรียกเข้าและบล็อกสแปม สายจากระบบอัตโนมัติ หรือหมายเลขที่ไม่พึงประสงค์"</string>
-    <string name="role_call_screening_request_title" msgid="7358309224566977290">"ตั้งค่า <xliff:g id="APP_NAME">%1$s</xliff:g> เป็นแอปเริ่มต้นสำหรับสกรีนหมายเลขผู้โทรและสแปมไหม"</string>
+    <string name="role_call_screening_request_title" msgid="7358309224566977290">"ตั้งค่า <xliff:g id="APP_NAME">%1$s</xliff:g> เป็นแอปเริ่มต้นสำหรับบริการระบุตัวตนผู้โทรและสแปมไหม"</string>
     <string name="role_call_screening_request_description" msgid="7338511921032446006">"ไม่ต้องใช้สิทธิ์"</string>
     <string name="role_automotive_navigation_label" msgid="2701890757955474751">"แอปเริ่มต้นสำหรับการนำทาง"</string>
     <string name="role_automotive_navigation_short_label" msgid="5165823092506922457">"แอปนำทาง"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"แอปเริ่มต้นปัจจุบัน"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"ไม่ต้องถามอีก"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"ตั้งเป็นแอปเริ่มต้น"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"ไว้ทีหลัง"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"ใช้ไมโครโฟนใน&lt;b&gt;การโทร&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"ใช้กล้องและไมโครโฟนใน&lt;b&gt;วิดีโอคอล&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"ใช้กล้องใน&lt;b&gt;วิดีโอคอล&lt;/b&gt;"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"ไม่มี"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(ค่าเริ่มต้นของระบบ)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"ไม่มีแอป"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"ไม่มีแอปที่ติดตั้งไว้สำหรับฟังก์ชันนี้"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"เปลี่ยน"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"ใช้ผู้ช่วยปัจจุบัน"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"บริการ NFC อื่นๆ"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>สแกมเมอร์อาจพยายามควบคุมอุปกรณ์ของคุณโดยขอให้คุณอนุญาตสิทธ์เข้าถึงการช่วยเหลือพิเศษแก่แอป"</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>สแกมเมอร์มักขอการดำเนินการประเภทนี้ระหว่างการสนทนาทางโทรศัพท์ หากมีคนที่คุณไม่เชื่อถือบอกให้คุณดำเนินการดังกล่าว นั่นอาจเป็นสแกม"</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"แอปถูกปฏิเสธไม่ให้เข้าถึง <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"แอปขอเข้าถึงสิทธิ์ที่มีความละเอียดอ่อนซึ่งอาจทำให้ข้อมูลส่วนบุคคลและข้อมูลทางการเงินของคุณมีความเสี่ยง<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>แอปอาจทำงานได้ไม่ถูกต้องหากไม่มีสิทธิ์ที่จำกัดนี้ &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;ดูวิธีอนุญาตให้เข้าถึง&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"แอปถูกปฏิเสธไม่ให้เข้าถึงเพื่อเป็น<xliff:g id="ROLE_NAME">%1$s</xliff:g> เริ่มต้น"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"ตรวจสอบโทรศัพท์"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"เข้าถึงโทรศัพท์ของคุณไม่ได้"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"ลองใหม่ไหม"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"ตัวแทน"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"ตัวแทนที่เข้าถึงข้อมูลหรือดำเนินการในแอปได้"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"ตัวแทน"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"จัดการการเข้าถึงสำหรับตัวแทนในอุปกรณ์เครื่องนี้"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"ไม่มีแอป Agent ที่พร้อมใช้งาน"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"ติดตั้งแอป Agent ในอุปกรณ์เพื่อเปิดใช้ฟีเจอร์นี้"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"สิทธิ์การเข้าถึงของแอป"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"แอปและการตั้งค่าที่ตัวแทนนี้เข้าถึงเพื่อดูข้อมูลและดำเนินการให้คุณได้"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"ไม่มีแอปที่พร้อมใช้งานสำหรับการเข้าถึง <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"ระบบ"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"แอป"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"สิทธิ์เข้าถึงของตัวแทน"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"ตัวแทนที่เข้าถึงข้อมูลและดำเนินการแทนคุณในแอปนี้ได้"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"อนุญาต"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"ไม่อนุญาต"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"อนุญาต \"ไม่ให้ Agent เข้าถึง\""</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"ปฏิเสธ \"ไม่ให้ Agent เข้าถึง\""</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"อนุญาต \"ไม่ให้แอปเข้าถึง\""</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"ปฏิเสธ \"ไม่ให้แอปเข้าถึง\""</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"สิทธิ์เข้าถึงแอป"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"มีสิทธิ์เข้าถึง <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> มีสิทธิ์เข้าถึง <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"อนุญาต"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"ไม่อนุญาต"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"การตั้งค่าอุปกรณ์"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"อนุญาตให้ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> เป็นตัวแทนของ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ไหม"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"ตัวแทนนี้จะเข้าถึง <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> เพื่อดูข้อมูลและดำเนินการให้คุณได้"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"อนุญาต"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"ไม่อนุญาต"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"การทำงานอัตโนมัติ"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"แอปผู้ช่วยดิจิทัลสามารถโต้ตอบกับแอปที่คุณอนุญาตเพื่อช่วยคุณทำงานให้เสร็จ"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{อนุญาต 1 แอป}other{อนุญาต # แอป}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"การทำงานอัตโนมัติ"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"<xliff:g id="APP_NAME">%1$s</xliff:g> สามารถโต้ตอบกับแอปที่คุณอนุญาตเพื่อช่วยคุณทำงานให้เสร็จ แม้ว่าแอปจะทำงานอยู่เบื้องหลังก็ตาม"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"ตั้ง <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> เป็นผู้ช่วยเพื่อใช้การโต้ตอบกับเนื้อหาบนหน้าจอโดยอัตโนมัติ"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"การทำงานอัตโนมัติบางประเภทจะทำงานกับแอปที่ตั้งเป็นผู้ช่วยดิจิทัลเริ่มต้นเท่านั้น"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"การตั้งค่าผู้ช่วย"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"ไม่มีแอปที่พร้อมใช้งานสำหรับการเข้าถึง <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"ระบบ"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"แอป"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"การทำงานอัตโนมัติ"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"แอปผู้ช่วยสามารถโต้ตอบกับ <xliff:g id="APP_NAME">%1$s</xliff:g> เพื่อช่วยคุณทำงานให้เสร็จ"</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"การทำงานอัตโนมัติบางประเภทอาจจำกัดไว้สำหรับผู้ช่วยดิจิทัลเริ่มต้นของคุณ"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"อนุญาต"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"ถามทุกครั้ง"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"ไม่อนุญาต"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"ผู้ช่วยดิจิทัลเริ่มต้น"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"ผู้ช่วยดิจิทัลอื่นๆ"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"ผู้ช่วยดิจิทัล"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"ไม่ได้อนุญาตแอปใดเลย"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"สิทธิ์เข้าถึงแอป"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"การทำงานอัตโนมัติ"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"กำลังใช้การทำงานอัตโนมัติใน <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> สามารถโต้ตอบกับ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ได้แม้ในเบื้องหลังเพื่อช่วยคุณทำงานให้เสร็จ"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"ตั้ง <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> เป็นผู้ช่วยเพื่อใช้การโต้ตอบกับเนื้อหาบนหน้าจอโดยอัตโนมัติ"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"การตั้งค่าเหล่านี้จะมีผลเมื่อ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> เป็นผู้ช่วยดิจิทัลเริ่มต้น"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"เปลี่ยนผู้ช่วย"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"อนุญาต"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"ถามทุกครั้ง"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"ไม่อนุญาต"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"วิธีการทำงาน"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"เพื่อช่วยคุณทำงานให้เสร็จ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> สามารถตั้งค่าให้ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ทำงานอัตโนมัติโดยใช้สิ่งต่อไปนี้"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"การโต้ตอบกับเนื้อหาบนหน้าจอโดยอัตโนมัติ"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"เมื่อ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> เป็นผู้ช่วยเริ่มต้น <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> จะสามารถดูและโต้ตอบกับ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> ได้ราวกับว่าคุณทำด้วยตัวเอง ระบบจะแชร์เฉพาะเนื้อหาบนหน้าจอของ <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> กับ <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"การเชื่อมต่อแอป (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> มีชุดดำเนินการที่อนุญาตให้ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ทำงานในแอป โดยไม่แชร์เนื้อหาบนหน้าจอกับ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> และผู้ช่วยดิจิทัลอื่นๆ อาจสามารถทำงานอัตโนมัติโดยใช้ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ในรูปแบบอื่นๆ ที่ไม่ได้แสดงที่นี่"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"การทำงานอัตโนมัติ"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{ไม่อนุญาตให้ใช้ผู้ช่วยดิจิทัล}=1{อนุญาตให้ใช้ผู้ช่วยดิจิทัล 1 รายการ}other{อนุญาตให้ใช้ผู้ช่วยดิจิทัล # รายการ}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"อนุญาตให้ &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ทำงานอัตโนมัติกับ &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ไหม"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"<xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> สามารถโต้ตอบกับ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ได้แม้ในเบื้องหลังเพื่อช่วยคุณทำงานให้เสร็จ<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> อาจทำให้แอปทำงานอัตโนมัติในรูปแบบที่ไม่ได้ควบคุมโดยสิทธิ์นี้"</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"อนุญาต"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"เฉพาะครั้งนี้"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"ไม่อนุญาต"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"อนุญาตให้ &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ใช้ข้อมูลหน้าจอและข้อมูลแอปไหม"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"ผู้ช่วยนี้จะเข้าถึงข้อมูลและเนื้อหาจากแอปที่เปิดอยู่บนหน้าจอได้"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"อนุญาต"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"ใช้ข้อมูลหน้าจอและข้อมูลแอป"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"อนุญาตให้ผู้ช่วยเข้าถึงข้อมูลและเนื้อหาจากแอปที่เปิดอยู่บนหน้าจอ"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"อนุญาตให้ <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> เข้าถึงข้อมูลและเนื้อหาจากแอปที่เปิดอยู่บนหน้าจอ"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"ใช้การให้ความช่วยเหลือเชิงรุก"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"ผู้ช่วยของคุณสามารถใช้การให้ความช่วยเหลือเชิงรุกเพื่อแสดงคำแนะนำที่ปรับเปลี่ยนในแบบของคุณได้ในเวลาที่เหมาะสม"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> สามารถใช้การให้ความช่วยเหลือเชิงรุกเพื่อแสดงคำแนะนำที่ปรับเปลี่ยนในแบบของคุณได้ในเวลาที่เหมาะสม"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"อนุญาต"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"ไม่อนุญาต"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"อนุญาตให้ &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; เข้าถึงตำแหน่งที่แน่นอนเมื่อคุณเลือกที่จะแชร์ไหม"</string>

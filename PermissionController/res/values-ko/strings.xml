@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"정책에 따라 백그라운드 액세스가 사용 설정됨"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"정책에 따라 포그라운드 액세스가 사용 설정됨"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"관리자가 제어"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"관리자가 관리하는 권한"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"관리자가 백그라운드 액세스를 사용 중지함"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"관리자가 백그라운드 액세스를 사용 설정함"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"관리자가 포그라운드 액세스를 사용 설정함"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"개인 정보 대시보드"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"앱 권한"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI 어시스턴트 활동"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"데이터 로그"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"프라이빗 컴퓨트 코어"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"데이터 로그 및 요약 다운로드"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"설치된 AI 어시스턴트 없음"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"지난 24시간 동안 액세스 없음"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"지난 7일 동안 액세스 없음"</string>
@@ -230,7 +234,7 @@
     <string name="unused_apps_label_v2" msgid="7058776770056517980">"사용하지 않을 때 앱 활동 일시중지"</string>
     <string name="unused_apps_label_v3" msgid="693340578642156657">"사용하지 않는 앱 관리"</string>
     <string name="unused_apps_summary" msgid="8839466950318403115">"권한 제거, 임시 파일 삭제, 알림 중지"</string>
-    <string name="unused_apps_summary_v2" msgid="5011313200815115802">"권한 제거, 임시 파일 삭제, 알림 중지, 앱 보관처리"</string>
+    <string name="unused_apps_summary_v2" msgid="5011313200815115802">"권한 삭제, 임시 파일 삭제, 알림 중지, 앱 보관처리"</string>
     <string name="auto_revoke_summary" msgid="5867548789805911683">"데이터 보호를 위해 몇 개월 동안 앱을 사용하지 않으면 앱의 권한이 삭제됩니다."</string>
     <string name="auto_revoke_summary_with_permissions" msgid="389712086597285013">"데이터 보호를 위해 몇 개월 동안 앱을 사용하지 않으면 다음 권한이 삭제됩니다. <xliff:g id="PERMS">%1$s</xliff:g>"</string>
     <string name="auto_revoked_apps_page_summary" msgid="6594753657893756536">"데이터 보호를 위해 몇 개월 동안 사용하지 않은 앱에서 권한이 삭제되었습니다."</string>
@@ -259,7 +263,7 @@
     <string name="permission_description_summary_camera" msgid="108004375101882069">"이 권한이 있는 앱은 사진을 찍고 동영상을 녹화할 수 있습니다."</string>
     <string name="permission_description_summary_contacts" msgid="2337798886460408996">"이 권한이 있는 앱은 내 연락처에 액세스할 수 있습니다."</string>
     <string name="permission_description_summary_location" msgid="2817531799933480694">"이 권한이 있는 앱은 이 기기의 위치 정보에 액세스할 수 있습니다."</string>
-    <string name="permission_description_summary_nearby_devices" msgid="8269183818275073741">"이 권한이 있는 앱은 근처 기기를 찾아 연결하고 기기 간 상대적 위치를 파악할 수 있습니다"</string>
+    <string name="permission_description_summary_nearby_devices" msgid="8269183818275073741">"이 권한이 있는 앱은 근처 기기를 찾아 연결하고 기기 간 상대적 위치를 파악할 수 있습니다."</string>
     <string name="permission_description_summary_microphone" msgid="630834800308329907">"이 권한이 있는 앱은 오디오를 녹음할 수 있습니다."</string>
     <string name="permission_description_summary_phone" msgid="4515277217435233619">"이 권한이 있는 앱은 전화를 걸고 관리할 수 있습니다."</string>
     <string name="permission_description_summary_sensors" msgid="1836045815643119949">"이 권한이 있는 앱은 생체 신호에 관한 센서 데이터에 액세스할 수 있습니다."</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"허용되지 않음"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g>의 <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"모든 파일에 액세스할 수 있는 앱 더보기"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"연락처를 관리할 수 있는 앱 더보기"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;앱이 계속 작동하도록 허용&lt;/b&gt;&lt;br&gt;&lt;br&gt;앱이 계속 작동하기 위해 로컬 네트워크에 액세스하고 이 네트워크의 기기에만 연결하도록 허용될 수 있습니다.&lt;br&gt;&lt;br&gt;앱이 모든 근처 기기를 찾고 연결하도록 허용하지 않는 한, 앱은 블루투스 및 기타 기술을 사용하여 기기에 연결할 수 없습니다."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;앱이 계속 작동하도록 허용됨&lt;/b&gt;&lt;br&gt;&lt;br&gt;앱이 계속 작동하도록 하기 위해 로컬 네트워크에 액세스하고 이 네트워크의 기기에만 연결하도록 허용될 수 있습니다.&lt;br&gt;&lt;br&gt;앱이 모든 근처 기기를 찾고 연결하도록 허용해야 블루투스 및 기타 기술을 사용하여 기기에 연결할 수 있습니다."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1일}other{#일}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"인터넷에 액세스하고 탭한 링크를 표시하는 앱"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> 앱을 기본 브라우저 앱으로 설정하시겠습니까?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"필요한 권한 없음"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"기본 검색엔진 앱"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"검색엔진 앱"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"나열된 앱을 사용하면 홈 화면의 기본 검색창에서 웹을 검색할 수 있습니다.\n\n다른 앱은 다른 검색엔진을 사용할 수 있습니다."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"홈 화면에서 <xliff:g id="APP_NAME">%1$s</xliff:g> 앱을 사용하시겠어요?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"이 앱은 홈 화면의 기본 검색창에서 사용됩니다."</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"기본 휴대전화 앱"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"전화 앱"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"기기에서 전화를 걸고 받을 수 있게 해 주는 앱"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"현재 기본 앱"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"다시 묻지 않음"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"기본 앱으로 설정"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"나중에"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"&lt;b&gt;전화 통화&lt;/b&gt;에 마이크를 사용하고 있습니다."</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"&lt;b&gt;영상 통화&lt;/b&gt;에 카메라 및 마이크를 사용하고 있습니다."</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"&lt;b&gt;영상 통화&lt;/b&gt;에 카메라를 사용하고 있습니다."</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"없음"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(시스템 기본값)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"앱 없음"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"이 기능을 실행할 수 있는 앱이 설치되어 있지 않습니다."</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"변경"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"현재 버전 유지"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"기타 NFC 서비스"</string>
@@ -709,11 +721,13 @@
     <string name="enhanced_confirmation_phone_state_dialog_desc" msgid="3803423079498712549">"기기 및 데이터 보호를 위해 이 설정이 차단되었습니다.<xliff:g id="SCAM_USE_SETTING_DESCRIPTION">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_phone_state_dialog_install_desc" msgid="6400007048943674066">"<xliff:g id="EMPTY_LINE">
 
-</xliff:g>사기범이 새로운 소스에서 알 수 없는 앱을 설치하도록 요청하여 유해한 앱을 설치하려고 할 수 있습니다."</string>
+</xliff:g>사기범이 새로운 소스에서 알 수 없는 앱을 가져와 설치하도록 요청하여 유해한 앱을 설치하려고 할 수 있습니다."</string>
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>사기범이 앱에 대한 접근성 액세스를 허용해 달라고 요청하여 기기를 제어하려고 할 수 있습니다."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>사기범은 전화 통화 중에 종종 이러한 유형의 작업을 요청합니다. 신뢰할 수 없는 사람이 이 작업을 수행하도록 안내하는 경우 사기일 수도 있습니다."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"<xliff:g id="PERMISSION_NAME">%1$s</xliff:g>에 대한 앱의 액세스가 거부됨"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"앱에서 개인 정보 및 금융 정보가 위험에 노출될 수 있는 민감한 권한에 대한 액세스를 요청했습니다.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>이 제한된 권한 없이는 앱이 제대로 작동하지 않을 수 있습니다. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;액세스 허용 방법 알아보기&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"앱을 기본 <xliff:g id="ROLE_NAME">%1$s</xliff:g>으로 사용하기 위한 액세스가 거부됨"</string>
@@ -730,42 +744,61 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"휴대전화를 확인하세요"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"휴대전화에 연결할 수 없습니다"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"다시 시도하시겠습니까?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"에이전트"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"앱에서 정보에 액세스하거나 작업을 실행할 수 있는 에이전트"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"에이전트"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"이 기기의 에이전트 액세스 관리"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"사용 가능한 에이전트 앱이 없습니다"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"이 기능을 사용 설정하려면 기기에 에이전트 앱을 설치하세요"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"앱 액세스"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"이 에이전트가 정보를 확인하고 나를 대신하여 작업을 실행하기 위해 액세스할 수 있는 앱 및 설정"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"<xliff:g id="APP_NAME">%1$s</xliff:g>에 액세스하는 데 사용할 수 있는 앱이 없습니다"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"시스템"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"앱"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"에이전트의 액세스 권한"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"이 앱에서 정보에 액세스하고 나를 대신하여 작업을 실행할 수 있는 에이전트"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"허용됨"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"허용되지 않음"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"허용된 에이전트 액세스 없음"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"거부된 에이전트 액세스 없음"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"허용된 앱 액세스 없음"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"거부된 앱 액세스 없음"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"앱 액세스"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>에 대한 액세스"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>에 대한 <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>의 액세스"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"허용"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"허용 안함"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"기기 설정"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 앱이 <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> 앱의 에이전트가 되도록 허용하시겠습니까?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"이 에이전트가 <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>에 액세스하여 정보를 확인하고 작업을 실행할 수 있게 됩니다."</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"허용"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"허용 안 함"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"자동화"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"디지털 어시스턴트 앱은 사용자가 작업을 완료할 수 있도록 돕기 위해 사용자가 허용한 앱과 상호작용할 수 있습니다."</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{앱 1개 허용됨}other{앱 #개 허용됨}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"자동화"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"사용자가 작업을 완료할 수 있도록 <xliff:g id="APP_NAME">%1$s</xliff:g> 앱이 사용자가 허용한 앱과 백그라운드에서도 상호작용할 수 있습니다."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"화면 자동화를 사용하려면 <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 앱을 어시스턴트로 설정하세요"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"일부 자동화 유형은 기본 디지털 어시스턴트로 설정된 앱에서만 작동합니다."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"어시스턴트 설정"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g>에 액세스하는 데 사용할 수 있는 앱 없음"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"시스템"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"앱"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"자동화"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"어시스턴트 앱은 <xliff:g id="APP_NAME">%1$s</xliff:g> 앱과 상호작용하여 사용자가 작업을 완료할 수 있도록 지원합니다."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"일부 자동화 유형은 기본 디지털 어시스턴트로 제한될 수 있습니다."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"허용됨"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"항상 확인"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"허용되지 않음"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"기본 디지털 어시스턴트"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"기타 디지털 어시스턴트"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"디지털 어시스턴트"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"허용된 앱 없음"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"앱에 대한 액세스"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"자동화"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>에서 자동화 사용"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"사용자가 작업을 완료할 수 있도록 <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 에이전트가 <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> 앱과 백그라운드에서도 상호작용할 수 있습니다."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"화면 자동화를 사용하려면 <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 앱을 어시스턴트로 설정하세요"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 앱이 기본 디지털 어시스턴트일 때 이 설정이 적용됩니다"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"어시스턴트 변경"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"허용"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"항상 확인"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"허용 안함"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"작동 방식"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"사용자가 작업을 완료할 수 있도록 <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>에서 다음을 통해 <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> 앱을 자동화할 수 있습니다."</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"화면 자동화"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> 어시스턴트가 기본값으로 설정되면 <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>에서 사용자가 직접 조작하는 것처럼 <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>의 화면을 보고 상호작용할 수 있습니다. <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g>의 화면 콘텐츠만 <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> 앱과 공유됩니다."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"앱 연결(Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>에는 <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> 에이전트가 앱에서 수행하도록 허용된 작업이 정해져 있습니다. 화면 콘텐츠는 <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> 앱과 공유되지 않습니다."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 및 기타 디지털 어시스턴트는 여기에 표시되지 않은 다른 방식으로 <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> 앱을 통해 작업을 자동화할 수 있습니다."</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"자동화"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{디지털 어시스턴트 허용 안함}=1{디지털 어시스턴트 1개 허용됨}other{디지털 어시스턴트 #개 허용됨}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; 앱이 &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; 앱을 자동화하도록 허용하시겠어요?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"사용자가 작업을 완료할 수 있도록 <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g>에서 <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> 앱과 백그라운드에서도 상호작용할 수 있습니다.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g>에서 이 권한으로 제어되지 않는 방식으로 앱을 자동화할 수도 있습니다."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"허용"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"이번만 허용"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"허용 안 함"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; 앱에서 화면 및 앱 데이터를 사용하도록 허용하시겠습니까?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"이 어시스턴트가 화면에 열려 있는 앱의 정보 및 콘텐츠에 액세스할 수 있게 됩니다"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"허용"</string>
     <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"허용 안함"</string>
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"화면 및 앱 데이터 사용"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"어시스턴트가 화면에 열려 있는 앱의 정보 및 콘텐츠에 액세스하도록 허용"</string>
-    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> 앱이 화면에 열려 있는 앱의 정보 및 콘텐츠에 액세스하도록 허용"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> 앱이 화면에 열려 있는 앱의 정보 및 콘텐츠에 액세스하도록 허용합니다."</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"능동적 지원 사용"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"어시스턴트가 능동적 지원을 사용하여 적절한 시점에 맞춤 추천을 표시할 수 있습니다."</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>에서 능동적 지원을 사용하여 적절한 시점에 맞춤 추천을 표시할 수 있습니다."</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"허용"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"허용 안함"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"위치를 공유하도록 선택할 때 &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; 앱이 정확한 위치에 액세스하도록 허용하시겠습니까?"</string>

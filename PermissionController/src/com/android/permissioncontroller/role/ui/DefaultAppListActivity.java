@@ -16,16 +16,22 @@
 
 package com.android.permissioncontroller.role.ui;
 
+import android.content.res.Resources;
+import android.os.Build;
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StyleRes;
 import androidx.fragment.app.Fragment;
 
 import com.android.permissioncontroller.DeviceUtils;
+import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.common.ui.SettingsActivity;
 import com.android.permissioncontroller.role.ui.auto.AutoDefaultAppListFragment;
 import com.android.permissioncontroller.role.ui.handheld.HandheldDefaultAppListFragment;
 import com.android.permissioncontroller.role.ui.wear.WearDefaultAppListFragment;
+import com.android.role.controller.compat.BuildCompat;
 
 /**
  * Activity for the list of default apps.
@@ -48,6 +54,19 @@ public class DefaultAppListActivity extends SettingsActivity {
             getSupportFragmentManager().beginTransaction()
                     .add(android.R.id.content, fragment)
                     .commit();
+        }
+    }
+
+    // We may call setTheme() manually, so we need to re-apply the theme overlay whenever that
+    // happens.
+    @Override
+    protected void onApplyThemeResource(@NonNull Resources.Theme theme, @StyleRes int resid,
+            boolean first) {
+        super.onApplyThemeResource(theme, resid, first);
+
+        if (BuildCompat.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_2
+                && DeviceUtils.isHandheld(this)) {
+            getTheme().applyStyle(R.style.ThemeOverlay_DefaultAppSettings, true);
         }
     }
 }

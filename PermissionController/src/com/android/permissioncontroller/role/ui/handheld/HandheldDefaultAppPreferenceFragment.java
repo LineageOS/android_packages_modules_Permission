@@ -17,16 +17,23 @@
 package com.android.permissioncontroller.role.ui.handheld;
 
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.UserHandle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
+import androidx.preference.SwitchPreferenceCompat;
+import androidx.preference.TwoStatePreference;
 
+import com.android.permissioncontroller.R;
+import com.android.permissioncontroller.role.ui.DefaultAppActivity;
 import com.android.permissioncontroller.role.ui.DefaultAppChildFragment;
 import com.android.permissioncontroller.role.ui.RoleApplicationPreference;
+import com.android.role.controller.compat.BuildCompat;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
+import com.android.settingslib.widget.ZeroStatePreference;
 
 /**
  * Handheld preference fragment for a default app.
@@ -40,6 +47,8 @@ public class HandheldDefaultAppPreferenceFragment extends SettingsBasePreference
     private String mRoleName;
     @NonNull
     private UserHandle mUser;
+    @Nullable
+    private String mRequestingPackageName;
 
     /**
      * Create a new instance of this fragment.
@@ -52,10 +61,29 @@ public class HandheldDefaultAppPreferenceFragment extends SettingsBasePreference
     @NonNull
     public static HandheldDefaultAppPreferenceFragment newInstance(@NonNull String roleName,
             @NonNull UserHandle user) {
+        return newInstance(roleName, user, null);
+    }
+
+    /**
+     * Create a new instance of this fragment.
+     *
+     * @param roleName the name of the role for the default app
+     * @param user the user for the default app
+     * @param requestingPackageName the package name of the application requesting the role
+     *
+     * @return a new instance of this fragment
+     */
+    @NonNull
+    public static HandheldDefaultAppPreferenceFragment newInstance(@NonNull String roleName,
+            @NonNull UserHandle user, @Nullable String requestingPackageName) {
         HandheldDefaultAppPreferenceFragment fragment = new HandheldDefaultAppPreferenceFragment();
         Bundle arguments = new Bundle();
         arguments.putString(Intent.EXTRA_ROLE_NAME, roleName);
         arguments.putParcelable(Intent.EXTRA_USER, user);
+        if (requestingPackageName != null) {
+            arguments.putString(DefaultAppActivity.EXTRA_REQUESTING_PACKAGE_NAME,
+                    requestingPackageName);
+        }
         fragment.setArguments(arguments);
         return fragment;
     }
@@ -67,6 +95,8 @@ public class HandheldDefaultAppPreferenceFragment extends SettingsBasePreference
         Bundle arguments = getArguments();
         mRoleName = arguments.getString(Intent.EXTRA_ROLE_NAME);
         mUser = arguments.getParcelable(Intent.EXTRA_USER);
+        mRequestingPackageName = arguments.getString(
+                DefaultAppActivity.EXTRA_REQUESTING_PACKAGE_NAME);
     }
 
     @Override
@@ -75,7 +105,7 @@ public class HandheldDefaultAppPreferenceFragment extends SettingsBasePreference
 
         if (savedInstanceState == null) {
             DefaultAppChildFragment fragment = DefaultAppChildFragment.newInstance(mRoleName,
-                    mUser);
+                    mUser, mRequestingPackageName);
             getChildFragmentManager().beginTransaction()
                     .add(fragment, null)
                     .commit();
@@ -88,8 +118,25 @@ public class HandheldDefaultAppPreferenceFragment extends SettingsBasePreference
     }
 
     @Override
+    protected final boolean isPreferenceSpacingEnabled() {
+        return BuildCompat.SDK_INT_FULL < Build.VERSION_CODES_FULL.CINNAMON_BUN_2
+                || getResources().getBoolean(
+                        R.bool.config_usePreferenceSpacingInDefaultAppSettings);
+    }
+
+    @Override
     public void setTitle(@NonNull CharSequence title) {
         requireParent().setTitle(title);
+    }
+
+    @NonNull
+    @Override
+    public Preference createEmptyPreference() {
+        ZeroStatePreference preference = new ZeroStatePreference(requireContext());
+        preference.setIcon(R.drawable.ic_apps_24dp);
+        preference.setSelectable(false);
+        preference.setScreenCentering(true);
+        return preference;
     }
 
     @NonNull
@@ -102,6 +149,12 @@ public class HandheldDefaultAppPreferenceFragment extends SettingsBasePreference
     @Override
     public Preference createDescriptionPreference(boolean isFooter) {
         return new HandheldDescriptionPreference(requireContext(), isFooter);
+    }
+
+    @NonNull
+    @Override
+    public TwoStatePreference createTwoStatePreference() {
+        return new SwitchPreferenceCompat(requireContext());
     }
 
     @Override

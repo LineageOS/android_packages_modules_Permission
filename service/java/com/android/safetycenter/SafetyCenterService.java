@@ -36,6 +36,7 @@ import static com.android.safetycenter.internaldata.SafetyCenterIds.toUserFriend
 import static java.util.Objects.requireNonNull;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.UserIdInt;
 import android.app.ActivityManager;
 import android.app.PendingIntent;
@@ -100,9 +101,8 @@ import java.util.List;
 
 /**
  * Service for the safety center.
- *
- * @hide
  */
+@Hide
 @Keep
 public final class SafetyCenterService extends SystemService {
 
@@ -245,7 +245,7 @@ public final class SafetyCenterService extends SystemService {
 
     @GuardedBy("mApiLock")
     private void registerSafetyCenterEnabledListenerLocked() {
-        if (Flags.safetyCenterEnabledNoDeviceConfig() && SdkLevel.isAtLeastU()) {
+        if (SdkLevel.isAtLeastU()) {
             return;
         }
         SafetyCenterEnabledListener safetyCenterEnabledListener = new SafetyCenterEnabledListener();
@@ -790,9 +790,7 @@ public final class SafetyCenterService extends SystemService {
         }
 
         private int getAppUid(Context context, int uid) {
-            if (SdkLevel.isAtLeastC()
-                    && android.app.privatecompute.flags.Flags.enablePccFrameworkSupport()
-                    && Process.isPrivateComputeCoreUid(uid)) {
+            if (SdkLevel.isAtLeastC() && Process.isPrivateComputeCoreUid(uid)) {
                 return context.getPackageManager().getAppUidForPrivateComputeCoreUid(uid);
             }
             return uid;

@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"नीतिले पृष्ठभूमिको प‍हुँच सक्षम पारेको छ"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"नीतिले अग्रभूमिको पहुँच सक्षम पारेको छ"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"प्रशासकले नियन्त्रण गर्नुभएको"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"एड्मिन प्रयोगकर्ताले व्यवस्थापन गरेका अनुमतिहरू"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"प्रशासकले पृष्ठभूमिको प‍हुँच असक्षम पार्नुभएको छ"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"प्रशासकले पृष्ठभूमिको प‍हुँच सक्षम पार्नुभएको छ"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"प्रशासकले अग्रभूमिको पहुँच सक्षम पार्नुभएको छ"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"गोपनीयतासम्बन्धी ड्यासबोर्ड"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"एपलाई दिइएका अनुमति"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI एसिस्टेन्टसम्बन्धी गतिविधि"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"डेटा लगहरू"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"डेटा लग र सारांशहरू डाउनलोड गर्नुहोस्"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"कुनै पनि AI एसिस्टेन्ट इन्स्टल गरिएको छैन"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"विगत २४ घण्टामा एक्सेस गरिएको छैन"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"विगत ७ दिनमा एक्सेस गरिएको छैन"</string>
@@ -208,7 +212,7 @@
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"यो एप प्रयोग गरिरहेका बेला मात्र अनुमति दिनुहोस्"</string>
     <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"एपलाई चलिरहने अनुमति दिनुहोस्"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"सधैँ सबै अनुमति दिनुहोस्"</string>
-    <string name="app_permission_button_ask" msgid="3342950658789427">"प्रत्येक पटक सोध्नुहोस्"</string>
+    <string name="app_permission_button_ask" msgid="3342950658789427">"हरेक पटक सोध्नुहोस्"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"प्रत्येक पटक अनुमति माग्नुहोस् वा सेयर गर्दा अनुमति दिनुहोस्"</string>
     <string name="app_permission_button_deny" msgid="6016454069832050300">"अनुमति नदिनुहोस्"</string>
     <string name="app_permission_button_allow_limited_access" msgid="8824410215149764113">"सीमित एक्सेस दिनुहोस्"</string>
@@ -277,10 +281,11 @@
     <string name="allowed_for_compatibility_header" msgid="9184156612214246427">"एपलाई चलिरहने अनुमति दिइएको छ"</string>
     <string name="allowed_storage_scoped" msgid="5383645873719086975">"मिडिया मात्र प्रयोग गर्ने अनुमति दिइएको"</string>
     <string name="allowed_storage_full" msgid="5356699280625693530">"सबै फाइल व्यवस्थापन गर्ने अनुमति दिइएको"</string>
-    <string name="ask_header" msgid="2633816846459944376">"प्रत्येक पटक सोध्नुहोस्"</string>
+    <string name="ask_header" msgid="2633816846459944376">"हरेक पटक सोध्नुहोस्"</string>
     <string name="denied_header" msgid="903209608358177654">"अनुमति नदिइएका"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> को <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"सबै फाइल हेर्ने र प्रयोग गर्ने अनुमति भएका थप एपहरू हेर्नुहोस्"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"कन्ट्याक्टहरू व्यवस्थापन गर्न सक्ने थप एपहरू हेर्नुहोस्"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;एपलाई चलिरहने अनुमति दिनुहोस्&lt;/b&gt;&lt;br&gt;&lt;br&gt;कुनै एपलाई चलिरहने अनुमति दिन यसलाई तपाईंको लोकल नेटवर्क एक्सेस गर्न र यो नेटवर्कमा भएका डिभाइसहरूसँग मात्र कनेक्ट गर्न दिइएको हुन सक्छ।&lt;br&gt;&lt;br&gt;तपाईंले यो एपलाई नजिकैका सबै डिभाइसहरू भेट्टाउने र कनेक्ट गर्ने अनुमति नदिएसम्म यसले ब्लुटुथ र अन्य प्रविधि प्रयोग गरी डिभाइसहरूसँग कनेक्ट हुन सक्दैन।"</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;एपलाई चलिरहने अनुमति दिइएको छ&lt;/b&gt;&lt;br&gt;&lt;br&gt;कुनै एपलाई चलिरहने अनुमति दिन यसलाई तपाईंको लोकल नेटवर्क एक्सेस गर्न र यो नेटवर्कमा भएका डिभाइसहरूसँग मात्र कनेक्ट गर्न दिइएको हुन सक्छ।&lt;br&gt;&lt;br&gt;तपाईंले यो एपलाई नजिकैका सबै डिभाइसहरू भेट्टाउने र कनेक्ट गर्ने अनुमति नदिएसम्म यसले ब्लुटुथ र अन्य प्रविधि प्रयोग गरी डिभाइसहरूसँग कनेक्ट हुन सक्दैन।"</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{१ दिन}other{# दिन}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"तपाईंलाई इन्टरनेट चलाउने दिने र तपाईंले ट्याप गर्ने लिंकहरू देखाउने एपहरू"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"आफ्नो डिफल्ट ब्राउजर एपका रूपमा <xliff:g id="APP_NAME">%1$s</xliff:g> सेट गर्ने हो?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"कुनै पनि अनुमति आवश्यक छैन"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"डिफल्ट सर्च इन्जिन एप"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"सर्च इन्जिन एप"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"तपाईं सूचीबद्ध एपहरू प्रयोग गरी आफ्नो होम स्क्रिनमा भएको डिफल्ट सर्च बारबाटै इन्टरनेटमा कुनै कुरा खोज्न सक्नुहुन्छ।\n\nतपाईंका अन्य एपहरूले भने अर्कै सर्च इन्जिन प्रयोग गर्न सक्छन्।"</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"आफ्नो होम स्क्रिनमा <xliff:g id="APP_NAME">%1$s</xliff:g> प्रयोग गर्ने हो?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"यो एप तपाईंको होम स्क्रिनमा भएको डिफल्ट सर्च बारमा प्रयोग गरिने छ"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"डिफल्ट फोन एप"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"फोन एप"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"तपाईंलाई आफ्नो डिभाइसमार्फत टेलिफोन कल गर्न र उठाउन दिने एपहरू"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"हालको डिफल्ट एप"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"फेरि नसोध्नुहोस्"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"डिफल्ट सेट गर्नुहोस्"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"अहिले होइन"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"माइक्रोफोन हाल &lt;b&gt;फोन कल&lt;/b&gt;मा प्रयोग भइरहेको छ"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"क्यामेरा र माइक्रोफोन हाल &lt;b&gt;भिडियो कल&lt;/b&gt;मा प्रयोग भइरहेको छ"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"क्यामेरा हाल &lt;b&gt;भिडियो कल&lt;/b&gt;मा प्रयोग भइरहेको छ"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"कुनै पनि होइन"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(सिस्टम डिफल्ट)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"कुनै पनि एप छैन"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"यो फङ्सनका लागि कुनै पनि एप इन्स्टल गरिएको छैन"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"परिवर्तन गर्नुहोस्"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"हालको एप राख्नुहोस्"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"NFC का अन्य सेवाहरू"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>स्क्याम गर्ने व्यक्तिहरू तपाईंलाई कुनै एपलाई एक्सेसिबिलिटी सेवा प्रयोग गर्ने अनुमति दिन लगाएर तपाईंको डिभाइस नियन्त्रण गर्ने प्रयास गर्न सक्छन्।"</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>स्क्याम गर्ने व्यक्तिले फोन कल चलिरेका बेला प्रायः यस प्रकारको कारबाही गर्न अनुरोध गर्ने गर्छन्। तपाईंलाई कुनै विश्वास गर्न नसकिने व्यक्तिले यो कारबाही गर्ने मार्गदर्शन गर्दै छ भने त्यो स्क्याम हुन सक्छ।"</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"एपलाई <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> को एक्सेस दिइएन"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"यो एपले तपाईंको व्यक्तिगत तथा वित्तीय जानकारी जोखिममा पार्न सक्ने खालको संवेदनशील अनुमति मागेको छ।<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>तपाईले उक्त प्रतिबन्धित अनुमति नदिएका खण्डमा यो एपले राम्रोसँग काम नगर्न सक्छ। &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;अनुमति दिने तरिका सिक्नुहोस्&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"यो एपलाई डिफल्ट <xliff:g id="ROLE_NAME">%1$s</xliff:g> हुने एक्सेस दिइएन"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"आफ्नो फोनमा हेर्नुहोस्"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"तपाईंको फोनमा कनेक्ट गर्न सकिएन"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"पुनः प्रयास गर्ने हो?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"एजेन्टहरू"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"एपमा भएको जानकारी एक्सेस गर्न वा कारबाहीहरू गर्न सक्ने एजेन्टहरू"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"एजेन्टहरू"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"यो डिभाइसमा एजेन्टहरूको एक्सेस व्यवस्थापन गर्नुहोस्"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"कुनै पनि एजेन्ट एप उपलब्ध छैन"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"यो सुविधा अन गर्न आफ्नो डिभाइसमा कुनै एजेन्ट एप इन्स्टल गर्नुहोस्"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"एपको एक्सेस"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"तपाईंका लागि जानकारी प्राप्त गर्न र कारबाहीहरू गर्न यो एजेन्टले एक्सेस गर्न सक्ने एप तथा सेटिङ"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"<xliff:g id="APP_NAME">%1$s</xliff:g> एक्सेस गर्न प्रयोग गर्न सकिने कुनै पनि एप उपलब्ध छैन"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"सिस्टम"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"एपहरू"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"एजेन्ट एक्सेस"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"तपाईंका लागि यो एपमा जानकारी एक्सेस गर्न र कारबाहीहरू गर्न सक्ने एजेन्टहरू"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"अनुमति दिइएको"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"अनुमति नदिइएको"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"कुनै पनि एजेन्टलाई एक्सेस दिइएको छैन"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"सबै एजेन्टलाई एक्सेस दिइएको छ"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"कुनै पनि एपलाई एक्सेस दिइएको छैन"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"सबै एपलाई एक्सेस दिइएको छ"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"एपको एक्सेस"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> को एक्सेस"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> लाई दिइएको <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> को एक्सेस"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"अनुमति दिनुहोस्"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"अनुमति नदिनुहोस्"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"डिभाइसका सेटिङ"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> लाई <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> को एजेन्ट बन्ने अनुमति दिने हो?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"यो एजेन्टले जानकारी प्राप्त गर्न र तपाईंका तर्फबाट कारबाहीहरू गरिदिनका निम्ति <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> एक्सेस गर्न सक्ने छ"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"अनुमति दिनुहोस्"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"अनुमति नदिनुहोस्"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"अटोमेसन"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"डिजिटल एसिस्टेन्ट एपहरूले तपाईंलाई कार्यहरू पूरा गर्न सघाउन तपाईंले अनुमति दिनुभएका एपहरूसँग अन्तर्क्रिया गर्न सक्छन्"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{एउटा एपलाई अनुमति दिइएको छ}other{# वटा एपलाई अनुमति दिइएको छ}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"अटोमेसन"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="APP_NAME">%1$s</xliff:g> ले तपाईंले अनुमति दिनुभएका एपहरू ब्याकग्राउन्डमा चलिरहेका बेला पनि ती एपहरूसँग अन्तर्क्रिया गर्न सक्छ।"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"स्क्रिन अटोमेसन प्रयोग गर्न <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> लाई आफ्नो एसिस्टेन्ट बनाउनुहोस्"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"केही प्रकारका अटोमेसन तपाईंको डिफल्ट डिजिटल एसिस्टेन्टका रूपमा सेट गरिएको एपमा मात्र प्रयोग गर्न मिल्छ"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"एसिस्टेन्टसम्बन्धी सेटिङ"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> एक्सेस गर्न प्रयोग गर्न सकिने कुनै पनि एप उपलब्ध छैन"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"सिस्टम"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"एपहरू"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"अटोमेसन"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"एसिस्टेन्ट एपहरूले तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="APP_NAME">%1$s</xliff:g> सँग अन्तर्क्रिया गर्न सक्छन्।"</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"केही प्रकारका अटोमेसन तपाईंको डिफल्ट डिजिटल एसिस्टेन्टमा मात्र प्रयोग गर्न मिल्ने बनाइएको हुन सक्छ।"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"अनुमति दिइएको छ"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"हरेक पटक सोध्नुहोस्"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"अनुमति दिइएको छैन"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"डिफल्ट डिजिटल एसिस्टेन्ट"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"अन्य डिजिटल एसिस्टेन्टहरू"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"डिजिटल एसिस्टेन्टहरू"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"कुनै पनि एपलाई अनुमति दिइएको छैन"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"एपको एक्सेस"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"अटोमेसन"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> मा अटोमेसनको प्रयोग"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ले <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ब्याकग्राउन्डमा चलिरहेका बेला पनि यससँग अन्तर्क्रिया गर्न सक्छ।"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"स्क्रिन अटोमेसन प्रयोग गर्न <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> लाई आफ्नो एसिस्टेन्ट बनाउनुहोस्"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> तपाईंको डिफल्ट डिजिटल एसिस्टेन्ट भएका बेला यी सेटिङ लागू हुने छन्"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"एसिस्टेन्ट बदल्नुहोस्"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"अनुमति दिनुहोस्"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"हरेक पटक सोध्नुहोस्"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"अनुमति नदिनुहोस्"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"यसले कसरी काम गर्छ"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ले निम्न कुरा प्रयोग गरी <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> अटोमेट गर्न सक्छ:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"स्क्रिन अटोमेसन"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"तपाईंले <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> लाई आफ्नो डिफल्ट एसिस्टेन्ट बनाउनुभएका बेला <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> ले तपाईंले आफैले गरे जस्तै गरी <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> हेर्न र उक्त एपसँग अन्तर्क्रिया गर्न सक्छ। <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> को स्क्रिनमा भएको कन्टेन्ट मात्र <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> सँग सेयर गरिन्छ।"</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"एप कनेक्सन (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ले कारबाहीहरूको सेट उपलब्ध गराउँछ। यसले <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> लाई आफ्नो एपमा ती कारबाहीहरू गर्न दिन्छ। स्क्रिनमा देखाइएको कुनै पनि कन्टेन्ट <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> सँग सेयर गरिँदैन।"</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> र अन्य डिजिटल एसिस्टेन्टहरूले यहाँ नदेखाइएका अन्य तरिका प्रयोग गरी <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> प्रयोग गरेर कार्यहरू अटोमेट गर्न सक्ने छन्"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"अटोमेसन"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{कुनै पनि डिजिटल एसिस्टेन्टलाई अनुमति दिइएको छैन}=1{एउटा डिजिटल एसिस्टेन्टलाई अनुमति दिइएको छ}other{# वटा डिजिटल एसिस्टेन्टलाई अनुमति दिइएको छ}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; लाई &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; अटोमेट गर्ने अनुमति दिने हो?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> ले ब्याकग्राउन्डमा पनि <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> सँग अन्तर्क्रिया गर्न सक्छ।<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> ले यो अनुमतिले नियन्त्रण नगर्ने तरिकाहरू प्रयोग गरी एपहरू अटोमेट गर्न सक्ने सम्भावना हुन्छ।"</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"अनुमति दिनुहोस्"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"यस पटक मात्र"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"अनुमति नदिनुहोस्"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; लाई स्क्रिन तथा एपसम्बन्धी डेटा प्रयोग गर्न दिने हो?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"यो एसिस्टेन्टले तपाईंको स्क्रिनमा खोलिएको एपमा भएको जानकारी र सामग्री एक्सेस गर्न सक्ने छ"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"अनुमति दिनुहोस्"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"स्क्रिन तथा एपसम्बन्धी डेटा प्रयोग गर्नुहोस्"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"एसिस्टेन्टलाई तपाईंको स्क्रिनमा खोलिएको एपमा भएको जानकारी र कन्टेन्ट एक्सेस गर्ने अनुमति दिनुहोस्"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> लाई तपाईंको स्क्रिनमा खोलिएको एपमा भएको जानकारी र कन्टेन्ट एक्सेस गर्ने अनुमति दिनुहोस्"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"प्रोएक्टिभ एसिस्टेन्स प्रयोग गर्नुहोस्"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"तपाईंको एसिस्टेन्टले तपाईंलाई सही समयमा पर्सनलाइज गरिएका सुझावहरू देखाउन प्रोएक्टिभ एसिस्टेन्स प्रयोग गर्न सक्छ"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> ले तपाईंलाई सही समयमा पर्सनलाइज गरिएका सुझावहरू देखाउन प्रोएक्टिभ एसिस्टेन्स प्रयोग गर्न सक्छ"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"अनुमति दिनुहोस्"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"अनुमति नदिनुहोस्"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"तपाईंले सटीक लोकेसन सेयर गर्ने विकल्प छनौट गर्दा &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; लाई सटीक लोकेसन एक्सेस गर्ने अनुमति दिने हो?"</string>

@@ -35,12 +35,16 @@ import android.os.UserManager
 import android.preference.PreferenceManager
 import android.provider.DeviceConfig
 import android.provider.Settings
+import android.safetycenter.SafetyCenterManager
+import android.safetycenter.SafetyEvent
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
+import androidx.arch.core.executor.ArchTaskExecutor
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
+import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.Constants
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.hibernation.HibernationBroadcastReceiver
@@ -51,8 +55,14 @@ import com.android.permissioncontroller.hibernation.PREF_KEY_SYSTEM_TIME_SNAPSHO
 import com.android.permissioncontroller.hibernation.SNAPSHOT_UNINITIALIZED
 import com.android.permissioncontroller.hibernation.getStartTimeOfUnusedAppTracking
 import com.android.permissioncontroller.hibernation.isPackageHibernationExemptBySystem
+import com.android.permissioncontroller.hibernation.rescanAndPushDataToSafetyCenter
+import com.android.permissioncontroller.permission.data.UsersLiveData
+import com.android.permissioncontroller.permission.domain.usecase.v31.isPermissionGroupUserSensitive
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
 import com.android.permissioncontroller.permission.utils.ContextCompat
+import com.android.permissioncontroller.permission.utils.Utils
+import com.android.permissioncontroller.permission.utils.getInitializedValue
+import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import com.google.common.truth.Truth.assertThat
 import java.io.File
 import kotlinx.coroutines.runBlocking
@@ -69,6 +79,7 @@ import org.mockito.ArgumentMatchers.anyString
 import org.mockito.ArgumentMatchers.eq
 import org.mockito.Mock
 import org.mockito.Mockito
+import org.mockito.Mockito.doThrow
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.Mockito.`when`
@@ -112,9 +123,18 @@ class HibernationPolicyTest {
                 .mockStatic(DeviceConfig::class.java)
                 .mockStatic(Settings.Secure::class.java)
                 .mockStatic(Settings.Global::class.java)
+                .spyStatic(UserManager::class.java)
+                .mockStatic(SdkLevel::class.java)
+                .mockStatic(Utils::class.java)
+                .mockStatic(com.android.permissioncontroller.flags.Flags::class.java)
+                .mockStatic(ArchTaskExecutor::class.java)
                 .strictness(Strictness.LENIENT)
                 .startMocking()
         `when`(PermissionControllerApplication.get()).thenReturn(application)
+
+        val archTaskExecutor = Mockito.mock(ArchTaskExecutor::class.java)
+        ExtendedMockito.doReturn(archTaskExecutor).`when` { ArchTaskExecutor.getInstance() }
+        `when`(archTaskExecutor.isMainThread).thenReturn(true)
         `when`(Settings.Secure.getInt(any(), eq(Settings.Secure.USER_SETUP_COMPLETE), anyInt()))
             .thenReturn(USER_SETUP_COMPLETE)
         `when`(Settings.Secure.getUriFor(any())).thenReturn(Mockito.mock(Uri::class.java))
@@ -141,10 +161,16 @@ class HibernationPolicyTest {
 
     @After
     fun cleanup() {
-        mockitoSession.finishMocking()
-        sharedPreferences.edit().clear().commit()
-        val logFile = File(filesDir, Constants.LOGS_TO_DUMP_FILE)
-        logFile.delete()
+        if (::mockitoSession.isInitialized) {
+            mockitoSession.finishMocking()
+        }
+        if (::sharedPreferences.isInitialized) {
+            sharedPreferences.edit().clear().commit()
+        }
+        if (::filesDir.isInitialized) {
+            val logFile = File(filesDir, Constants.LOGS_TO_DUMP_FILE)
+            logFile.delete()
+        }
     }
 
     @Test
@@ -270,6 +296,91 @@ class HibernationPolicyTest {
     }
 
     @Test
+    fun onReceive_bootCompleted_clockJumpDetected_shouldAdjustSnapshot() {
+        val now = System.currentTimeMillis()
+        val elapsedRealtime = SystemClock.elapsedRealtime()
+        val clockJumpDelta = 15 * ONE_DAY_MS // 15 days clock jump
+
+        // Pre-populate SharedPreferences with "future" time
+        sharedPreferences
+            .edit()
+            .putLong(PREF_KEY_SYSTEM_TIME_SNAPSHOT, now + clockJumpDelta)
+            .putLong(PREF_KEY_ELAPSED_REALTIME_SNAPSHOT, elapsedRealtime)
+            .putLong(PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING, now + clockJumpDelta)
+            .apply()
+
+
+        receiver.onReceive(context, Intent(Intent.ACTION_BOOT_COMPLETED))
+
+        // Verify that the tracking start time was successfully adjusted back to 'now'
+        val adjustedStartTime = sharedPreferences.getLong(
+            PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING,
+            SNAPSHOT_UNINITIALIZED
+        )
+        assertThat(adjustedStartTime).isLessThan(now + clockJumpDelta)
+        // Check that the adjusted start time is extremely close to 'now' (within 60s)
+        assertThat(Math.abs(adjustedStartTime - now)).isLessThan(60000L)
+    }
+
+    @Test
+    fun isHeadlessSystemUser_systemUserInHSUM_returnsTrue() {
+        ExtendedMockito.doReturn(true).`when` { SdkLevel.isAtLeastS() }
+        ExtendedMockito.doReturn(true).`when` { UserManager.isHeadlessSystemUserMode() }
+
+        // Use the real Utils.isHeadlessSystemUser here
+        ExtendedMockito.doCallRealMethod().`when` {
+            Utils.isHeadlessSystemUser(any(UserHandle::class.java))
+        }
+
+        assertThat(Utils.isHeadlessSystemUser(UserHandle.SYSTEM)).isTrue()
+    }
+
+    @Test
+    fun isHeadlessSystemUser_systemUserNotInHSUM_returnsFalse() {
+        ExtendedMockito.doReturn(true).`when` { SdkLevel.isAtLeastS() }
+        ExtendedMockito.doReturn(false).`when` { UserManager.isHeadlessSystemUserMode() }
+
+        ExtendedMockito.doCallRealMethod().`when` {
+            Utils.isHeadlessSystemUser(any(UserHandle::class.java))
+        }
+
+        assertThat(Utils.isHeadlessSystemUser(UserHandle.SYSTEM)).isFalse()
+    }
+
+    @Test
+    fun onUpdate_hsuAppManagementEnabled_includesSystemUser() = runBlocking {
+        ExtendedMockito.doReturn(true).`when` { Utils.isHsuAppManagementEnabled() }
+        ExtendedMockito.doReturn(true).`when` { UserManager.isHeadlessSystemUserMode() }
+        ExtendedMockito.doReturn(true).`when` { Utils.isHeadlessSystemUser(UserHandle.SYSTEM) }
+        `when`(userManager.userProfiles).thenReturn(listOf(userHandle))
+
+        UsersLiveData.update()
+
+        assertThat(UsersLiveData.getInitializedValue()).contains(UserHandle.SYSTEM)
+    }
+
+    @Test
+    fun isPermissionGroupUserSensitive_hsuUser_returnsFalse() = runBlocking {
+        ExtendedMockito.doReturn(true).`when` { Utils.isHsuAppManagementEnabled() }
+        ExtendedMockito.doReturn(true).`when` { Utils.isHeadlessSystemUser(UserHandle.SYSTEM) }
+
+        val isSensitive =
+            isPermissionGroupUserSensitive(
+                "pkg",
+                "group",
+                UserHandle.SYSTEM.identifier,
+                Mockito.mock(
+                    com.android.permissioncontroller.permission.data.repository.v31
+                            .PermissionRepository::class
+                        .java
+                ),
+                Mockito.mock(PackageRepository::class.java),
+            )
+
+        assertThat(isSensitive).isFalse()
+    }
+
+    @Test
     @Ignore("b/371061181")
     // This method under test initializes several SmartAsyncMediatorLiveData classes which run code
     // on GlobalScope which the unit test has no control over. This can lead to the code running
@@ -310,6 +421,32 @@ class HibernationPolicyTest {
 
             assertThat(isPackageHibernationExemptBySystem(pkgInfo, userHandle)).isTrue()
         }
+
+    @Test
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.TIRAMISU)
+    fun rescanAndPushDataToSafetyCenter_throwsIllegalArgumentException_doesNotCrash() {
+        val mockSafetyCenterManager = Mockito.mock(SafetyCenterManager::class.java)
+        `when`(context.getSystemService(SafetyCenterManager::class.java))
+            .thenReturn(mockSafetyCenterManager)
+        doThrow(IllegalArgumentException::class.java)
+            .`when`(mockSafetyCenterManager)
+            .setSafetySourceData(
+                eq(Constants.UNUSED_APPS_SAFETY_CENTER_SOURCE_ID),
+                any(), // Can be null or a SafetySourceData object depending on SharedPreferences
+                any(SafetyEvent::class.java),
+            )
+
+        val safetyEvent =
+            SafetyEvent.Builder(SafetyEvent.SAFETY_EVENT_TYPE_SOURCE_STATE_CHANGED).build()
+        rescanAndPushDataToSafetyCenter(context, 12345L, safetyEvent)
+
+        verify(mockSafetyCenterManager)
+            .setSafetySourceData(
+                eq(Constants.UNUSED_APPS_SAFETY_CENTER_SOURCE_ID),
+                any(),
+                any(SafetyEvent::class.java),
+            )
+    }
 
     private fun assertAdjustedTime(systemTimeSnapshot: Long, realtimeSnapshot: Long) {
         val newStartTimeOfUnusedAppTracking =

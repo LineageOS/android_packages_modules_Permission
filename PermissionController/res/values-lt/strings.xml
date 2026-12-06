@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Prieiga fone įgalinta pagal politiką"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Prieiga priekiniame plane įgalinta pagal politiką"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Valdo administratorius"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Naudotojo administratoriaus tvarkomi leidimai"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Prieigą fone išjungė administratorius"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Prieigą fone įgalino administratorius"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Prieigą priekiniame plane įgalino administratorius"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Privatumo inform. suvestinė"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Programos leidimai"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"DI padėjėjo veikla"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Duomenų žurnalai"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Atsisiųsti duomenų žurnalus ir suvestines"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Neįdiegta jokių DI padėjėjų"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Per pastarąsias dvidešimt keturias valandas nebuvo prieigų"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Per pastarąsias septynias dienas nebuvo prieigų"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Neleidžiama"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> „<xliff:g id="DEVICE_NAME">%2$s</xliff:g>“"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Peržiūrėti daugiau programų, galinčių pasiekti visus failus"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Peržiūrėti daugiau programų, galinčių tvarkyti kontaktus"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Leisti, kad programa veiktų&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kad programa veiktų, jai gali būti leidžiama pasiekti jūsų vietinį tinklą ir prisijungti tik prie įrenginių šiame tinkle.&lt;br&gt;&lt;br&gt;Programa negali prisijungti prie įrenginių naudodama „Bluetooth“ ir kitas technologijas, nebent leidžiate jai rasti visus netoliese esančius įrenginius ir prisijungti prie jų."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Leidžiama, kad programa veiktų&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kad programa veiktų, jai gali būti leidžiama pasiekti jūsų vietinį tinklą ir prisijungti tik prie įrenginių šiame tinkle.&lt;br&gt;&lt;br&gt;Programa negali prisijungti prie įrenginių naudodama „Bluetooth“ ir kitas technologijas, nebent leidžiate jai rasti visus netoliese esančius įrenginius ir prisijungti prie jų."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 diena}one{# diena}few{# dienos}many{# dienos}other{# dienų}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Programos, leidžiančios pasiekti internetą ir rodomas nuorodas, kurias paliečiate"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Nustatyti „<xliff:g id="APP_NAME">%1$s</xliff:g>“ kaip numatytąją naršyklės programą?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Nereikia jokių leidimų"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Numatytoji paieškos variklio programa"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Paieškos variklio programa"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Naudodami nurodytas programas galite ieškoti žiniatinklyje iš numatytosios paieškos juostos pagrindiniame ekrane.\n\nKitose programose gali būti naudojamas kitas paieškos variklis."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Naudoti „<xliff:g id="APP_NAME">%1$s</xliff:g>“ pagrindiniame ekrane?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Ši programa bus naudojama numatytojoje paieškos juostoje pagrindiniame ekrane"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Numatytoji telefono progr."</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Telefono programa"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Programos, leidžiančios atlikti ir priimti telefonų skambučius naudojant įrenginį"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Dabartinė numatytoji"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Daugiau neklausti"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Nustatyti numatytąja"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Ne dabar"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Mikrofonas naudojamas &lt;b&gt;vaizdo skambučio&lt;/b&gt; metu"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Fotoaparatas ir mikrofonas naudojami &lt;b&gt;vaizdo skambučio&lt;/b&gt; metu"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Fotoaparatas naudojamas &lt;b&gt;vaizdo skambučio&lt;/b&gt; metu"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Nėra"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Sistemos numatytoji programa)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Nėra programų"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Nėra įdiegtų programų šiai funkcijai"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Keisti"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Palikti dabartinę"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Kitos NFC paslaugos"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Aferistai gali bandyti perimti jūsų įrenginio valdymą, prašydami suteikti galimybę pasiekti programą."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Sukčiai dažnai prašo atlikti tokio tipo veiksmus vykstant pokalbiui telefonu. Jei nepatikimas asmuo prašo atlikti šį veiksmą, tai gali būti afera."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Programai prieiga nesuteikta:<xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Programa pateikė leidimo pasiekti neskelbtiną informaciją, dėl kurio gali kilti pavojus jūsų asmens ir finansinei informacijai, užklausą.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Gali būti, kad be šio apriboto leidimo programa neveiks tinkamai. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Sužinokite, kaip suteikti prieigą&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Programai nesuteikta prieiga kaip numatytojo šio vaidmens: <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Patikrinkite telefoną"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Nepavyksta pasiekti jūsų telefono"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Bandyti dar kartą?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Tarpininkai"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Tarpininkai, kurie gali pasiekti informaciją arba imtis veiksmų programose"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Tarpininkai"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Tvarkykite tarpininkų prieigą šiame įrenginyje"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Nėra pasiekiamų tarpininko programų"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Įdiekite tarpininko programą įrenginyje, kad įgalintumėte šią funkciją"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Programos prieiga"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Programos ir nustatymai, kuriuos šis tarpininkas gali pasiekti, kad gautų informacijos ir imtųsi veiksmų jūsų vardu"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"Nėra programų, skirtų prieigai prie „<xliff:g id="APP_NAME">%1$s</xliff:g>“"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"Sistema"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Programos"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Tarpininko prieiga"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Tarpininkai, galintys pasiekti informaciją ir atlikti veiksmus už jus šioje programoje"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Leidžiama"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Neleidžiama"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Nėra leidžiamos tarpininko prieigos"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Nėra atmestos tarpininko prieigos"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Nėra leidžiamos programos prieigos"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Nėra atmestos programos prieigos"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Prieiga prie programos"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Prieiga prie „<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>“"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"„<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>“ prieiga prie „<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>“"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Leisti"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Neleisti"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Įrenginio nustatymai"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Leisti programai „<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>“ būti „<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>“ tarpininku?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Šis tarpininkas galės pasiekti „<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>“, kad gautų informacijos ir imtųsi veiksmų jūsų vardu"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Leisti"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Neleisti"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Automatizavimas"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Skaitmeninio asistento programos gali sąveikauti su jūsų leidžiamomis programomis, kad padėtų atlikti užduotis"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Leidžiama viena programa}one{Leidžiama # programa}few{Leidžiamos # programos}many{Leidžiama # programos}other{Leidžiama # programų}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizavimas"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Kad padėtų jums atlikti užduotis, „<xliff:g id="APP_NAME">%1$s</xliff:g>“ gali sąveikauti su programomis, kurioms suteikėte leidimą, net fone."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Nustatykite „<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>“ kaip asistentą, kad galėtumėte naudoti ekrano automatizavimą"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Kai kurių tipų automatizavimas veikia tik su programa, kuri nustatyta kaip numatytasis skaitmeninis asistentas"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Asistento nustatymai"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Nėra programų, skirtų prieigai prie „<xliff:g id="APP_NAME">%1$s</xliff:g>“"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistema"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Programos"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatizavimas"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Pagelbiklių programos gali sąveikauti su programa „<xliff:g id="APP_NAME">%1$s</xliff:g>“, kad padėtų jums atlikti užduotis."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Kai kurių tipų automatizavimas gali būti prieinamas tik numatytajam skaitmeniniam asistentui."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Leidžiama"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Klausti kaskart"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Neleidžiama"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Numatytasis skaitmeninis asistentas"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Kiti skaitmeniniai asistentai"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Skaitmeniniai asistentai"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Neleidžiamos jokios programos"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Prieiga prie programos"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatizavimas"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Automatizavimo naudojimas programoje „<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>“"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Kad padėtų jums atlikti užduotis, programa „<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>“ gali sąveikauti su programa „<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>“, net fone."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Nustatykite „<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>“ kaip asistentą, kad galėtumėte naudoti ekrano automatizavimą"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Šie nustatymai bus taikomi, kai „<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>“ bus jūsų numatytasis skaitmeninis asistentas"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Pakeisti asistentą"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Leisti"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Klausti kaskart"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Neleisti"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Kaip tai veikia"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Kad padėtų jums atlikti užduotis, „<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>“ gali automatizuoti programą „<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>“ šiais būdais:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Ekrano automatizavimas"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Kai „<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>“ yra numatytasis pagelbiklis, „<xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>“ gali matyti programą „<xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>“ ir su ja sąveikauti, tarsi tai darytumėte jūs. Su „<xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>“ bendrinamas tik programos „<xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g>“ ekrano turinys."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Programos susiejimas („Android“ MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"Programa „<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>“ pateikia veiksmų rinkinį, kurį „<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>“ gali atlikti šioje programoje. Ekrano turinys su „<xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>“ nebendrinamas."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"„<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>“ ir kiti skaitmeniniai asistentai gali automatizuoti užduotis naudodami „<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>“ kitais būdais, kurie čia nerodomi"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizavimas"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Neleidžiama naudoti skaitmeninių asistentų}=1{Leidžiamas 1 skaitmeninis asistentas}one{Leidžiama # skaitmeninis asistentas}few{Leidžiami # skaitmeniniai asistentai}many{Leidžiama # skaitmeninio asistento}other{Leidžiama # skaitmeninių asistentų}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Leisti programai &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatizuoti &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Kad padėtų jums atlikti užduotis, „<xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g>“ gali sąveikauti su programa „<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>“, net fone.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g>„<xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g>“ gali automatizuoti programas ir būdais, kuriems šis leidimas netaikomas."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Leisti"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Tik šį kartą"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Neleisti"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Leisti programai &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; naudoti ekrano ir programos duomenis?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Šis pagelbiklis galės pasiekti informaciją ir turinį iš ekrane atidarytos programos"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Leisti"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Ekrano ir programos duomenų naudojimas"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Leisti pagelbikliui pasiekti informaciją ir turinį iš ekrane atidarytos programos"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Leisti „<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>“ pasiekti informaciją ir turinį iš ekrane atidarytos programos"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Naudoti Proaktyvią pagalbą"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Jūsų pagelbiklis gali naudoti Proaktyvią pagalbą, kad tinkamu laiku parodytų suasmenintus pasiūlymus"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"„<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>“ gali naudoti Proaktyvią pagalbą, kad tinkamu laiku parodytų suasmenintus pasiūlymus"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Leisti"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Neleisti"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Leisti &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; pasiekti tikslią vietovę, kai nuspręsite ją bendrinti?"</string>

@@ -57,6 +57,7 @@ import androidx.test.uiautomator.UiSelector
 import androidx.test.uiautomator.Until
 import com.android.compatibility.common.util.DisableAnimationRule
 import com.android.compatibility.common.util.FreezeRotationRule
+import com.android.compatibility.common.util.SystemUtil.callWithShellPermissionIdentity
 import com.android.compatibility.common.util.SystemUtil.runShellCommand
 import com.android.compatibility.common.util.SystemUtil.runShellCommandOrThrow
 import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
@@ -73,6 +74,7 @@ import org.junit.After
 import org.junit.Assert
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.fail
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Rule
@@ -316,7 +318,31 @@ abstract class BasePermissionTest {
         }
     }
 
+    /**
+     * WARNING: This method adopts and drops shell permission identity. Do not call this while
+     * holding shell permissions.
+     */
     protected fun uninstallPackage(packageName: String, requireSuccess: Boolean = true) {
+        val isInstalled = callWithShellPermissionIdentity {
+            try {
+                packageManager.getPackageInfo(
+                    packageName,
+                    PackageManager.MATCH_DIRECT_BOOT_AWARE or
+                        PackageManager.MATCH_DIRECT_BOOT_UNAWARE or
+                        PackageManager.MATCH_KNOWN_PACKAGES,
+                )
+                true
+            } catch (e: PackageManager.NameNotFoundException) {
+                false
+            }
+        }
+        if (!isInstalled) {
+            if (requireSuccess) {
+                fail("Package $packageName was not installed, but requireSuccess was true")
+            }
+            return
+        }
+
         val output = runShellCommand("pm uninstall $packageName").trim()
         if (requireSuccess) {
             assertEquals("Success", output)
@@ -362,7 +388,12 @@ abstract class BasePermissionTest {
     }
 
     protected fun click(selector: BySelector, timeoutMillis: Long = 20_000) {
-        waitFindObject(selector, timeoutMillis).click()
+        try {
+            waitFindObject(selector, timeoutMillis).click()
+        } catch (e: StaleObjectException) {
+            Log.w(TAG, "Got StaleObjectException during click, retrying once...", e)
+            waitFindObject(selector, timeoutMillis).click()
+        }
     }
 
     protected fun clickAndWaitForWindowTransition(
@@ -388,14 +419,19 @@ abstract class BasePermissionTest {
     }
 
     protected fun findView(selector: BySelector, timeoutMs: Long, expected: Boolean) {
-        val exception =
-            try {
-                waitFindObject(selector, timeoutMs)
-                null
-            } catch (e: Exception) {
-                e
-            }
-        Assert.assertTrue("Expected to find view: $expected", (exception == null) == expected)
+        if (expected) {
+            val exception =
+                try {
+                    waitFindObject(selector, timeoutMs)
+                    null
+                } catch (e: Exception) {
+                    e
+                }
+            Assert.assertTrue("Expected to find view: true", exception == null)
+        } else {
+            val found = uiDevice.wait(Until.hasObject(selector), timeoutMs) ?: false
+            Assert.assertFalse("Expected not to find view: $selector", found)
+        }
     }
 
     protected fun findView(selector: BySelector, expected: Boolean) {
@@ -442,6 +478,7 @@ abstract class BasePermissionTest {
             foundObject =
                 scrollableObject.scrollUntil(Direction.DOWN, Until.findObject(By.text(text)))
         } else {
+            // 1. Primary Path: Fast standard full-viewport swipe
             val scrollable =
                 UiScrollable(UiSelector().scrollable(true)).apply {
                     this.maxSearchSwipes = maxSearchSwipes
@@ -451,17 +488,58 @@ abstract class BasePermissionTest {
                 uiDevice.findObject(
                     By.text(text).pkg(context.packageManager.permissionControllerPackageName)
                 )
+
+            // 2. Recovery Fallback: Triggered ONLY when full-viewport swipe overshoots and misses
+            // the target
+            if (foundObject == null) {
+                scrollable.scrollToBeginning(maxSearchSwipes)
+                val scrollableObject =
+                    uiDevice.findObject(
+                        By.scrollable(true)
+                            .pkg(context.packageManager.permissionControllerPackageName)
+                    )
+                foundObject =
+                    scrollableObject?.scrollUntil(Direction.DOWN, Until.findObject(By.text(text)))
+            }
         }
         Assert.assertNotNull("View not found after scrolling", foundObject)
         return foundObject
     }
 
     protected fun pressBack() {
-        runShellCommandOrThrow("input -d $displayId keyevent ${KeyEvent.KEYCODE_BACK}")
+        if (SdkLevel.isAtLeastU()) {
+            injectKeySync(KeyEvent.KEYCODE_BACK)
+        } else {
+            runShellCommandOrThrow("input -d $displayId keyevent ${KeyEvent.KEYCODE_BACK}")
+            if (SdkLevel.isAtLeastT()) {
+                uiAutomation.syncInputTransactions()
+            }
+        }
     }
 
     protected fun pressHome() {
-        runShellCommandOrThrow("input -d $displayId keyevent ${KeyEvent.KEYCODE_HOME}")
+        if (SdkLevel.isAtLeastU()) {
+            injectKeySync(KeyEvent.KEYCODE_HOME)
+        } else {
+            runShellCommandOrThrow("input -d $displayId keyevent ${KeyEvent.KEYCODE_HOME}")
+            if (SdkLevel.isAtLeastT()) {
+                uiAutomation.syncInputTransactions()
+            }
+        }
+    }
+
+    private fun injectKeySync(keyCode: Int) {
+        val now = SystemClock.uptimeMillis()
+        val downEvent =
+            KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0).apply {
+                displayId = BasePermissionTest.displayId
+            }
+        val upEvent =
+            KeyEvent(now, SystemClock.uptimeMillis(), KeyEvent.ACTION_UP, keyCode, 0).apply {
+                displayId = BasePermissionTest.displayId
+            }
+        uiAutomation.injectInputEvent(downEvent, true /* sync */)
+        uiAutomation.injectInputEvent(upEvent, true /* sync */)
     }
 
     protected fun pressDPadDown() {

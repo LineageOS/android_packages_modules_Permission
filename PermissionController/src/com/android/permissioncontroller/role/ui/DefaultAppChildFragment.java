@@ -16,12 +16,13 @@
 
 package com.android.permissioncontroller.role.ui;
 
+import static com.android.permissioncontroller.PermissionControllerStatsLog.DEFAULT_APP_SETTINGS_VIEWED;
 import static com.android.permissioncontroller.PermissionControllerStatsLog.DEFAULT_ASSISTANT_SETTINGS_READ_SCREEN_CONTEXT_TOGGLE_ACTION_REPORTED;
 import static com.android.permissioncontroller.PermissionControllerStatsLog.ROLE_SETTINGS_FRAGMENT_ACTION_REPORTED;
-import static com.android.permissioncontroller.PermissionControllerStatsLog.DEFAULT_APP_SETTINGS_VIEWED;
 
 import android.app.Activity;
 import android.app.role.RoleManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
@@ -30,9 +31,9 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Process;
 import android.os.UserHandle;
+import android.service.personalcontext.Flags;
 import android.util.ArrayMap;
 
-import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
@@ -44,11 +45,9 @@ import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceManager;
 import androidx.preference.PreferenceScreen;
-import androidx.preference.SwitchPreferenceCompat;
 import androidx.preference.TwoStatePreference;
 
 import com.android.modules.utils.build.SdkLevel;
-import com.android.permission.flags.Flags;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.permission.utils.Utils;
@@ -56,6 +55,7 @@ import com.android.permissioncontroller.role.ui.behavior.ConfirmationDialogInfo;
 import com.android.permissioncontroller.role.utils.PackageUtils;
 import com.android.permissioncontroller.role.utils.RoleUiBehaviorUtils;
 import com.android.permissioncontroller.role.utils.SettingsCompat;
+import com.android.role.controller.compat.BuildCompat;
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.Roles;
 import com.android.settingslib.utils.applications.AppUtils;
@@ -76,6 +76,8 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         implements DefaultAppConfirmationDialogFragment.Listener,
         Preference.OnPreferenceClickListener {
 
+    private static final String PREFERENCE_KEY_EMPTY = DefaultAppChildFragment.class.getName()
+            + ".preference.EMPTY";
     private static final String PREFERENCE_KEY_RECOMMENDED_CATEGORY =
             DefaultAppChildFragment.class.getName() + ".preference.RECOMMENDED_CATEGORY";
     private static final String PREFERENCE_KEY_RECOMMENDED_DESCRIPTION =
@@ -90,8 +92,10 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             + ".preference.DESCRIPTION";
     private static final String PREFERENCE_KEY_OTHER_NFC_SERVICES =
             DefaultAppChildFragment.class.getName() + ".preference.OTHER_NFC_SERVICES";
-    private static final String PREFERENCE_KEY_READ_SCREEN_CONTEXT_SETTING =
-            DefaultAppChildFragment.class.getName() + ".preference.READ_SCREEN_CONTEXT_SETTING";
+    private static final String PREFERENCE_KEY_READ_SCREEN_CONTEXT_ENABLED =
+            DefaultAppChildFragment.class.getName() + ".preference.READ_SCREEN_CONTEXT_ENABLED";
+    private static final String PREFERENCE_KEY_PERSONAL_CONTEXT_ENABLED =
+            DefaultAppChildFragment.class.getName() + ".preference.PERSONAL_CONTEXT_ENABLED";
     private static final String PREFERENCE_EXTRA_PACKAGE_NAME =
             DefaultAppChildFragment.class.getName() + ".extra.PACKAGE_NAME";
     private static final String PREFERENCE_EXTRA_UID = DefaultAppChildFragment.class.getName()
@@ -103,6 +107,8 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
     private String mRoleName;
     @NonNull
     private UserHandle mUser;
+    @Nullable
+    private String mRequestingPackageName;
 
     @NonNull
     private Role mRole;
@@ -123,10 +129,29 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
     @NonNull
     public static DefaultAppChildFragment newInstance(@NonNull String roleName,
             @NonNull UserHandle user) {
+        return newInstance(roleName, user, null);
+    }
+
+    /**
+     * Create a new instance of this fragment.
+     *
+     * @param roleName the name of the role for the default app
+     * @param user the user for the default app
+     * @param requestingPackageName the package name of the application requesting the role
+     *
+     * @return a new instance of this fragment
+     */
+    @NonNull
+    public static DefaultAppChildFragment newInstance(@NonNull String roleName,
+            @NonNull UserHandle user, @Nullable String requestingPackageName) {
         DefaultAppChildFragment fragment = new DefaultAppChildFragment();
         Bundle arguments = new Bundle();
         arguments.putString(Intent.EXTRA_ROLE_NAME, roleName);
         arguments.putParcelable(Intent.EXTRA_USER, user);
+        if (requestingPackageName != null) {
+            arguments.putString(DefaultAppActivity.EXTRA_REQUESTING_PACKAGE_NAME,
+                    requestingPackageName);
+        }
         fragment.setArguments(arguments);
         return fragment;
     }
@@ -138,6 +163,8 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         Bundle arguments = getArguments();
         mRoleName = arguments.getString(Intent.EXTRA_ROLE_NAME);
         mUser = arguments.getParcelable(Intent.EXTRA_USER);
+        mRequestingPackageName = arguments.getString(
+                DefaultAppActivity.EXTRA_REQUESTING_PACKAGE_NAME);
 
         if (savedInstanceState != null) {
             mViewLogged = savedInstanceState.getBoolean(KEY_VIEW_LOGGED, false);
@@ -204,15 +231,13 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             preferenceScreen = preferenceManager.createPreferenceScreen(context);
             preferenceFragment.setPreferenceScreen(preferenceScreen);
         } else {
-            if (Flags.defaultAppsRecommendationEnabled()) {
-                oldRecommendedPreferenceCategory =
-                        preferenceScreen.findPreference(PREFERENCE_KEY_RECOMMENDED_CATEGORY);
-                clearPreferenceCategory(oldRecommendedPreferenceCategory, oldPreferences);
-                oldOthersPreferenceCategory =
-                        preferenceScreen.findPreference(PREFERENCE_KEY_OTHERS_CATEGORY);
-                clearPreferenceCategory(oldOthersPreferenceCategory, oldPreferences);
-            }
-            if (isAssistSettingsPrivacyImprovementsEnabled()) {
+            oldRecommendedPreferenceCategory =
+                    preferenceScreen.findPreference(PREFERENCE_KEY_RECOMMENDED_CATEGORY);
+            clearPreferenceCategory(oldRecommendedPreferenceCategory, oldPreferences);
+            oldOthersPreferenceCategory =
+                    preferenceScreen.findPreference(PREFERENCE_KEY_OTHERS_CATEGORY);
+            clearPreferenceCategory(oldOthersPreferenceCategory, oldPreferences);
+            if (SdkLevel.isAtLeastC()) {
                 oldSettingsPreferenceCategory =
                         preferenceScreen.findPreference(PREFERENCE_KEY_SETTINGS_CATEGORY);
                 clearPreferenceCategory(oldSettingsPreferenceCategory, oldPreferences);
@@ -220,39 +245,46 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             clearPreferences(preferenceScreen, oldPreferences);
         }
 
-        if (Flags.defaultAppsRecommendationEnabled() && !recommendedApplicationItems.isEmpty()) {
-            addApplicationPreferenceCategory(oldRecommendedPreferenceCategory, true,
-                    preferenceScreen, false, recommendedApplicationItems, oldPreferences, context);
-            if (mRole.shouldShowNone() || !otherApplicationItems.isEmpty()) {
-                boolean noneChecked = !(hasHolderApplication(recommendedApplicationItems)
-                        || hasHolderApplication(otherApplicationItems));
-                addApplicationPreferenceCategory(oldOthersPreferenceCategory, false,
-                        preferenceScreen, noneChecked, otherApplicationItems, oldPreferences,
-                        context);
-            }
+        if (recommendedApplicationItems.isEmpty() && otherApplicationItems.isEmpty()) {
+            addEmptyPreference(preferenceScreen, oldPreferences);
         } else {
-            boolean noneChecked = !hasHolderApplication(otherApplicationItems);
-            if (!isAssistSettingsPrivacyImprovementsEnabled()) {
-                addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences, context);
+            if (!recommendedApplicationItems.isEmpty()) {
+                addApplicationPreferenceCategory(oldRecommendedPreferenceCategory, true,
+                        preferenceScreen, false, recommendedApplicationItems, oldPreferences,
+                        context);
+                if (mRole.shouldShowNone() || !otherApplicationItems.isEmpty()) {
+                    boolean noneChecked = !(hasHolderApplication(recommendedApplicationItems)
+                            || hasHolderApplication(otherApplicationItems));
+                    addApplicationPreferenceCategory(oldOthersPreferenceCategory, false,
+                            preferenceScreen, noneChecked, otherApplicationItems, oldPreferences,
+                            context);
+                }
+            } else {
+                boolean noneChecked = !hasHolderApplication(otherApplicationItems);
+                if (!SdkLevel.isAtLeastC()) {
+                    addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences,
+                            context);
+                }
+                addApplicationPreferences(preferenceScreen, otherApplicationItems, oldPreferences,
+                        context);
+                if (SdkLevel.isAtLeastC()) {
+                    addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences,
+                            context);
+                }
             }
-            addApplicationPreferences(preferenceScreen, otherApplicationItems, oldPreferences,
-                    context);
-            if (isAssistSettingsPrivacyImprovementsEnabled()) {
-                addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences, context);
-            }
-        }
 
-        addNonPaymentNfcServicesPreference(preferenceScreen, oldPreferences, context);
-        if (isAssistSettingsPrivacyImprovementsEnabled()) {
-            RoleApplicationItem holderApplicationItem =
-                    getHolderApplication(recommendedApplicationItems);
-            if (holderApplicationItem == null) {
-                holderApplicationItem = getHolderApplication(otherApplicationItems);
+            addNonPaymentNfcServicesPreference(preferenceScreen, oldPreferences, context);
+            if (SdkLevel.isAtLeastC()) {
+                RoleApplicationItem holderApplicationItem =
+                        getHolderApplication(recommendedApplicationItems);
+                if (holderApplicationItem == null) {
+                    holderApplicationItem = getHolderApplication(otherApplicationItems);
+                }
+                addSettingsPreferenceCategory(oldSettingsPreferenceCategory, preferenceScreen,
+                        holderApplicationItem, oldPreferences, context);
             }
-            addSettingsPreferenceCategory(oldSettingsPreferenceCategory, preferenceScreen,
-                    holderApplicationItem, oldPreferences, context);
+            addDescriptionPreference(preferenceScreen, oldPreferences);
         }
-        addDescriptionPreference(preferenceScreen, oldPreferences);
 
         preferenceFragment.onPreferenceScreenChanged();
     }
@@ -278,6 +310,19 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         }
     }
 
+    private void addEmptyPreference(@NonNull PreferenceScreen preferenceScreen,
+            @NonNull ArrayMap<String, Preference> oldPreferences) {
+        Preference preference = oldPreferences.get(PREFERENCE_KEY_EMPTY);
+        if (preference == null) {
+            preference = requirePreferenceFragment().createEmptyPreference();
+            preference.setKey(PREFERENCE_KEY_EMPTY);
+            preference.setTitle(R.string.default_app_no_apps_installed);
+            preference.setPersistent(false);
+        }
+
+        preferenceScreen.addPreference(preference);
+    }
+
     private void addApplicationPreferenceCategory(
             @Nullable PreferenceCategory oldPreferenceCategory, boolean isRecommended,
             @NonNull PreferenceScreen preferenceScreen, boolean noneChecked,
@@ -295,12 +340,12 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         preferenceScreen.addPreference(preferenceCategory);
         if (isRecommended) {
             addRecommendedDescriptionPreference(preferenceCategory, oldPreferences, context);
-        } else if (!isAssistSettingsPrivacyImprovementsEnabled()) {
+        } else if (!SdkLevel.isAtLeastC()) {
             addNonePreferenceIfNeeded(preferenceCategory, noneChecked, oldPreferences, context);
         }
         addApplicationPreferences(preferenceCategory, applicationItems, oldPreferences, context);
-        if (!isRecommended && isAssistSettingsPrivacyImprovementsEnabled()) {
-            addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences, context);
+        if (!isRecommended && SdkLevel.isAtLeastC()) {
+            addNonePreferenceIfNeeded(preferenceCategory, noneChecked, oldPreferences, context);
         }
     }
 
@@ -349,7 +394,7 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             return;
         }
 
-        Drawable icon = isAssistSettingsPrivacyImprovementsEnabled() ? null
+        Drawable icon = SdkLevel.isAtLeastC() ? null
                 : AppCompatResources.getDrawable(context, R.drawable.ic_remove_circle);
         String title = getString(R.string.default_app_none);
         addApplicationPreference(preferenceGroup, PREFERENCE_KEY_NONE, icon, title, checked, null,
@@ -427,6 +472,11 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
                 if (packageName != null) {
                     mRole.onHolderSelectedAsUser(packageName, liveData.getLastUser(),
                             requireContext());
+                }
+                if (mRequestingPackageName != null) {
+                    int resultCode = Objects.equals(packageName, mRequestingPackageName)
+                            ? Activity.RESULT_OK : Activity.RESULT_CANCELED;
+                    requireActivity().setResult(resultCode);
                 }
                 liveData.resetState();
                 break;
@@ -512,24 +562,26 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         }
         preferenceScreen.addPreference(preferenceCategory);
 
-        addReadScreenContextSettingPreference(preferenceCategory, holderApplicationItem,
+        addReadScreenContextEnabledPreference(preferenceCategory, holderApplicationItem,
+                oldPreferences, context);
+        addPersonalContextEnabledPreference(preferenceCategory, holderApplicationItem,
                 oldPreferences, context);
     }
 
-    private void addReadScreenContextSettingPreference(@NonNull PreferenceGroup preferenceGroup,
+    private void addReadScreenContextEnabledPreference(@NonNull PreferenceGroup preferenceGroup,
             @Nullable RoleApplicationItem holderApplicationItem,
             @NonNull ArrayMap<String, Preference> oldPreferences, @NonNull Context context) {
-        if (!(isAssistSettingsPrivacyImprovementsEnabled()
+        if (!(SdkLevel.isAtLeastC()
                 && Objects.equals(mRoleName, RoleManager.ROLE_ASSISTANT))) {
             return;
         }
 
-        SwitchPreferenceCompat preference =
-                (SwitchPreferenceCompat) oldPreferences
-                        .get(PREFERENCE_KEY_READ_SCREEN_CONTEXT_SETTING);
+        TwoStatePreference preference =
+                (TwoStatePreference) oldPreferences
+                        .get(PREFERENCE_KEY_READ_SCREEN_CONTEXT_ENABLED);
         if (preference == null) {
-            preference = new SwitchPreferenceCompat(context);
-            preference.setKey(PREFERENCE_KEY_READ_SCREEN_CONTEXT_SETTING);
+            preference = requirePreferenceFragment().createTwoStatePreference();
+            preference.setKey(PREFERENCE_KEY_READ_SCREEN_CONTEXT_ENABLED);
             preference.setTitle(context.getString(
                     R.string.read_screen_context_setting_title));
             preference.setPersistent(false);
@@ -548,11 +600,11 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             preference.setSummary(context.getString(
                     R.string.read_screen_context_setting_description, appLabel));
             preference.setOnPreferenceClickListener(preference2 -> {
-                if (!isAssistSettingsPrivacyImprovementsEnabled()) {
+                if (!SdkLevel.isAtLeastC()) {
                     return true;
                 }
-                SwitchPreferenceCompat switchPreference = (SwitchPreferenceCompat) preference2;
-                boolean isChecked = switchPreference.isChecked();
+                TwoStatePreference twoStatePreference = (TwoStatePreference) preference2;
+                boolean isChecked = twoStatePreference.isChecked();
                 mViewModel.setReadScreenContextSettingEnabled(holderApplicationItem,
                         isChecked);
 
@@ -569,10 +621,69 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         preferenceGroup.addPreference(preference);
     }
 
-    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.CINNAMON_BUN)
-    private static boolean isAssistSettingsPrivacyImprovementsEnabled() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN
-                && android.permission.flags.Flags.assistSettingsPrivacyImprovementsEnabled();
+    private void addPersonalContextEnabledPreference(@NonNull PreferenceGroup preferenceGroup,
+            @Nullable RoleApplicationItem holderApplicationItem,
+            @NonNull ArrayMap<String, Preference> oldPreferences, @NonNull Context context) {
+        if (!(BuildCompat.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_2
+                && Flags.allowUnderstanderRegistration()
+                && Objects.equals(mRoleName, RoleManager.ROLE_ASSISTANT)
+                && context.getResources().getBoolean(
+                        R.bool.config_showAssistantPersonalContextSettings))) {
+            return;
+        }
+
+        TwoStatePreference preference =
+                (TwoStatePreference) oldPreferences
+                        .get(PREFERENCE_KEY_PERSONAL_CONTEXT_ENABLED);
+        if (preference == null) {
+            preference = requirePreferenceFragment().createTwoStatePreference();
+            preference.setKey(PREFERENCE_KEY_PERSONAL_CONTEXT_ENABLED);
+            preference.setTitle(context.getString(
+                    R.string.allow_personal_context_setting_title));
+            preference.setPersistent(false);
+        }
+
+        ComponentName understanderComponent = holderApplicationItem != null
+                ? holderApplicationItem.getUnderstanderComponentName() : null;
+        if (holderApplicationItem != null && understanderComponent != null) {
+            String appLabel = Utils.getFullAppLabel(
+                    holderApplicationItem.getApplicationInfo(), context);
+
+            preference.setEnabled(true);
+            preference.setSummary(context.getString(
+                    R.string.allow_personal_context_setting_description, appLabel));
+            preference.setChecked(holderApplicationItem.isUnderstanderComponentEnabled());
+
+            preference.setOnPreferenceChangeListener((pref, newValue) -> {
+                // Java annotations can't be applied to expressions, so we can't easily use
+                // @RequiresApi or even @SuppressLint for this.
+                if (BuildCompat.SDK_INT_FULL < Build.VERSION_CODES_FULL.CINNAMON_BUN_2) {
+                    return false;
+                }
+                boolean enabled = (Boolean) newValue;
+                if (enabled) {
+                    mViewModel.requestPersonalContextUnderstanderEnabled(understanderComponent);
+                } else {
+                    mViewModel.setPersonalContextUnderstanderEnabled(understanderComponent, false);
+                }
+                return false;
+            });
+        } else {
+            preference.setChecked(false);
+            preference.setEnabled(false);
+            if (holderApplicationItem != null) {
+                String appLabel = Utils.getFullAppLabel(
+                        holderApplicationItem.getApplicationInfo(), context);
+                preference.setSummary(context.getString(
+                        R.string.allow_personal_context_setting_description, appLabel));
+            } else {
+                preference.setSummary(context.getString(
+                        R.string.allow_personal_context_setting_default_description));
+            }
+            preference.setOnPreferenceChangeListener(null);
+        }
+
+        preferenceGroup.addPreference(preference);
     }
 
     private void addDescriptionPreference(@NonNull PreferenceScreen preferenceScreen,
@@ -606,6 +717,14 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         void setTitle(@NonNull CharSequence title);
 
         /**
+         * Create a new preference for the empty state.
+         *
+         * @return a new preference for the empty state
+         */
+        @NonNull
+        Preference createEmptyPreference();
+
+        /**
          * Create a new preference for an application.
          *
          * @return a new preference for an application
@@ -621,6 +740,14 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
          */
         @NonNull
         Preference createDescriptionPreference(boolean isFooter);
+
+        /**
+         * Create a new two-state preference.
+         *
+         * @return a new two-state preference
+         */
+        @NonNull
+        TwoStatePreference createTwoStatePreference();
 
         /**
          * Callback when changes have been made to the {@link PreferenceScreen} of the parent

@@ -698,13 +698,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
                 addFlags(FLAG_ACTIVITY_NEW_TASK or FLAG_ACTIVITY_CLEAR_TASK)
             }
         // Request the permissions
-        // The WindowManagerStateHelper#waitForValidState only supports S+
-        if (SdkLevel.isAtLeastS()) {
-            context.startActivity(intent)
-            waitForPermissionRequestActivity()
-        } else {
-            doAndWaitForWindowTransition { context.startActivity(intent) }
-        }
+        waitForTargetActivity(intent) { context.startActivity(intent) }
         // Perform the post-request action
         block()
     }
@@ -712,28 +706,23 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
     protected inline fun requestAppPermissions(
         vararg permissions: String?,
         askTwice: Boolean = false,
-        waitForWindowTransition: Boolean = !isWatch,
+        waitForWindowTransition: Boolean = !isWatch && !isTv,
         inNewTask: Boolean = false,
         crossinline block: () -> Unit,
     ): Instrumentation.ActivityResult {
         // Request the permissions
         lateinit var future: CompletableFuture<Instrumentation.ActivityResult>
-        // The WindowManagerStateHelper#waitForValidState only supports S+
-        if (SdkLevel.isAtLeastS()) {
+        val requestPermissionIntent = Intent(PackageManager.ACTION_REQUEST_PERMISSIONS)
+        waitForTargetActivity(requestPermissionIntent) {
             future =
                 startActivityForFuture(*permissions, askTwice = askTwice, inNewTask = inNewTask)
-            waitForPermissionRequestActivity()
-        } else {
-            doAndWaitForWindowTransition {
-                future = startActivityForFuture(*permissions, askTwice = askTwice)
-            }
         }
 
         // Notification permission prompt is shown first, so get it out of the way
         clickNotificationPermissionRequestAllowButtonIfAvailable()
         // Perform the post-request action
         if (waitForWindowTransition) {
-            doAndWaitForWindowTransition { block() }
+            waitForReturnToHostActivity { block() }
         } else {
             block()
         }
@@ -762,31 +751,12 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
             }
         )
 
-    /**
-     * This method waits for permission controller activity to be in a valid state, the timeout is 5
-     * seconds.
-     */
-    fun waitForPermissionRequestActivity() {
-        val requestPermissionIntent = Intent(PackageManager.ACTION_REQUEST_PERMISSIONS)
-        val componentName =
-            requestPermissionIntent.resolveActivity(context.packageManager)
-                ?: throw RuntimeException("Permission request is not handled by any activity.")
-        try {
-            windowManagerStateHelper.waitForValidState(componentName)
-        } catch (ex: Exception) {
-            // It doesn't mean a test would fail, it just meant that the test would proceed before
-            // waiting for permission request dialog. Permission request dialog should eventually
-            // come on the screen when ui-automator is trying to search for ui element.
-            Log.w(LOG_TAG, "Couldn't wait for permission request activity.", ex)
-        }
-    }
-
     protected inline fun requestAppPermissionsAndAssertResult(
         permissions: Array<out String?>,
         permissionAndExpectedGrantResults: Array<out Pair<String?, Boolean>>,
         askTwice: Boolean = false,
         inNewTask: Boolean = false,
-        waitForWindowTransition: Boolean = !isWatch,
+        waitForWindowTransition: Boolean = !isWatch && !isTv,
         crossinline block: () -> Unit,
     ) {
         var shouldWaitForWindowTransition = waitForWindowTransition
@@ -854,7 +824,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         vararg permissionAndExpectedGrantResults: Pair<String?, Boolean>,
         askTwice: Boolean = false,
         inNewTask: Boolean = false,
-        waitForWindowTransition: Boolean = !isWatch,
+        waitForWindowTransition: Boolean = !isWatch && !isTv,
         crossinline block: () -> Unit,
     ) {
         requestAppPermissionsAndAssertResult(
@@ -885,8 +855,40 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         }
     }
 
+    /**
+     * Performs an action and waits for the target activity to reach a valid (visible) state. Gated
+     * for T+ to use WMS-based polling, falls back to legacy transition wait on older platforms.
+     */
+    protected fun waitForTargetActivity(targetActivity: ComponentName, block: () -> Unit) {
+        if (SdkLevel.isAtLeastT()) {
+            block()
+            windowManagerStateHelper.waitForValidState(targetActivity)
+        } else {
+            doAndWaitForWindowTransition(block)
+        }
+    }
+
+    /**
+     * Performs an action and waits for the target activity (resolved from the intent) to reach a
+     * valid (visible) state.
+     */
+    protected fun waitForTargetActivity(intent: Intent, block: () -> Unit) {
+        val targetActivity = intent.resolveActivity(context.packageManager)
+        checkNotNull(targetActivity) { "Failed to resolve activity for intent: $intent" }
+        waitForTargetActivity(targetActivity, block)
+    }
+
+    /**
+     * Performs an action and waits for the test app's host activity to regain a valid (visible)
+     * state.
+     */
+    protected fun waitForReturnToHostActivity(block: () -> Unit) {
+        val testAppHostComponent = ComponentName(context, StartForFutureActivity::class.java)
+        waitForTargetActivity(testAppHostComponent, block)
+    }
+
     protected fun findPermissionRequestAllowButton(timeoutMillis: Long = 20000) {
-        if (isAutomotive || isWatch) {
+        if (isAutomotive || isWatch || isTv) {
             waitFindObject(
                 By.text(getPermissionControllerString(ALLOW_BUTTON_TEXT)).displayId(displayId),
                 timeoutMillis,
@@ -900,7 +902,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         timeoutMillis: Long = 20000,
         isHealthPermission: Boolean = false,
     ) {
-        if (isAutomotive || isWatch || isHealthPermission) {
+        if (isAutomotive || isWatch || isTv || isHealthPermission) {
             click(
                 By.text(getPermissionControllerString(ALLOW_BUTTON_TEXT)).displayId(displayId),
                 timeoutMillis,
@@ -932,7 +934,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
                     1000,
                 )
             if (notificationPermissionRequestVisible) {
-                if (isAutomotive) {
+                if (isAutomotive || isTv || isWatch) {
                     click(
                         By.text(getPermissionControllerString(ALLOW_BUTTON_TEXT))
                             .displayId(displayId)
@@ -985,7 +987,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
     }
 
     protected fun findPermissionRequestAllowForegroundButton(timeoutMillis: Long = 20000) {
-        if (isAutomotive || isWatch) {
+        if (isAutomotive || isWatch || isTv) {
             waitFindObject(
                 By.text(getPermissionControllerString(ALLOW_FOREGROUND_BUTTON_TEXT))
                     .displayId(displayId),
@@ -997,7 +999,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
     }
 
     protected fun clickPermissionRequestAllowForegroundButton(timeoutMillis: Long = 20_000) {
-        if (isAutomotive || isWatch) {
+        if (isAutomotive || isWatch || isTv) {
             click(
                 By.text(getPermissionControllerString(ALLOW_FOREGROUND_BUTTON_TEXT))
                     .displayId(displayId),
@@ -1052,7 +1054,8 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
             val text = node.text as Spanned
             val clickableSpan = text.getSpans(0, text.length, ClickableSpan::class.java)[0]
             // We could pass in null here in Java, but we need an instance in Kotlin.
-            doAndWaitForWindowTransition { clickableSpan.onClick(View(context)) }
+            val intent = Intent(Intent.ACTION_MANAGE_APP_PERMISSION)
+            waitForTargetActivity(intent) { clickableSpan.onClick(View(context)) }
         }
     }
 
@@ -1156,6 +1159,17 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         }
     }
 
+    protected fun clickPermissionRequestNoUpgradeButton() {
+        if (isAutomotive || isWatch) {
+            click(
+                By.text(getPermissionControllerString(NO_UPGRADE_AND_DONT_ASK_AGAIN_BUTTON_TEXT))
+                    .displayId(displayId)
+            )
+        } else {
+            click(By.res(NO_UPGRADE_BUTTON).displayId(displayId))
+        }
+    }
+
     protected fun clickPermissionRationaleContentInAppPermission() {
         clickAndWaitForWindowTransition(
             By.text(getPermissionControllerString(APP_PERMISSION_RATIONALE_SUBTITLE_TEXT))
@@ -1206,16 +1220,14 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
             {
                 try {
                     // Open the app details settings
-                    doAndWaitForWindowTransition {
-                        context.startActivity(
-                            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                                data = Uri.fromParts("package", APP_PACKAGE_NAME, null)
-                                addCategory(Intent.CATEGORY_DEFAULT)
-                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                            }
-                        )
-                    }
+                    val intent =
+                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                            data = Uri.fromParts("package", APP_PACKAGE_NAME, null)
+                            addCategory(Intent.CATEGORY_DEFAULT)
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        }
+                    waitForTargetActivity(intent) { context.startActivity(intent) }
                     if (isTv) {
                         pressDPadDown()
                         pressDPadDown()
@@ -1269,18 +1281,16 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
             }
             return
         }
-        doAndWaitForWindowTransition {
-            runWithShellPermissionIdentity {
-                context.startActivity(
-                    Intent(Intent.ACTION_MANAGE_APP_PERMISSION).apply {
-                        putExtra(Intent.EXTRA_PACKAGE_NAME, packageName)
-                        putExtra(Intent.EXTRA_PERMISSION_NAME, permission)
-                        putExtra(Intent.EXTRA_USER, Process.myUserHandle())
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                    }
-                )
+        val intent =
+            Intent(Intent.ACTION_MANAGE_APP_PERMISSION).apply {
+                putExtra(Intent.EXTRA_PACKAGE_NAME, packageName)
+                putExtra(Intent.EXTRA_PERMISSION_NAME, permission)
+                putExtra(Intent.EXTRA_USER, Process.myUserHandle())
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
             }
+        waitForTargetActivity(intent) {
+            runWithShellPermissionIdentity { context.startActivity(intent) }
         }
     }
 
@@ -1290,59 +1300,51 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
     @Suppress("DEPRECATION")
     protected fun startManageAppPermissionsActivity(
         packageName: String,
-        waitForWindowTransition: Boolean = !isWatch,
+        waitForWindowTransition: Boolean = !isWatch && !isTv,
     ) {
-        val action = {
-            runWithShellPermissionIdentity {
-                context.startActivity(
-                    Intent(Intent.ACTION_MANAGE_APP_PERMISSIONS).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                        putExtra(Intent.EXTRA_PACKAGE_NAME, packageName)
-                    }
-                )
+        val intent =
+            Intent(Intent.ACTION_MANAGE_APP_PERMISSIONS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                putExtra(Intent.EXTRA_PACKAGE_NAME, packageName)
             }
-        }
         if (waitForWindowTransition) {
-            doAndWaitForWindowTransition { action() }
+            waitForTargetActivity(intent) {
+                runWithShellPermissionIdentity { context.startActivity(intent) }
+            }
         } else {
-            action()
+            runWithShellPermissionIdentity { context.startActivity(intent) }
         }
     }
 
     @Suppress("DEPRECATION")
     protected fun startManagePermissionAppsActivity(
         groupName: String,
-        waitForWindowTransition: Boolean = !isWatch,
+        waitForWindowTransition: Boolean = !isWatch && !isTv,
     ) {
-        val action = {
-            runWithShellPermissionIdentity {
-                context.startActivity(
-                    Intent(Intent.ACTION_MANAGE_PERMISSION_APPS).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                        putExtra(Intent.EXTRA_PERMISSION_GROUP_NAME, groupName)
-                    }
-                )
+        val intent =
+            Intent(Intent.ACTION_MANAGE_PERMISSION_APPS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                putExtra(Intent.EXTRA_PERMISSION_GROUP_NAME, groupName)
             }
-        }
         if (waitForWindowTransition) {
-            doAndWaitForWindowTransition { action() }
+            waitForTargetActivity(intent) {
+                runWithShellPermissionIdentity { context.startActivity(intent) }
+            }
         } else {
-            action()
+            runWithShellPermissionIdentity { context.startActivity(intent) }
         }
     }
 
     /** Starts activity with intent [ACTION_REVIEW_APP_DATA_SHARING_UPDATES]. */
     fun startAppDataSharingUpdatesActivity() {
-        doAndWaitForWindowTransition {
-            runWithShellPermissionIdentity {
-                context.startActivity(
-                    Intent(ACTION_REVIEW_APP_DATA_SHARING_UPDATES).apply {
-                        addFlags(FLAG_ACTIVITY_NEW_TASK)
-                    }
-                )
+        val intent =
+            Intent(ACTION_REVIEW_APP_DATA_SHARING_UPDATES).apply {
+                addFlags(FLAG_ACTIVITY_NEW_TASK)
             }
+        waitForTargetActivity(intent) {
+            runWithShellPermissionIdentity { context.startActivity(intent) }
         }
     }
 
@@ -1374,18 +1376,16 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
                     clickPermissionControllerUi(By.text(permissionLabel).displayId(displayId))
                 }
             } else {
-                doAndWaitForWindowTransition {
-                    runWithShellPermissionIdentity {
-                        context.startActivity(
-                            Intent(Intent.ACTION_MANAGE_APP_PERMISSION).apply {
-                                putExtra(Intent.EXTRA_PACKAGE_NAME, APP_PACKAGE_NAME)
-                                putExtra(Intent.EXTRA_PERMISSION_NAME, permission)
-                                putExtra(Intent.EXTRA_USER, Process.myUserHandle())
-                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                            }
-                        )
+                val intent =
+                    Intent(Intent.ACTION_MANAGE_APP_PERMISSION).apply {
+                        putExtra(Intent.EXTRA_PACKAGE_NAME, APP_PACKAGE_NAME)
+                        putExtra(Intent.EXTRA_PERMISSION_NAME, permission)
+                        putExtra(Intent.EXTRA_USER, Process.myUserHandle())
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
                     }
+                waitForTargetActivity(intent) {
+                    runWithShellPermissionIdentity { context.startActivity(intent) }
                 }
             }
 
@@ -1617,6 +1617,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         if (scrollable.exists()) {
             try {
                 scrollable.flingToEnd(10)
+                waitForIdle()
             } catch (e: UiObjectNotFoundException) {
                 // flingToEnd() sometimes still fails despite waitForIdle() and the exists() check
                 // (b/246984354).
@@ -1701,7 +1702,9 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         }
     }
 
-    protected fun clickECMAlertDialogOKButton(waitForWindowTransition: Boolean = !isWatch) {
+    protected fun clickECMAlertDialogOKButton(
+        waitForWindowTransition: Boolean = !isWatch && !isTv
+    ) {
         var action = { click(By.res(ALERT_DIALOG_OK_BUTTON).displayId(displayId), TIMEOUT_MILLIS) }
         if (isWatch) {
             val okButtonText =

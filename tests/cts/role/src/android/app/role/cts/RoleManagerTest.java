@@ -943,6 +943,34 @@ public class RoleManagerTest {
         pressBack();
     }
 
+    // TODO: b/533427183. Use CINNAMON_BUN_2 for sdk version check.
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN, codeName = "CinnamonBun")
+    @Test
+    @RequiresFlagsEnabled(Flags.FLAG_SEARCH_ENGINE_ROLE_ENABLED)
+    public void openDefaultSearchEngineSettingsWithoutPermissionThenThrowsSecurityException() {
+        assertThrows(SecurityException.class, () -> sContext.startActivity(new Intent(
+                Settings.ACTION_DEFAULT_SEARCH_ENGINE_SETTINGS)
+                .addCategory(Intent.CATEGORY_DEFAULT)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)));
+    }
+
+    // TODO: b/533427183. Use CINNAMON_BUN_2 for sdk version check.
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN, codeName = "CinnamonBun")
+    @Test
+    @RequiresFlagsEnabled(Flags.FLAG_SEARCH_ENGINE_ROLE_ENABLED)
+    public void openDefaultSearchEngineSettingsThenHasDefaultSearchEngineSettings()
+            throws Exception {
+        assumeTrue(callWithShellPermissionIdentity(
+                () -> sRoleManager.isRoleAvailable(RoleManager.ROLE_SEARCH_ENGINE)));
+
+        runWithShellPermissionIdentity(() -> sContext.startActivity(new Intent(
+                Settings.ACTION_DEFAULT_SEARCH_ENGINE_SETTINGS)
+                .addCategory(Intent.CATEGORY_DEFAULT)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)));
+
+        pressBack();
+    }
+
     private void waitForEnhancedConfirmationRestrictedAppOpMode(@NonNull Context context,
             @NonNull String packageName, int expectedMode)
             throws PackageManager.NameNotFoundException {
@@ -1387,7 +1415,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotGetActiveUserForRoleWithoutPermission() throws Exception {
@@ -1395,7 +1422,6 @@ public class RoleManagerTest {
                 sRoleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVE_ROLE_NAME));
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotGetActiveUserForNonProfileGroupExclusiveRole() throws Exception {
@@ -1405,7 +1431,6 @@ public class RoleManagerTest {
                                 RoleManager.ROLE_SYSTEM_ACTIVITY_RECOGNIZER)));
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotSetActiveUserForRoleWithoutPermission() throws Exception {
@@ -1414,7 +1439,6 @@ public class RoleManagerTest {
                         Process.myUserHandle(), 0));
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotSetActiveUserForNonProfileGroupExclusiveRole() throws Exception {
@@ -1425,7 +1449,6 @@ public class RoleManagerTest {
                                 0)));
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void setAndGetActiveUserForRole() throws Exception {
@@ -1437,7 +1460,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotGetDefaultHoldersForTestNoPermissions() throws Exception {
@@ -1445,7 +1467,6 @@ public class RoleManagerTest {
                 sRoleManager.getDefaultHoldersForTest(PROFILE_GROUP_EXCLUSIVE_ROLE_NAME));
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotGetDefaultHoldersForTestEmptyRoleName() throws Exception {
@@ -1455,7 +1476,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotGetDefaultHoldersForTestNonTestRoleName() throws Exception {
@@ -1466,7 +1486,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotSetDefaultHoldersForTestNoPermissions() throws Exception {
@@ -1476,7 +1495,6 @@ public class RoleManagerTest {
                         testRoleHolders));
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotSetDefaultHoldersForTestEmptyRoleName() throws Exception {
@@ -1487,7 +1505,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotSetDefaultHoldersForTestNonTestRoleName() throws Exception {
@@ -1499,7 +1516,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotSetDefaultHoldersForTestNullPackageNames() throws Exception {
@@ -1510,7 +1526,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void setAndGetDefaultHolders() throws Exception {
@@ -1524,7 +1539,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void setAndGetDefaultHoldersNoRoleHolders() throws Exception {
@@ -1541,7 +1555,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotGetIsRoleVisibleForTestNoPermissions() throws Exception {
@@ -1549,7 +1562,6 @@ public class RoleManagerTest {
                 sRoleManager.isRoleVisibleForTest(PROFILE_GROUP_EXCLUSIVE_ROLE_NAME));
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotGetIsRoleVisibleForTestEmptyRoleName() throws Exception {
@@ -1559,7 +1571,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotGetIsRoleVisibleForTestNonTestRoleName() throws Exception {
@@ -1569,7 +1580,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotSetRoleVisibleForTestNoPermissions() throws Exception {
@@ -1577,7 +1587,6 @@ public class RoleManagerTest {
                 sRoleManager.setRoleVisibleForTest(PROFILE_GROUP_EXCLUSIVE_ROLE_NAME, false));
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotSetRoleVisibleForTestEmptyRoleName() throws Exception {
@@ -1587,7 +1596,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void cannotSetRoleVisibleForTestNonTestRoleName() throws Exception {
@@ -1598,7 +1606,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void setAndGetIsRoleVisibleForTestSetTrue() throws Exception {
@@ -1610,7 +1617,6 @@ public class RoleManagerTest {
         });
     }
 
-    @RequiresFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA, codeName = "Baklava")
     @Test
     public void setAndGetIsRoleVisibleForTestSetFalse() throws Exception {

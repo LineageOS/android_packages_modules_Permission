@@ -39,5 +39,7 @@
         <permission name="android.permission.OBSERVE_ROLE_HOLDERS"/>
         <permission name="android.permission.READ_LOCATION_BYPASS_ALLOWLIST" />
         <permission name="android.permission.MANAGE_SAFETY_CENTER" />
+        <permission name="android.permission.PERSONAL_CONTEXT_WRITE_SETTINGS" />
+        <permission name="android.permission.GET_REGISTERED_APP_STORE_INFO"/>
     </privapp-permissions>
 </permissions>

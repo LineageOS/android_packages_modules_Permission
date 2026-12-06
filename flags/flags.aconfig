@@ -55,14 +55,6 @@ flag {
     is_fixed_read_only: true
 }
 
-flag {
-    name: "enable_coarse_fine_location_prompt_for_aaos"
-    is_exported: true
-    namespace: "permissions"
-    description: "Feature flag to enable downgrading to coarse location on Automotive"
-    bug: "346369736"
-    is_fixed_read_only: true
-}
 
 flag {
     name: "odad_notifications_supported"
@@ -194,18 +186,8 @@ flag {
 }
 
 flag {
-    name: "migrate_to_new_safety_center_ui_features"
-    namespace: "safety_center"
-    description: "Migrates permission module functionality to better support latest Safety Center UI in the Settings app"
-    bug: "424092847"
-}
-
-flag {
-    name: "better_safety_center_source_tracking_on_refresh"
-    namespace: "safety_center"
-    description: "Calculates untracked sources based on internal data presence for refresh broadcasts"
-    bug: "465410831"
-    metadata {
-        purpose: PURPOSE_BUGFIX
-    }
+    name: "minimize_location_pregrant_enabled"
+    namespace: "privacy_infra_policy"
+    description: "This flag removes fine location pregrant for carrier apps"
+    bug: "494658671"
 }

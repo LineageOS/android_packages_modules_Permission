@@ -39,9 +39,12 @@ android_test {
         "flag-junit",
         "android.app.flags-aconfig",
         "android.permission.flags-aconfig-java-export",
+        "android.xr.flags-aconfig-java-export",
         "update_engine_exported_flags_java_lib",
         "appsearch_flags_java_exported_lib",
         "anomaly-detector-exported-aconfig-flags-lib",
+        "com_android_launcher3_flags_lib",
+        "npumanager_exported_aconfig_flags_lib",
     ],
     srcs: [
         "src/**/*.java",

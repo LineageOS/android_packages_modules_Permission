@@ -17,6 +17,7 @@
 package android.permission.cts
 
 import android.Manifest
+import android.app.AppInteractionManager
 import android.app.appfunctions.AppFunctionException
 import android.app.appfunctions.AppFunctionManager
 import android.app.appfunctions.ExecuteAppFunctionRequest
@@ -28,6 +29,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.CancellationSignal
 import android.os.OutcomeReceiver
+import android.permission.flags.Flags
 import android.platform.test.annotations.AppModeFull
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.CheckFlagsRule
@@ -99,6 +101,11 @@ class DeviceStateAppFunctionServiceTest {
         Assume.assumeFalse(isWatch)
 
         setAppFunctionAllowlist(permissionControllerPackageName)
+        setAppInteractionAccessGranted(
+            context.packageName,
+            permissionControllerPackageName,
+            true,
+        )
         appFunctionManager = context.getSystemService(AppFunctionManager::class.java)
         assertThat(appFunctionManager).isNotNull()
         installTestAppAndGrantPermission()
@@ -106,6 +113,11 @@ class DeviceStateAppFunctionServiceTest {
 
     @After
     fun tearDown() {
+        setAppInteractionAccessGranted(
+            context.packageName,
+            permissionControllerPackageName,
+            false,
+        )
         clearAppFunctionAllowlist()
         SystemUtil.runShellCommand("pm uninstall " + TEST_PACKAGE_NAME)
     }
@@ -314,6 +326,33 @@ class DeviceStateAppFunctionServiceTest {
         screenValidations.putIfAbsent("DefaultAppScreen", true)
     }
 
+    private fun setAppInteractionAccessGranted(
+        interactorPackage: String,
+        targetPackage: String,
+        isGranted: Boolean,
+    ) {
+        if (Build.VERSION.SDK_INT_FULL < Build.VERSION_CODES_FULL.CINNAMON_BUN_2) {
+            return
+        }
+        uiAutomation.adoptShellPermissionIdentity(
+            Manifest.permission.MANAGE_APP_INTERACTION_ACCESS
+        )
+        try {
+            val appInteractionManager =
+                checkNotNull(context.getSystemService(AppInteractionManager::class.java))
+            appInteractionManager.updateAccessFlags(
+                interactorPackage,
+                targetPackage,
+                AppInteractionManager.ACCESS_FLAG_USER_GRANTED or
+                    AppInteractionManager.ACCESS_FLAG_USER_REVOKED,
+                if (isGranted) AppInteractionManager.ACCESS_FLAG_USER_GRANTED
+                else AppInteractionManager.ACCESS_FLAG_USER_REVOKED,
+            )
+        } finally {
+            uiAutomation.dropShellPermissionIdentity()
+        }
+    }
+
     private fun setAppFunctionAllowlist(targetPackage: String) {
         val packageInfo =
             context.packageManager.getPackageInfo(
@@ -335,6 +374,9 @@ class DeviceStateAppFunctionServiceTest {
         val signedPackage = "${context.packageName}:$certificate"
 
         SystemUtil.runShellCommand("cmd app_function purge-allowlist-cache")
+        if (Flags.allowlistV2ChangesEnabled()) {
+            SystemUtil.runShellCommand("cmd app_function set-temporary-caller ${context.packageName}")
+        }
         SystemUtil.runShellCommand(
             buildString {
                 append("cmd allowlist add-package-multimap")
@@ -349,6 +391,9 @@ class DeviceStateAppFunctionServiceTest {
     }
 
     private fun clearAppFunctionAllowlist() {
+        if (Flags.allowlistV2ChangesEnabled()) {
+            SystemUtil.runShellCommand("cmd app_function clear-temporary-caller")
+        }
         SystemUtil.runShellCommand("cmd app_function purge-allowlist-cache")
         SystemUtil.runShellCommand(
             "cmd allowlist clear-shell-allowlist $APP_FUNCTION_ALLOWLIST_TYPE")

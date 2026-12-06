@@ -103,6 +103,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.text.BidiFormatter;
 import androidx.core.util.Preconditions;
 
@@ -430,6 +431,16 @@ public final class Utils {
                         .createContextAsUser(user, 0));
             }
             return Preconditions.checkNotNull(sUserContexts.get(user));
+        }
+    }
+
+    /**
+     * Clears the cached user contexts for testing purposes to prevent mock leakage.
+     */
+    @VisibleForTesting
+    public static void clearUserContextsForTests() {
+        synchronized (sLock) {
+            sUserContexts.clear();
         }
     }
 
@@ -1705,6 +1716,18 @@ public final class Utils {
     }
 
     /**
+     * Check whether a user is a headless system user.
+     *
+     * @param user the user to check
+     * @return whether the user is a headless system user
+     */
+    public static boolean isHeadlessSystemUser(@NonNull UserHandle user) {
+        return SdkLevel.isAtLeastS()
+                && UserManager.isHeadlessSystemUserMode()
+                && user.equals(UserHandle.SYSTEM);
+    }
+
+    /**
      * Get {@link PackageInfo} for this ComponentName.
      *
      * @param context The current Context
@@ -1793,5 +1816,33 @@ public final class Utils {
             }
         }
         return null;
+    }
+
+    /**
+     * Checks whether HSU App Management is enabled.
+     * This includes checking both the aconfig flag and a full SDK version check to ensure
+     * the feature does not run on platforms older than 26Q3 (even if the Mainline module updates).
+     */
+    public static boolean isHsuAppManagementEnabled() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
+                && Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_1
+                && com.android.permissioncontroller.flags.Flags
+                        .permissionSettingsHsuAppManagement();
+    }
+
+    /**
+     * Check whether the given user is HSU and the current user is non-admin under
+     * HSU App Management.
+     *
+     * @param context the context
+     * @param user the user handle of the app
+     * @return whether the user is HSU and the current user is non-admin
+     */
+    public static boolean isHsuAndNonAdminUser(@NonNull Context context, @NonNull UserHandle user) {
+        if (!isHsuAppManagementEnabled() || !isHeadlessSystemUser(user)) {
+            return false;
+        }
+        UserManager userManager = context.getSystemService(UserManager.class);
+        return userManager != null && !userManager.isAdminUser();
     }
 }

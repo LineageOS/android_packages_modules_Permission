@@ -27,6 +27,7 @@ import static java.util.Objects.requireNonNull;
 
 import android.annotation.CallbackExecutor;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -69,8 +70,6 @@ import java.util.concurrent.Executor;
  *   <li>Dependents on the state of Safety Center UI
  *   <li>Managers of Safety Center UI
  * </ul>
- *
- * @hide
  */
 @SystemService(Context.SAFETY_CENTER_SERVICE)
 @SystemApi
@@ -220,12 +219,19 @@ public final class SafetyCenterManager {
             "android.safetycenter.extra.SAFETY_SOURCES_GROUP_ID";
 
     /**
+     * Used as a {@code boolean} extra field in {@link Intent#ACTION_SAFETY_CENTER} intents to
+     * specify whether to lead to a Safety Center page with all active issues. If true, this will
+     * redirect to the appropriate Safety Center page.
+     */
+    @FlaggedApi(Flags.FLAG_SAFETY_CENTER_SHOW_ISSUES_API)
+    public static final String EXTRA_SHOW_ISSUES = "android.safetycenter.extra.SHOW_ISSUES";
+
+    /**
      * As the Safety Center API access has been opened up more widely, this change restricts access
      * to deprecated data builder constructors (e.g. for {@link SafetyCenterEntry} which lack the
      * information that's required to show the data in the UI.
-     *
-     * @hide
      */
+    @Hide
     @ChangeId
     @EnabledSince(targetSdkVersion = VERSION_CODES.CINNAMON_BUN)
     public static final long RESTRICT_DEPRECATED_DATA_BUILDER_CONSTRUCTORS = 424093067L;
@@ -255,9 +261,8 @@ public final class SafetyCenterManager {
     /**
      * All possible types of data refresh requests in broadcasts with intent action {@link
      * #ACTION_REFRESH_SAFETY_SOURCES}.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             prefix = {"EXTRA_REFRESH_REQUEST_TYPE_"},
             value = {
@@ -291,9 +296,8 @@ public final class SafetyCenterManager {
 
     /**
      * The reason for requesting a refresh of {@link SafetySourceData} from safety sources.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             prefix = {"REFRESH_REASON_"},
             value = {
@@ -341,8 +345,8 @@ public final class SafetyCenterManager {
      *
      * @param context the {@link Context}
      * @param service the {@link ISafetyCenterManager} service
-     * @hide
      */
+    @Hide
     public SafetyCenterManager(@NonNull Context context, @NonNull ISafetyCenterManager service) {
         this.mContext = context;
         this.mService = service;

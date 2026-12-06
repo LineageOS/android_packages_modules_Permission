@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Toegang op de achtergrond aangezet op basis van beleid"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Toegang op de voorgrond aangezet op basis van beleid"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Ingesteld door beheerder"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Rechten beheerd door een beheerder"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Achtergrondtoegang ingetrokken door beheerder"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Achtergrondtoegang aangezet door beheerder"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Voorgrondtoegang aangezet door beheerder"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Privacydashboard"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"App-rechten"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI-assistentactiviteit"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Gegevenslogboeken"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Gegevenslogboeken en -overzichten downloaden"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Geen AI-assistenten geïnstalleerd"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Geen toegang in de afgelopen 24 uur"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Geen toegang in de afgelopen 7 dagen"</string>
@@ -224,7 +228,7 @@
     <string name="app_permission_info_button" msgid="8973692370208562556">"Informatie"</string>
     <string name="app_permission_settings_button" msgid="4582916817451973752">"Instellingen"</string>
     <string name="assistant_mic_label" msgid="1011432357152323896">"Gebruik van Assistent-microfoon tonen"</string>
-    <string name="unused_apps_category_title" msgid="2988455616845243901">"Niet-gebruikte app-instellingen"</string>
+    <string name="unused_apps_category_title" msgid="2988455616845243901">"Instellingen voor niet-gebruikte apps"</string>
     <string name="auto_revoke_label" msgid="5068393642936571656">"Rechten intrekken als app niet wordt gebruikt"</string>
     <string name="unused_apps_label" msgid="2595428768404901064">"Rechten intrekken en ruimte vrijmaken"</string>
     <string name="unused_apps_label_v2" msgid="7058776770056517980">"Onderbreken indien niet gebruikt"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Niet toegestaan"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> in <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Bekijk meer apps die toegang tot alle bestanden hebben"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Bekijk meer apps die contacten kunnen beheren"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Toestaan om de app te laten werken&lt;/b&gt;&lt;br&gt;&lt;br&gt;Als een app moet blijven werken, kan deze alleen in dit netwerk toegang krijgen tot je lokale netwerk en verbinding maken met apparaten.&lt;br&gt;&lt;br&gt;De app kan geen verbinding maken met apparaten via bluetooth en andere technologieën, tenzij je de app toestaat alle apparaten in de buurt te vinden en ermee verbinding te maken."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Toegestaan om de app te laten werken&lt;/b&gt;&lt;br&gt;&lt;br&gt;Als een app moet blijven werken, kan deze alleen in dit netwerk toegang krijgen tot je lokale netwerk en verbinding maken met apparaten.&lt;br&gt;&lt;br&gt;De app kan geen verbinding maken met apparaten via bluetooth en andere technologieën, tenzij je de app toestaat alle apparaten in de buurt te vinden en ermee verbinding te maken."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 dag}other{# dagen}}"</string>
@@ -377,7 +382,7 @@
     <string name="accessibility_service_dialog_title_multiple" msgid="5527879210683548175">"<xliff:g id="NUM_SERVICES">%s</xliff:g> toegankelijkheidsapps hebben volledige toegang tot je apparaat"</string>
     <string name="accessibility_service_dialog_bottom_text_single" msgid="1128666197822205958">"<xliff:g id="SERVICE_NAME">%s</xliff:g> kan je scherm, acties en invoer bekijken, acties uitvoeren en de weergave beheren."</string>
     <string name="accessibility_service_dialog_bottom_text_multiple" msgid="7009848932395519852">"Deze apps kunnen je scherm, acties en invoer bekijken, acties uitvoeren en de weergave beheren."</string>
-    <string name="role_assistant_label" msgid="4727586018198208128">"Standaard digitale-assistent-app"</string>
+    <string name="role_assistant_label" msgid="4727586018198208128">"Standaard digitale-assistent"</string>
     <string name="role_assistant_short_label" msgid="3369003713187703399">"Digitale-assistent-app"</string>
     <string name="role_assistant_description" msgid="6622458130459922952">"Apps voor assistentie kunnen je helpen op basis van de informatie op het scherm dat je bekijkt. Bepaalde apps ondersteunen launcher- en spraakinvoerservices voor geïntegreerde ondersteuning."</string>
     <string name="role_assistant_recommended_title" msgid="2093873159106905257">"Aanbevolen door <xliff:g id="OEM_NAME">%s</xliff:g>"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Apps die toegang tot internet geven en de links tonen waarop je hebt getikt"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Wil je <xliff:g id="APP_NAME">%1$s</xliff:g> instellen als je standaard browser-app?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Geen rechten nodig"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Standaard zoekmachine-app"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Zoekmachine-app"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Met de vermelde apps kun je op internet zoeken via de standaard zoekbalk op je startscherm.\n\nJe andere apps gebruiken misschien een andere zoekmachine."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"<xliff:g id="APP_NAME">%1$s</xliff:g> gebruiken op je startscherm?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Deze app wordt gebruikt in de standaard zoekbalk op je startscherm"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Standaard telefoon-app"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Telefoon-app"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Apps waarmee je kunt bellen en gebeld worden op je apparaat"</string>
@@ -393,7 +403,7 @@
     <string name="role_dialer_request_description" msgid="6288839625724909320">"Deze app krijgt toegang tot Camera, Contacten, Microfoon, Telefoon en Sms"</string>
     <string name="role_dialer_search_keywords" msgid="3324448983559188087">"kiezer"</string>
     <string name="role_sms_label" msgid="8456999857547686640">"Standaard sms-app"</string>
-    <string name="role_sms_short_label" msgid="4371444488034692243">"Sms-app"</string>
+    <string name="role_sms_short_label" msgid="4371444488034692243">"sms-app"</string>
     <string name="role_sms_description" msgid="3424020199148153513">"Apps waarmee je met je telefoonnummer onder andere korte tekstberichten, foto\'s en video\'s kunt sturen en ontvangen"</string>
     <string name="role_sms_request_title" msgid="7953552109601185602">"Wil je <xliff:g id="APP_NAME">%1$s</xliff:g> instellen als je standaard sms-app?"</string>
     <string name="role_sms_request_description" msgid="2691004766132144886">"Deze app krijgt toegang tot Camera, Contacten, Bestanden en media, Microfoon, Telefoon en Sms"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Huidige standaard-app"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Niet meer vragen"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Standaard instellen"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Niet nu"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Microfoon wordt gebruikt in &lt;b&gt;telefoongesprek&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Camera en microfoon worden gebruikt in &lt;b&gt;videogesprek&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Camera wordt gebruikt in &lt;b&gt;videogesprek&lt;/b&gt;"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Geen"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Systeem­stan­daard)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Geen apps"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Geen apps geïnstalleerd voor deze functie"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Wijzigen"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Huidige behouden"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Andere NFC-services"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Scammers kunnen proberen de controle over je apparaat over te nemen door je te vragen toegankelijkheidstoegang voor een app toe te staan."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Scammers vragen vaak om dit soort acties tijdens telefoongesprekken. Als iemand die je niet vertrouwt je aanspoort om deze actie uit te voeren, kan dit een scam zijn."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"App heeft geen toegang gekregen tot <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"De app heeft toegang gevraagd tot een gevoelig recht, waardoor je persoonlijke en financiële informatie risico kunnen lopen.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Het is mogelijk dat de app niet goed werkt zonder dit beperkte recht. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Meer informatie over hoe je toegang geeft&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"App heeft geen toegang gekregen om de standaard <xliff:g id="ROLE_NAME">%1$s</xliff:g> te worden"</string>
@@ -730,42 +744,61 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Check je telefoon"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Kan je telefoon niet bereiken"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Opnieuw proberen?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Agents"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Agents die toegang hebben tot informatie of acties kunnen uitvoeren in apps"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Agents"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Toegang voor agents op dit apparaat beheren"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Geen agent-apps beschikbaar"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Installeer een agent-app op je apparaat om deze functie aan te zetten"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"App-toegang"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Apps en instellingen waartoe deze agent toegang heeft om informatie te krijgen en acties voor je uit te voeren"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"Er zijn geen apps beschikbaar voor toegang tot <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"Systeem"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Apps"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Toegang voor agent"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Agents die toegang hebben tot informatie en acties voor je kunnen uitvoeren in deze app"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Toegestaan"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Niet toegestaan"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Geen toegang voor agents toegestaan"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Geen toegang voor agents geweigerd"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Geen toegang voor apps toegestaan"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Geen toegang voor apps geweigerd"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Toegang tot app"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Toegang tot <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> toegang tot <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Toestaan"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Niet toestaan"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Apparaatinstellingen"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Toestaan dat <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> een agent wordt voor <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"De agent krijgt toegang tot <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> om informatie op te halen en acties voor je uit te voeren"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Toestaan"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Niet toestaan"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Automatisering"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Apps voor digitale assistenten kunnen interactie hebben met apps die je toestaat om je te helpen taken uit te voeren"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 app toegestaan}other{# apps toegestaan}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatisering"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"<xliff:g id="APP_NAME">%1$s</xliff:g> kan interactie hebben met de apps die je hebt toegestaan, zelfs op de achtergrond, om je te helpen taken uit te voeren."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Stel <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> in als je assistent om schermautomatisering te gebruiken"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Sommige typen automatisering werken alleen met de app die is ingesteld als je standaard digitale assistent"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Instellingen voor de Assistent"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Er zijn geen apps beschikbaar voor toegang tot <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Systeem"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apps"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatisering"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Assistent-apps kunnen interactie hebben met <xliff:g id="APP_NAME">%1$s</xliff:g> om je te helpen taken uit te voeren."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Sommige typen automatisering zijn misschien beperkt tot je standaard digitale assistent."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Toegestaan"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Altijd vragen"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Niet toegestaan"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Standaard digitale assistent"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Andere digitale assistenten"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Digitale assistenten"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Geen apps toegestaan"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Toegang tot app"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatisering"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Automatisering gebruiken in <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> kan interactie hebben met <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, zelfs op de achtergrond, om je te helpen taken uit te voeren."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Stel <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> in als je assistent om schermautomatisering te gebruiken"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Deze instellingen worden toegepast als <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> je standaard digitale assistent is"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Assistent wijzigen"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Toestaan"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Altijd vragen"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Niet toestaan"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Hoe het werkt"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Om je te helpen taken uit te voeren, kan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> automatiseren met:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Schermautomatisering"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Als <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> je standaardassistent is, kan <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> zien en er interactie mee hebben alsof je het zelf doet. Alleen de schermcontent van <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> wordt gedeeld met <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"App-verbinding (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> biedt een set acties die <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> mag uitvoeren in de app. Er wordt geen schermcontent gedeeld met <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> en andere digitale assistenten kunnen misschien taken automatiseren met <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> op andere manieren die hier niet worden getoond"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatisering"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Geen digitale assistenten toegestaan}=1{1 digitale assistent toegestaan}other{# digitale assistenten toegestaan}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; toestaan om &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; te automatiseren?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"<xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> kan interactie hebben met <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, zelfs op de achtergrond, om je te helpen taken uit te voeren.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> kan misschien apps automatiseren op manieren die niet worden beheerd door dit recht."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Toestaan"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Alleen deze keer"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Niet toestaan"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; toestaan om scherm- en app-gegevens te gebruiken?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Deze assistent krijgt toegang tot informatie en content van de app die op je scherm is geopend"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Toestaan"</string>
     <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"Niet toestaan"</string>
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Scherm- en app-gegevens gebruiken"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"De assistent toegang geven tot informatie en content van de app die op je scherm is geopend"</string>
-    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> toegang geven tot informatie en content van de app die op je scherm is geopend"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Geef <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> toegang tot informatie en content van de app die op je scherm is geopend"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Proactieve ondersteuning gebruiken"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Je assistent kan Proactieve ondersteuning gebruiken om je gepersonaliseerde suggesties op het juiste moment te tonen"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> kan Proactieve ondersteuning gebruiken om je gepersonaliseerde suggesties op het juiste moment te tonen"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Toestaan"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Niet toestaan"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; toegang geven tot je exacte locatie als je ervoor kiest deze te delen?"</string>

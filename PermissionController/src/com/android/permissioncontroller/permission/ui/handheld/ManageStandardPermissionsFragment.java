@@ -23,9 +23,12 @@ import static com.android.permissioncontroller.PermissionControllerStatsLog.PERM
 import static com.android.permissioncontroller.PermissionControllerStatsLog.PERMISSION_MANAGER_PAGE_INTERACTION__ACTION__ADDITIONAL_PERMISSIONS_CLICKED;
 import static com.android.permissioncontroller.PermissionControllerStatsLog.PERMISSION_MANAGER_PAGE_INTERACTION__ACTION__STANDARD_PERMISSION_GROUP_CLICKED;
 import static com.android.permissioncontroller.PermissionControllerStatsLog.PERMISSION_MANAGER_PAGE_INTERACTION__ACTION__UNUSED_APPS_LEARN_MORE_CLICKED;
+import static com.android.permissioncontroller.PermissionControllerStatsLog.PERMISSION_MANAGER_PAGE_INTERACTION__ACTION__AUTOMATION_CLICKED;
 import static com.android.permissioncontroller.permission.ui.handheld.UtilsKt.pressBack;
 
+import android.app.AppInteractionManager;
 import android.app.Application;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
@@ -37,6 +40,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.modules.utils.build.SdkLevel;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
 import com.android.permissioncontroller.R;
+import com.android.permissioncontroller.appinteraction.AppInteractionUtil;
 import com.android.permissioncontroller.permission.data.PermGroupsPackagesUiInfoLiveData;
 import com.android.permissioncontroller.permission.ui.UnusedAppsFragment;
 import com.android.permissioncontroller.permission.ui.model.ManageStandardPermissionsViewModel;
@@ -48,6 +52,7 @@ import com.android.permissioncontroller.permission.utils.Utils;
  */
 public final class ManageStandardPermissionsFragment extends ManagePermissionsFragment {
     private static final String EXTRA_PREFS_KEY = "extra_prefs_key";
+    private static final String AUTOMATION_KEY = "automation_key";
     private static final String AUTO_REVOKE_KEY = "auto_revoke_key";
     private static final String LOG_TAG = ManageStandardPermissionsFragment.class.getSimpleName();
     private ManageStandardPermissionsViewModel mViewModel;
@@ -99,6 +104,10 @@ public final class ManageStandardPermissionsFragment extends ManagePermissionsFr
         mViewModel.getNumCustomPermGroups().observe(this, permNames -> updatePermissionsUi());
         mViewModel.getNumAutoRevoked().observe(this, show -> updatePermissionsUi());
         mViewModel.getNumUnusedStandardPermGroups().observe(this, show -> updatePermissionsUi());
+        if (AppInteractionUtil.isAppInteractionUiEnabled(getContext())) {
+            mViewModel.getAllowedInteractorsCountLiveData().observe(this,
+                    count -> updatePermissionsUi());
+        }
     }
 
     @Override
@@ -117,6 +126,7 @@ public final class ManageStandardPermissionsFragment extends ManagePermissionsFr
         }
         return super.onOptionsItemSelected(item);
     }
+
 
     @Override
     protected PreferenceScreen updatePermissionsUi() {
@@ -187,6 +197,46 @@ public final class ManageStandardPermissionsFragment extends ManagePermissionsFr
         }
 
         return screen;
+    }
+
+    @Override
+    protected void addExtraSortedPreferences(PreferenceScreen screen) {
+        if (AppInteractionUtil.isAppInteractionUiEnabled(getContext())) {
+            Preference automationPreference = screen.findPreference(AUTOMATION_KEY);
+
+            if (automationPreference == null) {
+                automationPreference = new FixedSizeIconPreference(getContext());
+                automationPreference.setKey(AUTOMATION_KEY);
+                automationPreference.setTitle(
+                        R.string.app_interaction_automation_permission_title);
+                automationPreference.setIcon(Utils.applyTint(getActivity(),
+                        R.drawable.ic_automation, android.R.attr.colorControlNormal));
+
+                Intent intent = new Intent(
+                        AppInteractionManager.ACTION_MANAGE_APP_INTERACTION_ACCESS);
+                intent.setPackage(requireContext().getPackageName());
+                automationPreference.setIntent(intent);
+                automationPreference.setOnPreferenceClickListener(preference -> {
+                    PermissionControllerStatsLog.write(
+                            PERMISSION_MANAGER_PAGE_INTERACTION,
+                            mSessionId,
+                            PERMISSION_MANAGER_PAGE_INTERACTION__ACTION__AUTOMATION_CLICKED,
+                            null
+                    );
+                    return false;
+                });
+                screen.addPreference(automationPreference);
+            }
+
+            if (mViewModel.getAllowedInteractorsCountLiveData().isInitialized()) {
+                Integer allowedCount = mViewModel.getAllowedInteractorsCountLiveData().getValue();
+                int count = allowedCount != null ? allowedCount : 0;
+                automationPreference.setSummary(StringUtils.getIcuPluralsString(getContext(),
+                        R.string.app_interaction_automation_permission_subtitle, count));
+            } else {
+                automationPreference.setSummary(" ");
+            }
+        }
     }
 
     private PermissionFooterPreference createAutoRevokeFooterPreferenceForSPlus() {

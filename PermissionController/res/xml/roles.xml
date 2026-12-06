@@ -105,6 +105,14 @@
             minSdkVersion="36" />
     </permission-set>
 
+    <!--
+      ~ The "exclusive" attribute is being deprecated and "exclusivity" should be used instead.
+      ~ However, we must preserve the "exclusive" attribute on all role definitions in this XML
+      ~ as it may still be read by older APEX modules running on older platform versions before
+      ~ "exclusivity" was introduced.
+      ~ This attribute can be fully removed only when we no longer support platform releases
+      ~ prior to the introduction of "exclusivity".
+      -->
     <role
         name="android.app.role.ASSISTANT"
         behavior="AssistantRoleBehavior"
@@ -160,17 +168,19 @@
             <permission name="android.permission.EMBED_ANY_APP_IN_UNTRUSTED_MODE"
                 minSdkVersion="35" />
             <permission name="android.permission.SHOW_POWER_MENU"
-                featureFlag="android.app.Flags.statusbarApiShowPowerMenu" />
+                minSdkVersion="37" />
             <permission name="android.permission.MANAGE_ASSISTANT_AUDIO"
-                featureFlag="android.media.audio.Flags.manageAssistantAudioPermission" />
+                minSdkVersion="37"
+                maxTargetSdkVersion="38" />
         </permissions>
         <app-op-permissions>
             <app-op-permission name="android.permission.SYSTEM_ALERT_WINDOW" />
+            <app-op-permission name="android.permission.MANAGE_ASSISTANT_AUDIO"
+                featureFlag="android.media.audio.Flags.manageAssistantAudioPermissionSpecial" />
         </app-op-permissions>
         <app-ops>
-            <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35" />
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -284,8 +294,7 @@
             <app-op name="android:run_in_background" maxTargetSdkVersion="25" mode="allowed" />
             <app-op name="android:run_any_in_background" mode="allowed" />
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
         <preferred-activities>
             <preferred-activity>
@@ -378,10 +387,8 @@
             <app-op name="android:run_any_in_background" mode="allowed" />
             <app-op name="android:read_device_identifiers" mode="allowed" />
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:write_restricted_messages" mode="allowed"
-                    featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                    featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:write_restricted_messages" mode="allowed" minSdkVersion="37" />
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
         <preferred-activities>
             <preferred-activity>
@@ -615,8 +622,7 @@
         </app-op-permissions>
         <app-ops>
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -652,11 +658,11 @@
             <permission name="android.permission.RECEIVE_SENSITIVE_NOTIFICATIONS" minSdkVersion="35"/>
             <permission name="android.permission.CAPTURE_SECURE_VIDEO_OUTPUT" minSdkVersion="35" />
             <permission name="android.permission.GET_INTENT_SENDER_INTENT" minSdkVersion="37" />
+            <permission name="android.permission.WIFI_ACCESS_COEX_UNSAFE_CHANNELS" minSdkVersion="37.1" />
         </permissions>
         <app-ops>
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -760,7 +766,7 @@
             <permission name="android.permission.MANAGE_DEVICE_POLICY_MTE"
                 minSdkVersion="36" />
             <permission name="android.permission.SHOW_POWER_MENU"
-                featureFlag="android.app.Flags.statusbarApiShowPowerMenu" />
+                minSdkVersion="37" />
             <permission name="android.permission.ACCESS_BIOMETRIC_SENSOR_STRENGTHS"
                 featureFlag="android.hardware.biometrics.Flags.getBiometricSensorStrengths" />
             <permission name="android.permission.DISCOVER_APP_FUNCTIONS"
@@ -772,8 +778,7 @@
         <app-ops>
             <app-op name="android:control_audio" mode="allowed" minSdkVersion="36"/>
             <app-op name="android:control_audio_partial" mode="allowed" minSdkVersion="36"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -1000,6 +1005,9 @@
             <permission name="android.permission.MANAGE_MUSIC_RECOGNITION" />
             <permission name="android.permission.OBSERVE_SENSOR_PRIVACY" />
             <permission name="android.permission.READ_PHONE_STATE" minSdkVersion="33" />
+            <permission
+                name="android.permission.ACCESS_COMPANION_MESSAGE_PCC"
+                featureFlag="android.companion.Flags.extendTrustedRoles" />
         </permissions>
     </role>
 
@@ -1341,8 +1349,7 @@
        </permissions>
         <app-ops>
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -1370,8 +1377,7 @@
        </app-op-permissions>
         <app-ops>
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -1388,6 +1394,10 @@
             <permission-set name="virtual_device" />
             <permission-set name="notifications"
                 featureFlag="android.companion.virtualdevice.flags.Flags.notificationsForDeviceStreaming" />
+            <permission name="android.permission.MANAGE_DISPLAYS"
+                featureFlag="com.android.window.flags.Flags.manageDisplaysRolePermission" />
+            <permission name="android.permission.CAPTURE_SECURE_VIDEO_OUTPUT"
+                featureFlag="android.permission.flags.Flags.grantSecureVideoOutputToNearbyStreaming" />
         </permissions>
     </role>
 
@@ -1455,6 +1465,8 @@
                 featureFlag="android.app.admin.flags.Flags.setApplicationRestrictionsCoexistence"/>
             <permission name="android.permission.MANAGE_SUPERVISION"
                 featureFlag="android.app.supervision.flags.Flags.enableSupervisionManagerPolicyApis" />
+            <permission name="android.permission.QUERY_APP_USAGE"
+                featureFlag="android.app.supervision.flags.Flags.enableSupervisionPackageUsageApis" />
         </permissions>
     </role>
 
@@ -1486,6 +1498,8 @@
             <permission name="android.permission.SUSPEND_APPS" />
             <permission name="android.permission.MANAGE_SUPERVISION"
                 featureFlag="android.app.supervision.flags.Flags.enableSupervisionManagerPolicyApis" />
+            <permission name="android.permission.QUERY_APP_USAGE"
+                featureFlag="android.app.supervision.flags.Flags.enableSupervisionPackageUsageApis" />
         </permissions>
     </role>
 
@@ -1556,6 +1570,7 @@
             <permission name="android.permission.QUERY_ADMIN_POLICY" />
             <permission name="android.permission.TRIGGER_LOST_MODE" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_APP_EXEMPTIONS" minSdkVersion="34" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_APP_RESTRICTIONS" minSdkVersion="34" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_ACCOUNT_MANAGEMENT" minSdkVersion="34" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_AIRPLANE_MODE" minSdkVersion="34" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_CAMERA" minSdkVersion="34" />
@@ -1607,14 +1622,47 @@
             <permission name="android.permission.MANAGE_DEVICE_POLICY_SMS" minSdkVersion="35" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_APP_FUNCTIONS"
                 featureFlag="android.app.appfunctions.flags.Flags.enableAppFunctionManager" />
-            <permission name="android.permission.MANAGE_DEFAULT_APPLICATIONS" minSdkVersion="36"
-                featureFlag="com.android.permission.flags.Flags.crossUserRoleEnabled" />
+            <permission name="android.permission.MANAGE_DEFAULT_APPLICATIONS" minSdkVersion="36" />
             <permission name="android.permission.COPY_ACCOUNTS"
                         featureFlag="android.permission.flags.Flags.devicePolicyManagementRoleSplitCreateManagedProfileEnabled" />
             <permission name="android.permission.REMOVE_ACCOUNTS"
                         featureFlag="android.permission.flags.Flags.devicePolicyManagementRoleSplitCreateManagedProfileEnabled" />
             <permission name="android.permission.ACCESS_BIOMETRIC_SENSOR_STRENGTHS"
                 featureFlag="android.hardware.biometrics.Flags.getBiometricSensorStrengths" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_CONTENT_SAFETY_APPS"
+                featureFlag="android.app.contentsafety.flags.Flags.contentRestrictionApi" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_ASSIST_CONTENT"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningAssistContent" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_CELLULAR_DATA_USAGE"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningCellularDataUsage" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_NETWORK_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningNetworkLoggingEnabled" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_ETHERNET"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningEthernetState" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_TETHERING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningTetheringSettings" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_DEVELOPER_OPTIONS"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningDeveloperOptions" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_USER_SECURITY_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_MANAGED_SUBSCRIPTIONS"
+                featureFlag="android.app.admin.flags.Flags.multiUserManagementReporting" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_DATA_LEAK_PREVENTION"
+                featureFlag="android.app.dataleakprevention.flags.Flags.enableDataLeakPrevention" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_TASK_CONTINUITY_HANDOFF"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningTaskContinuityHandoff" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_FIRST_USE_HINTS"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningFirstUseHints" />
         </permissions>
     </role>
 
@@ -1785,8 +1833,7 @@
             <permission name="android.permission.NET_TUNNELING" />
         </permissions>
         <app-ops>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -1851,18 +1898,12 @@
             <permission name="android.permission.ACCESS_BACKGROUND_LOCATION" />
             <permission name="android.permission.ACTIVITY_RECOGNITION" />
             <permission name="android.permission.health.READ_HEART_RATE" minSdkVersion="36"/>
-            <permission name="android.permission.health.READ_OXYGEN_SATURATION"
-                featureFlag="android.permission.flags.Flags.skinTempOxygenSaturationHealthServicesPregrantEnabled" />
-            <permission name="android.permission.health.READ_SKIN_TEMPERATURE"
-                featureFlag="android.permission.flags.Flags.skinTempOxygenSaturationHealthServicesPregrantEnabled" />
-            <permission name="android.permission.health.READ_BLOOD_PRESSURE"
-                featureFlag="android.permission.flags.Flags.granularHealthPermissionsPhaseTwoEnabled" />
-            <permission name="android.permission.health.READ_HEART_RATE_VARIABILITY"
-                featureFlag="android.permission.flags.Flags.granularHealthPermissionsPhaseTwoEnabled" />
-            <permission name="android.permission.health.READ_RESPIRATORY_RATE"
-                featureFlag="android.permission.flags.Flags.granularHealthPermissionsPhaseTwoEnabled" />
-            <permission name="android.permission.health.READ_VO2_MAX"
-                featureFlag="android.permission.flags.Flags.granularHealthPermissionsPhaseTwoEnabled" />
+            <permission name="android.permission.health.READ_OXYGEN_SATURATION" minSdkVersion="37" />
+            <permission name="android.permission.health.READ_SKIN_TEMPERATURE" minSdkVersion="37" />
+            <permission name="android.permission.health.READ_BLOOD_PRESSURE" minSdkVersion="37" />
+            <permission name="android.permission.health.READ_HEART_RATE_VARIABILITY" minSdkVersion="37" />
+            <permission name="android.permission.health.READ_RESPIRATORY_RATE" minSdkVersion="37" />
+            <permission name="android.permission.health.READ_VO2_MAX" minSdkVersion="37" />
             <permission name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" minSdkVersion="36"/>
         </permissions>
     </role>
@@ -1990,7 +2031,7 @@
         defaultHolders="config_systemDependencyInstaller"
         exclusive="true"
         exclusivity="user"
-        featureFlag="android.content.pm.Flags.sdkDependencyInstaller"
+        minSdkVersion="36"
         static="true"
         systemOnly="true"
         visible="false">
@@ -2018,7 +2059,6 @@
         exclusive="true"
         exclusivity="profileGroup"
         fallBackToDefaultHolder="true"
-        featureFlag="com.android.permission.flags.Flags.crossUserRoleEnabled"
         label="@string/role_for_testing_profile_group_exclusivity_label"
         minSdkVersion="36"
         requestable="true"
@@ -2135,18 +2175,20 @@
     </role>
 
     <!---
-      ~ A role for the content restriction apps.
+      ~ A role for the content safety apps.
     -->
     <role
-        name="android.app.role.CONTENT_RESTRICTION"
+        name="android.app.role.CONTENT_SAFETY"
+        behavior="v37r2.ContentSafetyRoleBehavior"
         featureFlag="android.permission.flags.Flags.contentRestrictionRoleEnabled"
         exclusive="false"
         exclusivity="none"
         visible="false">
         <required-components>
-            <service permission="android.permission.BIND_CONTENT_RESTRICTION_SERVICE">
+            <service permission="android.permission.BIND_CONTENT_SAFETY_SERVICE"
+                     privateComputeCore="true">
                 <intent-filter>
-                    <action name="android.app.action.CONTENT_RESTRICTION_SERVICE" />
+                    <action name="android.app.action.CONTENT_SAFETY_SERVICE" />
                 </intent-filter>
             </service>
         </required-components>
@@ -2166,16 +2208,94 @@
         featureFlag="android.app.admin.flags.Flags.multiUserManagementDeviceProvisioning"
         visible="false">
         <permissions>
+            <permission
+                name="android.permission.DEVICE_POWER"
+                featureFlag="android.app.admin.flags.Flags.multiUserManagementReporting" />
+            <permission
+                name="android.permission.MANAGE_AFFILIATION_IDS"
+                featureFlag="android.app.admin.flags.Flags.permissionManageAffiliationIds" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_CELLULAR_DATA_USAGE"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningCellularDataUsage" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_COMMON_CRITERIA_MODE" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_CONTENT_PROTECTION" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_DEBUGGING_FEATURES" />
-            <permission name="android.permission.MANAGE_DEVICE_POLICY_INPUT_METHODS" />
             <permission
-                name="android.permission.MANAGE_DEVICE_POLICY_LOCKSCREEN_MESSAGE"
+                name="android.permission.MANAGE_DEVICE_POLICY_DEVELOPER_OPTIONS"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningDeveloperOptions" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_DEVICE_IDENTIFIERS"
+                featureFlag="android.app.admin.flags.Flags.multiUserManagementReporting" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_DEVICE_SECURITY_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_INPUT_METHODS" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_INSTALL_UNKNOWN_SOURCES" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_LOCK" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_LOCK_SCREEN_MESSAGE"
                 featureFlag="android.app.admin.flags.Flags.lockscreenInfoCoexistence" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_MTE"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningMemoryTaggingExtension" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_NETWORK_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningNetworkLoggingEnabled" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_ORGANIZATION_IDENTITY" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_PHYSICAL_SIM"
+                featureFlag="android.app.admin.flags.Flags.physicalSimPolicy"/>
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_REBOOT"
+                featureFlag="android.app.admin.flags.Flags.allowDeviceControllerReboot" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_RUNTIME_PERMISSIONS" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_SAFE_BOOT" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_SUPPORT_MESSAGE"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningShortSupportMessage" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_TETHERING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningTetheringSettings" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_USER_SECURITY_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_VPN" />
             <permission name="android.permission.SET_TIME" />
             <permission name="android.permission.SET_TIME_ZONE" />
+            <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
         </permissions>
     </role>
+
+    <role
+        name="android.app.role.REGISTERED_APP_STORE"
+        behavior="v37r2.RegisteredAppStoreRoleBehavior"
+        exclusive="false"
+        exclusivity="none"
+        featureFlag="android.permission.flags.Flags.registeredAppStore"
+        systemOnly="false"
+        visible="false">
+        <permissions>
+            <permission-set name="notifications" />
+            <permission
+                name="android.permission.INSTALL_PACKAGES_AS_REGISTERED_APP_STORE"
+                featureFlag="android.permission.flags.Flags.registeredAppStore" />
+        </permissions>
+    </role>
+
+    <!---
+      ~ A role for the default search engine
+      ~
+      ~ The role is available in certain regions. Search providers holding this role can become the
+      ~ default search engine on the device.
+      -->
+    <role
+        name="android.app.role.SEARCH_ENGINE"
+        behavior="v37r2.SearchEngineRoleBehavior"
+        defaultHolders="config_defaultSearchEngine"
+        description="@string/role_search_engine_description"
+        exclusive="true"
+        exclusivity="user"
+        featureFlag="android.permission.flags.Flags.searchEngineRoleEnabled"
+        label="@string/role_search_engine_label"
+        requestDescription="@string/role_search_engine_request_description"
+        requestTitle="@string/role_search_engine_request_title"
+        shortLabel="@string/role_search_engine_short_label"
+        uiBehavior="v37r2.SearchEngineRoleUiBehavior" />
 </roles>

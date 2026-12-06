@@ -69,10 +69,13 @@
     <uses-permission android:name="android.permission.READ_SYSTEM_GRAMMATICAL_GENDER" />
     <uses-permission android:name="android.permission.MANAGE_CLIPBOARD_ACCESS_NOTIFICATION" />
     <uses-permission android:name="android.permission.WATCH_APPOPS" />
-    <uses-permission android:name="android.permission.MANAGE_APP_FUNCTION_ACCESS" />
+    <uses-permission android:name="android.permission.MANAGE_APP_INTERACTION_ACCESS" />
     <uses-permission android:name="android.permission.READ_APP_INTERACTION" />
     <uses-permission android:name="android.permission.READ_LOCATION_BYPASS_ALLOWLIST" />
     <uses-permission android:name="android.permission.MANAGE_READ_SCREEN_CONTEXT_REQUEST" />
+    <uses-permission android:name="android.permission.GET_REGISTERED_APP_STORE_INFO" />
+    <uses-permission android:name="android.permission.PERSONAL_CONTEXT_WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.QUERY_ALLOWLIST" />
 
     <application android:name="com.android.permissioncontroller.PermissionControllerApplication"
             android:label="@string/app_name"
@@ -334,14 +337,15 @@
                   android:canDisplayOnRemoteDevices="@bool/is_at_least_v">
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appfunctions.ui.RequestAccessActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.RequestAccessActivity"
                   android:theme="@style/Theme.RequestAppFunctionAccessActivity.FilterTouches"
                   android:excludeFromRecents="true"
                   android:exported="true"
                   android:launchMode="singleTop"
+                  android:permission="android.permission.MANAGE_APP_INTERACTION_ACCESS"
                   android:enabled="@bool/is_at_least_v37">
             <intent-filter android:priority="1">
-                <action android:name="android.app.appfunctions.action.REQUEST_APP_FUNCTION_ACCESS" />
+                <action android:name="android.app.action.REQUEST_APP_INTERACTION_ACCESS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -397,7 +401,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appfunctions.ui.v37.AgentUsageDetailsActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.InteractorUsageDetailsActivity"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches"
             android:exported="false"
             android:enabled="@bool/is_at_least_v37" />
@@ -503,7 +507,6 @@
             android:enabled="@bool/is_at_least_v37"
             android:excludeFromRecents="true"
             android:exported="true"
-            android:featureFlag="android.permission.flags.assist_settings_privacy_improvements_enabled"
             android:noHistory="true"
             android:theme="@android:style/Theme.NoDisplay">
             <intent-filter android:priority="2">
@@ -520,6 +523,20 @@
                   android:theme="@android:style/Theme.NoDisplay">
             <intent-filter android:priority="2">
                 <action android:name="android.settings.HOME_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name="com.android.permissioncontroller.role.ui.v37r2.SearchEngineSettingsActivity"
+            android:enabled="@bool/is_at_least_v37_2"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:featureFlag="android.permission.flags.search_engine_role_enabled"
+            android:noHistory="true"
+            android:permission="android.permission.LAUNCH_DEFAULT_SEARCH_ENGINE_SETTINGS"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter android:priority="1">
+                <action android:name="android.settings.DEFAULT_SEARCH_ENGINE_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -576,44 +593,48 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appfunctions.ui.AgentListActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.InteractorListActivity"
             android:enabled="@bool/is_at_least_v37"
             android:exported="true"
-            android:label="@string/app_function_agent_list_title"
+            android:label="@string/app_interaction_interactor_list_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
             <intent-filter android:priority="1">
-                <action android:name="android.app.appfunctions.action.MANAGE_APP_FUNCTION_ACCESS" />
+                <action android:name="android.app.action.MANAGE_APP_INTERACTION_ACCESS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appfunctions.ui.AgentAccessActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.InteractorAccessActivity"
             android:enabled="@bool/is_at_least_v37"
             android:exported="true"
-            android:label="@string/app_function_agent_access_title"
+            android:label="@string/app_interaction_interactor_access_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
             <intent-filter android:priority="1">
-                <action android:name="android.app.appfunctions.action.MANAGE_AGENT_APP_FUNCTION_ACCESS" />
+                <action android:name="android.app.action.MANAGE_INTERACTOR_ACCESS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appfunctions.ui.TargetAccessActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.TargetAccessActivity"
             android:enabled="@bool/is_at_least_v37"
             android:exported="true"
-            android:label="@string/app_function_target_access_title"
+            android:label="@string/app_interaction_target_access_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
             <intent-filter android:priority="1">
-                <action android:name="android.app.appfunctions.action.MANAGE_TARGET_APP_FUNCTION_ACCESS" />
+                <action android:name="android.app.action.MANAGE_TARGET_ACCESS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appfunctions.ui.ManageAccessActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.ManageAccessActivity"
             android:enabled="@bool/is_at_least_v37"
-            android:exported="false"
-            android:label="@string/app_function_manage_access_default_title"
+            android:exported="true"
+            android:label="@string/app_interaction_manage_access_default_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
+            <intent-filter android:priority="1">
+                <action android:name="android.app.action.MANAGE_INTERACTOR_TARGET_ACCESS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
 
         <provider android:name="com.android.permissioncontroller.permission.service.PermissionSearchIndexablesProvider"
@@ -729,9 +750,6 @@
 
         <receiver android:name="com.android.permissioncontroller.incident.ApprovalReceiver"
             android:exported="false" />
-
-        <receiver android:name="com.android.permissioncontroller.permission.service.ExemptRestrictedPermission"
-                  android:exported="false" />
 
         <activity
             android:name="com.android.permissioncontroller.safetycenter.ui.SafetyCenterActivity"

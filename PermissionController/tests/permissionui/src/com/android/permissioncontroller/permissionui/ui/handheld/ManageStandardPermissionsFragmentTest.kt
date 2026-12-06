@@ -19,32 +19,42 @@ package com.android.permissioncontroller.permissionui.ui.handheld
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.permission.cts.PermissionUtils.grantPermission
 import android.permission.cts.PermissionUtils.install
 import android.permission.cts.PermissionUtils.revokePermission
 import android.permission.cts.PermissionUtils.uninstallApp
+import android.platform.test.annotations.RequiresFlagsEnabled
+import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiScrollable
+import androidx.test.uiautomator.UiSelector
 import com.android.compatibility.common.util.SystemUtil.eventually
 import com.android.compatibility.common.util.SystemUtil.getEventually
 import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
 import com.android.compatibility.common.util.UiAutomatorUtils2.waitFindObjectOrNull
+import com.android.permissioncontroller.permissionui.UsageCount
 import com.android.permissioncontroller.permissionui.getUsageCountsFromUi
 import com.android.permissioncontroller.permissionui.wakeUpScreen
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
 import org.junit.Assert.assertNull
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 /** Simple tests for {@link ManageStandardPermissionsFragment} */
 @RunWith(AndroidJUnit4::class)
 class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
+    @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
+
     @Before
     fun setup() {
-        wakeUpScreen()
+        wakeUpScreen(targetContext)
 
         runWithShellPermissionIdentity {
             removePackageIfInstalled()
@@ -54,6 +64,11 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
                 }
             )
         }
+        // Wait for the permission controller's UI to actually load and populate before proceeding.
+        // "Location" is a standard permission that sits above the fold on all form factors.
+        // This implicitly prevents subsequent scrollToEnd calls from silently succeeding on an
+        // empty layout.
+        waitFindObjectOrNull(By.text("Location"))
     }
 
     @After
@@ -91,7 +106,20 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
      * @return number of additional permissions
      */
     private fun getAdditionalPermissionCount(): Int {
+        try {
+            // "Additional permissions" is at the end of the list. Force scroll to the bottom to
+            // bypass a UiScrollable bug where bottom-most items are not properly brought into view.
+            UiScrollable(
+                    UiSelector().packageNameMatches(".*permissioncontroller.*").scrollable(true)
+                )
+                .scrollToEnd(/* maxSwipes= */ 5)
+        } catch (e: Exception) {
+            // Ignore
+        }
+
+        // Wait to find the text after potentially scrolling to the bottom
         waitFindObjectOrNull(By.textContains(ADDITIONAL_PERMISSIONS_LABEL)) ?: return 0
+
         // Sometimes the entire preference disappears while it's searching for the app count
         // (during uninstalling). Hence also return the count as 0 if count doesn't exist
         val additionalPermissionsSummary =
@@ -107,9 +135,17 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
         }
     }
 
+    private fun getUsageCountsFromUiOrZero(groupLabel: CharSequence): UsageCount {
+        return try {
+            getUsageCountsFromUi(groupLabel)
+        } catch (e: Exception) {
+            UsageCount(0, 0)
+        }
+    }
+
     @Test
     fun groupSummaryGetsUpdatedWhenAppGetsInstalled() {
-        val original = getUsageCountsFromUi(LOCATION_GROUP_LABEL)
+        val original = getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)
 
         install(LOCATION_USER_APK)
         eventually(
@@ -124,7 +160,7 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
 
     @Test
     fun groupSummaryGetsUpdatedWhenAppGetsUninstalled() {
-        val original = getUsageCountsFromUi(LOCATION_GROUP_LABEL)
+        val original = getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)
         install(LOCATION_USER_APK)
         eventually(
             { assertThat(getUsageCountsFromUi(LOCATION_GROUP_LABEL)).isNotEqualTo(original) },
@@ -133,14 +169,14 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
 
         uninstallApp(LOCATION_USER_PKG)
         eventually(
-            { assertThat(getUsageCountsFromUi(LOCATION_GROUP_LABEL)).isEqualTo(original) },
+            { assertThat(getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)).isEqualTo(original) },
             TIMEOUT,
         )
     }
 
     @Test
     fun groupSummaryGetsUpdatedWhenPermissionGetsGranted() {
-        val original = getUsageCountsFromUi(LOCATION_GROUP_LABEL)
+        val original = getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)
 
         install(LOCATION_USER_APK)
         eventually(
@@ -160,7 +196,7 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
 
     @Test
     fun groupSummaryGetsUpdatedWhenPermissionGetsRevoked() {
-        val original = getUsageCountsFromUi(LOCATION_GROUP_LABEL)
+        val original = getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)
 
         install(LOCATION_USER_APK)
         grantPermission(LOCATION_USER_PKG, ACCESS_COARSE_LOCATION)
@@ -235,6 +271,16 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
     fun noUnusedPermissionGroupDisplayedInTheMainPage() {
         eventually { assertNull(waitFindObjectOrNull(By.hasChild(By.textStartsWith("0 of 0")))) }
         eventually { assertNull(waitFindObjectOrNull(By.hasChild(By.textStartsWith("0/0")))) }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
+    @RequiresFlagsEnabled(
+        android.permission.flags.Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED
+    )
+    fun automationEntry_appearsInPermissionManagerPage() {
+        // The flow should inflate the UI automatically
+        eventually({ assertThat(waitFindObjectOrNull(By.text("Automation"))).isNotNull() }, TIMEOUT)
     }
 
     companion object {

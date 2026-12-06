@@ -23,13 +23,14 @@ import static com.android.permissioncontroller.permission.ui.Category.ALLOWED_FO
 import static com.android.permissioncontroller.permission.ui.Category.ASK;
 import static com.android.permissioncontroller.permission.ui.Category.DENIED;
 import static com.android.permissioncontroller.permission.ui.Category.FOOTER;
-import static com.android.permissioncontroller.permission.ui.Category.STORAGE_FOOTER;
+import static com.android.permissioncontroller.permission.ui.Category.SPECIAL_APP_ACCESS_FOOTER;
 import static com.android.permissioncontroller.permission.ui.handheld.UtilsKt.pressBack;
 
 import android.Manifest;
 import android.app.ActionBar;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -37,6 +38,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.UserHandle;
 import android.os.UserManager;
+import android.permission.flags.Flags;
 import android.provider.Settings;
 import android.safetycenter.SafetyCenterManager;
 import android.text.Html;
@@ -75,6 +77,7 @@ import java.text.Collator;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 
 /**
@@ -94,6 +97,7 @@ public final class PermissionAppsFragment extends SettingsWithLargeHeader implem
     private static final String STORAGE_ALLOWED_SCOPED = "allowed_storage_scoped";
     private static final String BLOCKED_SENSOR_PREF_KEY = "sensor_card";
     private static final String STORAGE_FOOTER_PREFERENCE_KEY = "storage_footer_preference";
+    private static final String CONTACTS_FOOTER_PREFERENCE_KEY = "contacts_footer_preference";
     private static final String FOOTER_PREFERENCE_KEY = "footer_preference";
     private static final int SHOW_LOAD_DELAY_MS = 200;
 
@@ -324,7 +328,8 @@ public final class PermissionAppsFragment extends SettingsWithLargeHeader implem
     private void addStorageFooterSeeAllFilesAccess() {
         PreferenceScreen screen = getPreferenceScreen();
         Context context = screen.getPreferenceManager().getContext();
-        PreferenceCategory preferenceCategory = findPreference(STORAGE_FOOTER.getCategoryName());
+        PreferenceCategory preferenceCategory =
+                findPreference(SPECIAL_APP_ACCESS_FOOTER.getCategoryName());
         Preference existingPreference = findPreference(STORAGE_FOOTER_PREFERENCE_KEY);
 
         if (preferenceCategory == null || existingPreference != null) {
@@ -340,6 +345,39 @@ public final class PermissionAppsFragment extends SettingsWithLargeHeader implem
             context.startActivity(
                     new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
         });
+
+        preferenceCategory.addPreference(preference);
+    }
+
+    private boolean isManageContactsAvailable() {
+        if (!Flags.manageContactsPermissionEnabled()) {
+            return false;
+        }
+        PackageManager packageManager = getPreferenceManager().getContext().getPackageManager();
+        String targetPackage = KotlinUtils.INSTANCE.getPackageNameForIntent(
+                packageManager, Settings.ACTION_MANAGE_CONTACTS);
+        String settingsPackage = KotlinUtils.INSTANCE.getSettingsPackageName(packageManager);
+        return Objects.equals(targetPackage, settingsPackage);
+    }
+
+    private void addContactsFooterManageContacts() {
+        PreferenceScreen screen = getPreferenceScreen();
+        Context context = screen.getPreferenceManager().getContext();
+        PreferenceCategory preferenceCategory =
+                findPreference(SPECIAL_APP_ACCESS_FOOTER.getCategoryName());
+        Preference existingPreference = findPreference(CONTACTS_FOOTER_PREFERENCE_KEY);
+
+        if (preferenceCategory == null || existingPreference != null) {
+            return;
+        }
+
+        PermissionFooterPreference preference = new PermissionFooterPreference(context);
+        preference.setKey(CONTACTS_FOOTER_PREFERENCE_KEY);
+        preference.setIcon(Utils.applyTint(getActivity(), R.drawable.ic_info_outline,
+                android.R.attr.colorControlNormal));
+        preference.setLearnMoreText(getString(R.string.contacts_footer_hyperlink_text));
+        preference.setLearnMoreAction(
+                v -> context.startActivity(new Intent(Settings.ACTION_MANAGE_CONTACTS)));
 
         preferenceCategory.addPreference(preference);
     }
@@ -563,12 +601,15 @@ public final class PermissionAppsFragment extends SettingsWithLargeHeader implem
 
         if (SdkLevel.isAtLeastT() && Manifest.permission_group.STORAGE.equals(mPermGroupName)) {
             addStorageFooterSeeAllFilesAccess();
+        } else if (Manifest.permission_group.CONTACTS.equals(mPermGroupName)
+                && isManageContactsAvailable()) {
+            addContactsFooterManageContacts();
         } else {
-            // Hide storage footer category
-            PreferenceCategory storageFooterPreferenceCategory =
-                    findPreference(STORAGE_FOOTER.getCategoryName());
-            if (storageFooterPreferenceCategory != null) {
-                storageFooterPreferenceCategory.setVisible(false);
+            // Hide special app access footer category
+            PreferenceCategory specialAppAccessFooterPreferenceCategory =
+                    findPreference(SPECIAL_APP_ACCESS_FOOTER.getCategoryName());
+            if (specialAppAccessFooterPreferenceCategory != null) {
+                specialAppAccessFooterPreferenceCategory.setVisible(false);
             }
         }
 

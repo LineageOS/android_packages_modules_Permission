@@ -48,6 +48,7 @@ import androidx.test.uiautomator.By
 import com.android.compatibility.common.util.DeviceConfigStateChangerRule
 import com.android.compatibility.common.util.SystemUtil
 import com.android.compatibility.common.util.SystemUtil.eventually
+import com.android.compatibility.common.util.AmUtils.waitForBroadcastIdle
 import com.android.compatibility.common.util.SystemUtil.waitForBroadcasts
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
@@ -178,11 +179,9 @@ class SafetyLabelChangesJobServiceTest : BaseUsePermissionTest() {
     @Test
     fun runNotificationJob_whenLocationSharingUpdatesForLocationGrantedApps_showsNotification() {
         installPackageViaSession(APP_APK_NAME_31, createAppMetadataWithNoSharing())
-        waitForBroadcasts()
-        // TODO(b/279455955): Investigate why this is necessary and remove if possible.
-        Thread.sleep(500)
+        waitForBroadcastReceiverFinished()
         installPackageViaSession(APP_APK_NAME_31, createAppMetadataWithLocationSharingNoAds())
-        waitForBroadcasts()
+        waitForBroadcastReceiverFinished()
         grantLocationPermission(APP_PACKAGE_NAME)
 
         runNotificationJob()
@@ -609,14 +608,7 @@ class SafetyLabelChangesJobServiceTest : BaseUsePermissionTest() {
         }
 
         private fun waitForBroadcastReceiverFinished() {
-            waitForBroadcasts()
-            // Add a short sleep to ensure that the SafetyLabelChangedBroadcastReceiver finishes its
-            // work based according to the current feature flag value before changing the flag
-            // value.
-            // While `waitForBroadcasts()` waits for broadcasts to be dispatched, it will not wait
-            // for
-            // the receivers' `onReceive` to finish.
-            Thread.sleep(SHORT_SLEEP_MS)
+            waitForBroadcastIdle()
         }
     }
 }

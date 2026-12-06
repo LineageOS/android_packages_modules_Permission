@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Taustale juurdepääs on reegli alusel lubatud"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Esiplaanile juurdepääs on reegli alusel lubatud"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Juhib administraator"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Administraatoriõigustega kasutaja hallatavad load"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Administraator keelas juurdepääsu taustale"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Administraator lubas juurdepääsu taustale"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Administraator lubas juurdepääsu esiplaanile"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Privaatsuse juhtpaneel"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Rakenduse load"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI-assistendi tegevus"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Andmelogid"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Andmelogide ja kokkuvõtete allalaadimine"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI-assistente pole installitud"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"24 tundi pole juurdepääse"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"7 päeva pole juurdepääse"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Pole lubatud"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> seadmes <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Kuva rohkem rakendusi, mis kõigile failidele juurde pääsevad"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Kuva rohkem rakendusi, mis saavad kontakte hallata"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Lubatakse rakenduse töö jätkamiseks&lt;/b&gt;&lt;br&gt;&lt;br&gt;Rakenduse töö jätkamiseks võidakse lubada juurdepääs teie kohalikule võrgule ja ühenduse loomine ainult selles võrgus olevate seadmetega.&lt;br&gt;&lt;br&gt;Rakendus ei saa Bluetoothi ja muude tehnoloogiate abil seadmetega ühendust luua, kui te ei luba sellel kõiki läheduses olevaid seadmeid leida ja nendega ühendust luua."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Lubatud rakenduse töös hoidmiseks&lt;/b&gt;&lt;br&gt;&lt;br&gt;Rakenduse töös hoidmiseks võib olla lubatud juurdepääs teie kohalikule võrgule ja ühenduse loomine ainult selles võrgus olevate seadmetega.&lt;br&gt;&lt;br&gt;Rakendus ei saa Bluetoothi ja muude tehnoloogiate abil seadmetega ühendust luua, kui te ei luba sellel kõiki läheduses olevaid seadmeid leida ja nendega ühendust luua."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 päev}other{# päeva}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Rakendused, mis võimaldavad juurdepääsu internetile ja kuvavad puudutatavaid linke"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Kas määrata rakendus <xliff:g id="APP_NAME">%1$s</xliff:g> vaikebrauseriks?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Lube ei ole vaja"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Otsingumootori vaikerakendus"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Otsingumootori rakendus"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Loetletud rakendused võimaldavad teil veebist otsida avakuva vaikeotsinguriba kaudu.\n\nTeie muud rakendused võivad kasutada teist otsingumootorit."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Kas soovite kasutada rakendust <xliff:g id="APP_NAME">%1$s</xliff:g> oma avakuval?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Seda rakendust kasutatakse teie avakuva vaikeotsinguribal."</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Telefoni vaikerakendus"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Telefonirakendus"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Rakendused, mis võimaldavad teil seadmes telefonikõnesid teha ja vastu võtta"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Praegune vaikeseade"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Ära enam küsi"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Määra vaikeseadeks"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Mitte praegu"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Mikrofoni kasutatakse &lt;b&gt;videokõnes&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Kaamerat ja mikrofoni kasutatakse &lt;b&gt;videokõnes&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Kaamerat kasutatakse &lt;b&gt;videokõnes&lt;/b&gt;"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Puudub"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Süsteemi vaikeseade)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Rakendusi pole"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Selle funktsiooni jaoks pole rakendusi installitud"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Muuda"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Kasuta praegust"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Muud NFC teenused"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Petised võivad proovida teie seadet oma kontrolli alla haarata, paludes teil lubada rakenduse jaoks juurdepääsu juurdepääsetavusfunktsioonidele."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Petised taotlevad telefonivestluse ajal sageli seda tüüpi toimingut. Kui keegi, keda te ei usalda, suunab teid seda toimingut tegema, võib tegu olla pettusega."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Rakendusele ei antud luba <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Rakendus taotles tundlikku luba, mis võib teie isikuandmed ja finantsteabe ohtu seada.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Võimalik, et rakendus ei tööta ilma selle piiratud loata korralikult. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt; Teave juurdepääsu andmise kohta&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Rakendusele ei antud luba olla vaikimisi <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>
@@ -730,42 +744,61 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Kontrollige oma telefoni"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Teie telefoniga ei saanud ühendust"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Kas soovite uuesti proovida?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Agendid"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Agendid, kellel on juurdepääs teabele või kes saavad rakendustes toiminguid teha."</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Agendid"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Saate selles seadmes agentide juurdepääsu hallata."</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Agentrakendusi pole saadaval"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Selle funktsiooni lubamiseks installige oma seadmesse agentrakendus"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Juurdepääs rakendustele"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Rakendused ja seaded, millele see agent juurde pääseb, et teie eest teavet hankida ning toiminguid teha."</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"Rakendusele <xliff:g id="APP_NAME">%1$s</xliff:g> juurdepääsuks pole saadaval ühtegi rakendust."</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"Süsteem"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Rakendused"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Agentide juurdepääs"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Agendid, kellel on selles rakenduses juurdepääs teabele ja kes saavad teie eest toiminguid teha"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Lubatud"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Pole lubatud"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Agentide juurdepääs pole lubatud"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Agentide juurdepääs pole keelatud"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Rakenduste juurdepääs pole lubatud"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Rakenduste juurdepääs pole keelatud"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Juurdepääs rakendusele"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Juurdepääs rakendusele <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"Rakenduse <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> juurdepääs rakendusele <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Luba"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Ära luba"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Seadme seaded"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Kas lubada rakendusel <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> olla rakenduse <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> agent?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"See agent pääseb rakendusele <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> juurde, et teie eest teavet hankida ja toiminguid teha."</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Luba"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Ära luba"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Automatiseerimine"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Digitaalse assistendi rakendused saavad interakteeruda rakendustega, millel lubate aidata teil toiminguid teha."</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Üks rakendus on lubatud.}other{# rakendust on lubatud.}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatiseerimine"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Ülesannete täitmiseks saab <xliff:g id="APP_NAME">%1$s</xliff:g> interakteeruda teie lubatud rakendustega, isegi taustal."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Ekraani automatiseerimiseks määrake <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> oma assistendiks"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Mõned automatiseerimistüübid töötavad ainult rakendusega, mis on määratud teie digitaalseks vaikeassistendiks."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Assistendi seaded"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Rakendusele <xliff:g id="APP_NAME">%1$s</xliff:g> juurdepääsuks pole saadaval ühtegi rakendust"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Süsteem"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Rakendused"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatiseerimine"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Abirakendused saavad rakendusega <xliff:g id="APP_NAME">%1$s</xliff:g> interakteeruda, et aidata teil ülesandeid täita."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Teatud tüüpi automatiseerimine võib olla piiratud teie digitaalse vaikeassistendiga."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Lubatud"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Küsi iga kord"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Pole lubatud"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Digitaalse assistendi vaikerakendus"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Muud digitaalsed assistendid"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Digitaalsed assistendid"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Ükski rakendus pole lubatud"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Juurdepääs rakendusele"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatiseerimine"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Automatiseerimise kasutamine rakenduses <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Ülesannete täitmiseks saab <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> interakteeruda rakendusega <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> isegi taustal."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Ekraani automatiseerimiseks määrake <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> oma assistendiks"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Need seaded rakenduvad, kui <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> on teie digitaalne vaikeassistent."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Assistendi muutmine"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Luba"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Küsi iga kord"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Ära luba"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Tööpõhimõtted"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Ülesannete täitmiseks saab <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> rakendust <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> automatiseerida, kasutades:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Ekraani automatiseerimine"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Kui <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> on vaikeassistent, saab <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> rakendust <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> vaadata ja sellega interakteeruda nagu teie. Rakendusega <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> jagatakse vaid rakenduse <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> ekraanisisu."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Rakenduse ühendus (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> pakub toiminguid, mida see lubab rakendusel <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> teha. Rakendusega <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> ei jagata ekraanisisu."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ja muud digitaalsed assistendid võivad rakenduse <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> abil ülesandeid automatiseerida muudel viisidel, mida siin ei kuvata."</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatiseerimine"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Ükski digitaalne assistent pole lubatud}=1{Lubatud on 1 digitaalne assistent}other{Lubatud on # digitaalset assistenti}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Kas lubada rakendusel &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatiseerida rakendust &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Ülesannete täitmiseks saab <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> rakendusega <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> interakteeruda isegi taustal.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> võib rakendusi automatiseerida viisidel, mida see luba ei kontrolli."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Luba"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Ainult see kord"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Ära luba"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Kas lubada rakendusel &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; kasutada ekraani- ja rakenduseandmeid?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"See assistent pääseb juurde teie ekraanil avatud rakenduse teabele ja sisule."</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Luba"</string>
     <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"Ära luba"</string>
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Ekraani- ja rakenduseandmete kasutamine"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Lubage assistendil juurde pääseda teie ekraanil avatud rakenduse teabele ja sisule"</string>
-    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Kas lubada rakendusel <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> juurde pääseda teabele ja sisule, mis on teie ekraanil avatud rakenduses?"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Lubage assistendil <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> juurde pääseda teie ekraanil avatud rakenduse teabele ja sisule"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Ennetava abi kasutamine"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Teie assistent saab kasutada ennetavat abi, et näidata teile õigel ajal isikupärastatud soovitusi."</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> saab kasutada ennetavat abi, et näidata teile õigel ajal isikupärastatud soovitusi"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Luba"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Ära luba"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Kas lubada rakendusel <xliff:g id="APP_NAME">%1$s</xliff:g> täpsele asukohale juurde pääseda, kui otsustate seda jagada?"</string>

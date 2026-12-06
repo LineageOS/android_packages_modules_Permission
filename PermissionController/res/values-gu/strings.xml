@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"પૉલિસી દ્વારા બૅકગ્રાઉન્ડ ઍક્સેસને ચાલુ કરવામાં આવ્યો છે"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"પૉલિસી દ્વારા ફૉરગ્રાઉન્ડ ઍક્સેસને ચાલુ કરવામાં આવ્યો છે"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"ઍડમિન દ્વારા નિયંત્રિત"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"ઍડમિન વપરાશકર્તા દ્વારા મેનેજ કરવામાં આવતી પરવાનગીઓ"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"વ્યવસ્થાપકે બૅકગ્રાઉન્ડ ઍક્સેસ બંધ કર્યો છે"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"વ્યવસ્થાપકે બૅકગ્રાઉન્ડ ઍક્સેસ ચાલુ કર્યો છે"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"વ્યવસ્થાપકે ફૉરગ્રાઉન્ડ ઍક્સેસ ચાલુ કર્યો છે"</string>
@@ -128,6 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"પ્રાઇવસી ડૅશબોર્ડ"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ઍપ પરવાનગીઓ"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI આસિસ્ટન્ટની ઍક્ટિવિટી"</string>
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"ડેટા લૉગ"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"ડેટા લૉગ અને સારાંશો ડાઉનલોડ કરો"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"કોઈ AI આસિસ્ટન્ટ ઇન્સ્ટૉલ નથી"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"છેલ્લા 24 કલાકમાં કોઈ ઍક્સેસ નથી"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"છેલ્લા 7 દિવસમાં કોઈ ઍક્સેસ નથી"</string>
@@ -220,7 +224,7 @@
     <string name="app_permission_header" msgid="2951363137032603806">"આ ઍપ માટે <xliff:g id="PERM">%1$s</xliff:g>નો ઍક્સેસ"</string>
     <string name="app_permission_header_with_device_name" msgid="7193042925656173271">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> પર આ ઍપ માટે <xliff:g id="PERM">%1$s</xliff:g>નો ઍક્સેસ"</string>
     <string name="app_permission_footer_app_permissions_link" msgid="4926890342636587393">"<xliff:g id="APP">%1$s</xliff:g>ની બધી પરવાનગીઓ જુઓ"</string>
-    <string name="app_permission_footer_permission_apps_link" msgid="3941988129992794327">"આ પરવાનગી સાથે બધી ઍપ જુઓ"</string>
+    <string name="app_permission_footer_permission_apps_link" msgid="3941988129992794327">"આ પરવાનગી ધરાવતી બધી ઍપ જુઓ"</string>
     <string name="app_permission_info_button" msgid="8973692370208562556">"માહિતી"</string>
     <string name="app_permission_settings_button" msgid="4582916817451973752">"સેટિંગ"</string>
     <string name="assistant_mic_label" msgid="1011432357152323896">"આસિસ્ટંટ દ્વારા વપરાયેલો માઇક્રોફોનની પરવાનગીનો ડેટા બતાવો"</string>
@@ -281,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"મંજૂરી નથી"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> પર <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"બધી ફાઇલોને ઍક્સેસ કરી શકે તેવી વધુ ઍપ જુઓ"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"સંપર્કો મેનેજ કરી શકે તેવી વધુ ઍપ જુઓ"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;ઍપને કામ કરતી રાખવાની મંજૂરી આપો&lt;/b&gt;&lt;br&gt;&lt;br&gt;ઍપને કામ કરતી રાખવા માટે, તેને તમારા સ્થાનિક નેટવર્કને ઍક્સેસ કરવાની અને માત્ર આ નેટવર્ક પરના ડિવાઇસ સાથે કનેક્ટ કરવાની મંજૂરી આપવામાં આવી શકે છે.&lt;br&gt;&lt;br&gt;જ્યાં સુધી તમે ઍપને નજીકના બધા ડિવાઇસ શોધવાની અને તેની સાથે કનેક્ટ કરવાની મંજૂરી ન આપો, ત્યાં સુધી ઍપને બ્લૂટૂથ અને અન્ય ટેક્નોલોજીનો ઉપયોગ કરીને ડિવાઇસ સાથે કનેક્ટ કરી શકાતી નથી."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;ઍપને કામ કરતી રાખવાની મંજૂરી આપવામાં આવી&lt;/b&gt;&lt;br&gt;&lt;br&gt;ઍપને કામ કરતી રાખવા માટે, તેને તમારા સ્થાનિક નેટવર્કને ઍક્સેસ કરવાની અને માત્ર આ નેટવર્ક પરના ડિવાઇસ સાથે કનેક્ટ કરવાની મંજૂરી આપવામાં આવી શકે છે.&lt;br&gt;&lt;br&gt;જ્યાં સુધી તમે ઍપને નજીકના બધા ડિવાઇસ શોધવાની અને તેની સાથે કનેક્ટ કરવાની મંજૂરી ન આપો, ત્યાં સુધી ઍપ બ્લૂટૂથ અને અન્ય ટેક્નોલોજીનો ઉપયોગ કરીને ડિવાઇસ સાથે કનેક્ટ કરી શકશે નહીં."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 દિવસ}one{# દિવસ}other{# દિવસ}}"</string>
@@ -386,6 +391,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"ઍપ કે જે તમને ઇન્ટરનેટનો ઍક્સેસ આપે અને તમે જેના પર ટૅપ કરો તે લિંક દર્શાવે"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g>ને તમારી ડિફૉલ્ટ બ્રાઉઝર ઍપ તરીકે સેટ કરીએ?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"કોઈ પરવાનગી જરૂરી નથી"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"ડિફૉલ્ટ શોધ એન્જિન ઍપ"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"શોધ એન્જિન ઍપ"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"સૂચિબદ્ધ ઍપ તમને તમારી હોમ સ્ક્રીન પર ડિફૉલ્ટ શોધ બારમાંથી વેબ પર શોધવાની મંજૂરી આપે છે.\n\nતમારી અન્ય ઍપ અલગ શોધ એન્જિનનો ઉપયોગ કરી શકે છે."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"તમારી હોમ સ્ક્રીન પર <xliff:g id="APP_NAME">%1$s</xliff:g>નો ઉપયોગ કરીએ?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"આ ઍપનો ઉપયોગ તમારી હોમ સ્ક્રીન પરના ડિફૉલ્ટ શોધ બાર પર કરવામાં આવશે"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"ડિફૉલ્ટ ફોન ઍપ"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"ફોન ઍપ"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"ઍપ કે જે તમને તમારા ડિવાઇસ પરથી ટેલિફોન કૉલ કરવાની અને તેના પર ટેલિફોન કૉલ પ્રાપ્ત કરવાની મંજૂરી આપે છે"</string>
@@ -428,7 +438,7 @@
     <string name="role_watch_description" msgid="267003778693177779">"<xliff:g id="APP_NAME">%1$s</xliff:g>ને તમારા નોટિફિકેશન સાથે ક્રિયાપ્રતિક્રિયા કરવાની અને તમારા ફોન, SMS, સંપર્કો તેમજ Calendarની પરવાનગીઓ ઍક્સેસ કરવાની મંજૂરી મળશે."</string>
     <string name="role_notes_label" msgid="7451627001058089536">"નોંધ માટેની ડિફૉલ્ટ ઍપ"</string>
     <string name="role_notes_short_label" msgid="8796604147546125285">"નોંધ માટેની ઍપ"</string>
-    <string name="role_notes_description" msgid="8496852798616883551">"ઍપ કે જે તમને તમારા ડિવાઇસ પર નોંધ કરવાની મંજૂરી આપે છે"</string>
+    <string name="role_notes_description" msgid="8496852798616883551">"ઍપ કે જે તમને તમારા ડિવાઇસ પર નોંધ લેવાની મંજૂરી આપે છે"</string>
     <string name="role_notes_search_keywords" msgid="7710756695666744631">"નોંધ"</string>
     <string name="role_wallet_label" msgid="3719419175656204207">"ડિફૉલ્ટ વૉલેટ ઍપ"</string>
     <string name="role_wallet_short_label" msgid="6521288403762457452">"Wallet ઍપ"</string>
@@ -438,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"હાલની ડિફૉલ્ટ"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"ફરીથી પૂછશો નહીં"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"ડિફૉલ્ટ તરીકે સેટ"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"હમણાં નહીં"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"માઇક્રોફોનનો ઉપયોગ &lt;b&gt;ફોન કૉલ&lt;/b&gt;માં થાય છે"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"કૅમેરા અને માઇક્રોફોનનો ઉપયોગ &lt;b&gt;વીડિયો કૉલ&lt;/b&gt;માં થાય છે"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"કૅમેરાનો ઉપયોગ &lt;b&gt;વીડિયો કૉલ&lt;/b&gt;માં થાય છે"</string>
@@ -465,6 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"કોઈ નહીં"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(સિસ્ટમ ડિફૉલ્ટ)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"કોઈ ઍપ નથી"</string>
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"આ કાર્ય માટે કોઈ ઍપ ઇન્સ્ટૉલ કરેલી નથી"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"બદલો"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"વર્તમાન ઍપ રાખો"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"અન્ય NFC સેવાઓ"</string>
@@ -713,7 +725,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>સ્કૅમર તમને કોઈ ઍપના ઍક્સેસની મંજૂરી આપવાનું કહીને તમારા ડિવાઇસને નિયંત્રિત કરવાનો પ્રયાસ કરી શકે છે."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>સ્કૅમર દ્વારા ફોન કૉલ પરની વાતચીતો દરમિયાન આ પ્રકારની ઍક્શનની વિનંતી સામાન્ય રીતે કરવામાં આવતી હોય છે. જો તમને કોઈ એવી વ્યક્તિ દ્વારા આ ઍક્શન લેવા માટે માર્ગદર્શન આપવામાં આવી રહ્યું હોય જેના પર તમે વિશ્વાસ નથી કરતા, તો તે સ્કૅમ હોઈ શકે છે."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"ઍપને <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>નો ઍક્સેસ નકારવામાં આવ્યો"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"આ ઍપ દ્વારા કોઈ સંવેદનશીલ માહિતીની પરવાનગીના ઍક્સેસની વિનંતી કરવામાં આવી છે, જેને કારણે તમારી વ્યક્તિગત અને નાણાકીય માહિતી જોખમમાં આવી શકે છે.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>એ પણ શક્ય છે કે આ પ્રતિબંધિત પરવાનગી વિના ઍપ કદાચ યોગ્ય રીતે કામ ન પણ કરી શકે. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;ઍક્સેસ મંજૂર કરવાની રીત જાણો&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"ઍપને ડિફૉલ્ટ <xliff:g id="ROLE_NAME">%1$s</xliff:g> બનવાનો ઍક્સેસ નકારવામાં આવ્યો"</string>
@@ -730,35 +744,51 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"તમારો ફોન ચેક કરો"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"તમારા ફોન સુધી પહોંચી શકાયું નથી"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"ફરી પ્રયાસ કરીએ?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"એજન્ટ"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"માહિતી ઍક્સેસ કરી શકે અથવા ઍપમાં પગલાં લઈ શકે તેવા એજન્ટ"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"એજન્ટ"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"આ ડિવાઇસ પર એજન્ટ માટેના ઍક્સેસ મેનેજ કરો"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"કોઈ એજન્ટ ઍપ ઉપલબ્ધ નથી"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"આ સુવિધા ચાલુ કરવા માટે, તમારા ડિવાઇસ પર એજન્ટ ઍપ ઇન્સ્ટૉલ કરો"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"ઍપનો ઍક્સેસ"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"માહિતી મેળવવા અને તમારા માટે પગલાં લેવા આ એજન્ટ ઍક્સેસ કરી શકે તેવી ઍપ અને સેટિંગ"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"<xliff:g id="APP_NAME">%1$s</xliff:g>ના ઍક્સેસ માટે કોઈ ઍપ ઉપલબ્ધ નથી"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"સિસ્ટમ"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"ઍપ"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"એજન્ટ ઍક્સેસ"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"આ ઍપમાં માહિતીનો ઍક્સેસ કરી શકે અને તમારા માટે પગલાં લઈ શકે તેવા એજન્ટ"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"મંજૂરી છે"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"મંજૂરી નથી"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"કોઈ એજન્ટ ઍક્સેસની મંજૂરી નથી"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"કોઈ એજન્ટ ઍક્સેસ નકારવામાં આવ્યો નથી"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"કોઈ ઍપ ઍક્સેસની મંજૂરી નથી"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"કોઈ ઍપ ઍક્સેસ નકારવામાં આવ્યો નથી"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"ઍપનો ઍક્સેસ"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>નો ઍક્સેસ"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> માટે <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>નો ઍક્સેસ"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"મંજૂરી આપો"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"મંજૂરી આપશો નહીં"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"ડિવાઇસના સેટિંગ"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ને <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> માટેના એજન્ટ બનવાની મંજૂરી આપીએ?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"માહિતી મેળવવા અને તમારા માટે પગલાં લેવા માટે આ એજન્ટ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ઍક્સેસ કરી શકશે"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"મંજૂરી આપો"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"મંજૂરી આપશો નહીં"</string>
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"ઑટોમેશન"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"કાર્યો પૂર્ણ કરવામાં તમારી મદદ કરવા માટે, ડિજિટલ આસિસ્ટન્ટ ઍપ તમે મંજૂરી આપેલી ઍપ સાથે ક્રિયાપ્રતિક્રિયા કરી શકે છે"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 ઍપને મંજૂરી છે}one{# ઍપને મંજૂરી છે}other{# ઍપને મંજૂરી છે}}"</string>
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ઑટોમેશન"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"કાર્યો પૂર્ણ કરવામાં તમારી મદદ કરવા માટે, <xliff:g id="APP_NAME">%1$s</xliff:g> તમે મંજૂરી આપેલી ઍપ સાથે ક્રિયાપ્રતિક્રિયા કરી શકે છે, બૅકગ્રાઉન્ડમાં પણ."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"સ્ક્રીન ઑટોમેશન વાપરવા <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ને તમારા આસિસ્ટન્ટ તરીકે સેટ કરો"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"અમુક પ્રકારના ઑટોમેશન માત્ર તમારી ડિફૉલ્ટ ડિજિટલ આસિસ્ટન્ટ તરીકે સેટ કરેલી ઍપ સાથે જ કામ કરે છે"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"આસિસ્ટન્ટ સેટિંગ"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g>ના ઍક્સેસ માટે કોઈ ઍપ ઉપલબ્ધ નથી"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"સિસ્ટમ"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ઍપ"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"ઑટોમેશન"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"કાર્યો પૂર્ણ કરવામાં તમારી મદદ કરવા માટે, Assistant ઍપ <xliff:g id="APP_NAME">%1$s</xliff:g> સાથે ક્રિયાપ્રતિક્રિયા કરી શકે છે."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"અમુક પ્રકારના ઑટોમેશન તમારા ડિફૉલ્ટ ડિજિટલ આસિસ્ટન્ટ સુધી મર્યાદિત હોઈ શકે છે."</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"મંજૂરી છે"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"દર વખતે પૂછો"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"મંજૂરી નથી"</string>
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"ડિફૉલ્ટ ડિજિટલ આસિસ્ટન્ટ"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"અન્ય ડિજિટલ આસિસ્ટન્ટ"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"ડિજિટલ આસિસ્ટન્ટ"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"કોઈ ઍપને મંજૂરી નથી"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"ઍપનો ઍક્સેસ"</string>
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"ઑટોમેશન"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> પર ઑટોમેશનનો ઉપયોગ કરી રહ્યાં છીએ"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"કાર્યો પૂર્ણ કરવામાં તમારી મદદ કરવા માટે, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> સાથે બૅકગ્રાઉન્ડમાં પણ ક્રિયાપ્રતિક્રિયા કરી શકે છે."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"સ્ક્રીન ઑટોમેશન વાપરવા <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ને તમારા આસિસ્ટન્ટ તરીકે સેટ કરો"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"જ્યારે <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> તમારું ડિફૉલ્ટ ડિજિટલ આસિસ્ટન્ટ હશે, ત્યારે આ સેટિંગ લાગુ થશે"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"આસિસ્ટન્ટ બદલો"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"મંજૂરી આપો"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"દર વખતે પૂછો"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"મંજૂરી આપશો નહીં"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"તેની કાર્ય કરવાની રીત"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"તમને કાર્યો પૂર્ણ કરવામાં મદદ કરવા માટે, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> આનો ઉપયોગ કરીને <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>ને ઑટોમૅટ કરી શકે છે:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"સ્ક્રીન ઑટોમેશન"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"જ્યારે <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> તમારું ડિફૉલ્ટ આસિસ્ટન્ટ હોય, ત્યારે <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>ને જોઈ શકે છે અને તેની સાથે એવી રીતે ક્રિયાપ્રતિક્રિયા કરી શકે છે જાણે તમે પોતે કરી રહ્યાં હો. માત્ર <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> સ્ક્રીનનું કન્ટેન્ટ <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> સાથે શેર કરવામાં આવે છે."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"ઍપ કનેક્શન (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ઍક્શનનો એક સેટ પ્રદાન કરે છે, જે <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>ને તેની ઍપમાં કરવાની મંજૂરી આપે છે. સ્ક્રીનનું કોઈ કન્ટેન્ટ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> સાથે શેર કરવામાં આવતું નથી."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> અને અન્ય ડિજિટલ આસિસ્ટન્ટ અહીં બતાવવામાં ન આવી હોય તેવી અન્ય રીતોએ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>નો ઉપયોગ કરીને કાર્યોને ઑટોમૅટ કરી શકે છે"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ઑટોમેશન"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{કોઈ ડિજિટલ આસિસ્ટન્ટને મંજૂરી નથી}=1{1 ડિજિટલ આસિસ્ટન્ટને મંજૂરી છે}one{# ડિજિટલ આસિસ્ટન્ટને મંજૂરી છે}other{# ડિજિટલ આસિસ્ટન્ટને મંજૂરી છે}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt;ને &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ઑટોમૅટ કરવાની મંજૂરી આપીએ?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"કાર્યો પૂર્ણ કરવામાં તમારી મદદ કરવા માટે, <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> બૅકગ્રાઉન્ડમાં પણ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> સાથે ક્રિયાપ્રતિક્રિયા કરી શકે છે.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> આ પરવાનગી દ્વારા નિયંત્રિત ન હોય તેવી રીતે ઍપને ઑટોમૅટ કરી શકે છે."</string>
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"મંજૂરી આપો"</string>
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"માત્ર આ વખતે"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"મંજૂરી આપશો નહીં"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt;ને સ્ક્રીન અને ઍપ ડેટાનો ઉપયોગ કરવાની મંજૂરી આપીએ?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"આ આસિસ્ટન્ટ તમારી સ્ક્રીન પર ખુલ્લી ઍપમાંથી માહિતી અને કન્ટેન્ટ ઍક્સેસ કરી શકશે"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"મંજૂરી આપો"</string>
@@ -766,6 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"સ્ક્રીન અને ઍપના ડેટાનો ઉપયોગ કરો"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"આસિસ્ટન્ટને તમારી સ્ક્રીન પર ખુલ્લી ઍપમાંથી માહિતી અને કન્ટેન્ટ ઍક્સેસ કરવાની મંજૂરી આપો"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>ને તમારી સ્ક્રીન પર ખુલ્લી ઍપમાંથી માહિતી અને કન્ટેન્ટ ઍક્સેસ કરવાની મંજૂરી આપો"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"પ્રોઍક્ટિવ આસિસ્ટન્સનો ઉપયોગ કરો"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"તમારું આસિસ્ટન્ટ તમને યોગ્ય સમયે મનગમતા બનાવેલા સૂચનો બતાવવા માટે પ્રોઍક્ટિવ આસિસ્ટન્સનો ઉપયોગ કરી શકે છે"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> તમને યોગ્ય સમયે મનગમતા બનાવેલા સૂચનો બતાવવા માટે પ્રોઍક્ટિવ આસિસ્ટન્સનો ઉપયોગ કરી શકે છે"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"મંજૂરી આપો"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"મંજૂરી આપશો નહીં"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"જ્યારે તમે સચોટ લોકેશન શેર કરવાનું પસંદ કરો, ત્યારે &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;ને તેને ઍક્સેસ કરવાની મંજૂરી આપીએ?"</string>
